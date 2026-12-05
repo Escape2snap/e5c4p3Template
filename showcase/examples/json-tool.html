@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON 格式化 · Esc UI</title>
+<meta name="description" content="Esc UI 是一套为小工具准备的、由单一色相驱动的设计语言与样式模板。">
+<script src="../../dist/boot.js"></script>
+<link rel="stylesheet" href="../../dist/esc.css">
+<link rel="stylesheet" href="../../showcase/assets/showcase.css">
+</head>
+<body class="esc-app">
+<header class="esc-navbar">
+  <div class="esc-navbar__inner">
+    <a class="esc-nav__brand" href="./index.html" aria-label="Esc UI 首页">
+      <span class="esc-nav__logo"><svg class="esc-i esc-i--sm"><use href="#i-logo"></use></svg></span>
+      Esc UI
+      <span class="esc-badge esc-badge--mono esc-badge--outline">v1.0</span>
+    </a>
+    <nav class="esc-nav" aria-label="主导航">
+      <a class="esc-nav__link" href="./../index.html">总览</a>
+      <a class="esc-nav__link" href="./../foundations.html">基础</a>
+      <a class="esc-nav__link" href="./../components.html">组件</a>
+      <a class="esc-nav__link is-current" aria-current="page" href="./../examples/json-tool.html">示例</a>
+    </nav>
+    <div class="esc-navbar__actions">
+      <div class="esc-pop" data-esc-pop>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <div class="esc-pop__panel" id="esc-hue-pop" style="--esc-pop-w: 17rem">
+          <div class="esc-hue">
+            <div class="esc-hue__head">
+              <span class="esc-hue__title"><svg class="esc-i"><use href="#i-palette"></use></svg>主题色</span>
+              <span class="esc-hue__readout" data-esc-hue-value>325</span>
+            </div>
+            <div class="esc-slider esc-slider--hue">
+              <input type="range" min="0" max="360" step="1" value="325" data-esc-hue-input aria-label="色相">
+            </div>
+            <div class="esc-hue__presets" role="radiogroup" aria-label="预设色相"><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:0" data-esc-hue-preset="0" aria-label="色相 0"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:35" data-esc-hue-preset="35" aria-label="色相 35"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:70" data-esc-hue-preset="70" aria-label="色相 70"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:110" data-esc-hue-preset="110" aria-label="色相 110"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:150" data-esc-hue-preset="150" aria-label="色相 150"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:190" data-esc-hue-preset="190" aria-label="色相 190"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:230" data-esc-hue-preset="230" aria-label="色相 230"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:270" data-esc-hue-preset="270" aria-label="色相 270"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:300" data-esc-hue-preset="300" aria-label="色相 300"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:325" data-esc-hue-preset="325" aria-label="色相 325"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:345" data-esc-hue-preset="345" aria-label="色相 345"></button></div>
+            <div class="esc-hue__foot">
+              <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
+              <div class="esc-theme" role="group" aria-label="亮暗模式">
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+        <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
+        <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
+        <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="esc-app__main">
+  <div class="esc-stack" style="gap: var(--esc-sp-4)">
+    <div class="esc-row esc-row--between">
+      <div class="esc-stack esc-stack--tight">
+        <span class="esc-eyebrow">Example 01 · 工具</span>
+        <h1 class="esc-title">JSON 格式化</h1>
+        <p class="esc-t-xs esc-dim">校验、格式化、压缩、排序键。全部在浏览器本地完成，不上传任何数据。</p>
+      </div>
+      <div class="esc-row esc-row--tight">
+        <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" id="sample"><svg class="esc-i esc-i--sm"><use href="#i-file"></use></svg>示例</button>
+        <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" id="clear"><svg class="esc-i esc-i--sm"><use href="#i-trash"></use></svg>清空</button>
+        <button class="esc-btn esc-btn--primary" type="button" id="run"><svg class="esc-i esc-i--sm"><use href="#i-play"></use></svg>运行 <kbd style="opacity:.7">⌘↵</kbd></button>
+      </div>
+    </div>
+
+    <div class="esc-card esc-card--accent">
+      <div class="esc-card__body esc-card__body--tight" style="flex-direction:row; flex-wrap:wrap; align-items:center; gap: var(--esc-sp-4)">
+        <div class="esc-field" style="flex:0 0 auto"><span class="esc-field__label">模式</span>
+          <div class="esc-seg" role="group" aria-label="模式">
+            <label class="esc-seg__item"><input type="radio" name="mode" value="pretty" checked>格式化</label>
+            <label class="esc-seg__item"><input type="radio" name="mode" value="compact">压缩</label>
+          </div>
+        </div>
+        <div class="esc-field" style="flex:0 0 auto"><span class="esc-field__label">缩进</span>
+          <div class="esc-seg" role="group" aria-label="缩进">
+            <label class="esc-seg__item"><input type="radio" name="indent" value="2" checked>2</label>
+            <label class="esc-seg__item"><input type="radio" name="indent" value="4">4</label>
+          </div>
+        </div>
+        <div class="esc-divider esc-divider--vertical" style="height:2.5rem"></div>
+        <label class="esc-switch"><input type="checkbox" id="sort" role="switch"><span class="esc-switch__track"></span>按键名排序</label>
+        <span class="esc-push"></span>
+        <div class="esc-row esc-row--tight">
+          <button class="esc-copy" type="button" data-esc-copy="#out" data-esc-copy-toast="off"><span class="esc-copy__icon esc-copy__copy"><svg class="esc-i esc-i--sm"><use href="#i-copy"></use></svg></span><span class="esc-copy__icon esc-copy__ok"><svg class="esc-i esc-i--sm"><use href="#i-check"></use></svg></span>复制结果</button>
+          <button class="esc-btn esc-btn--outline esc-btn--sm" type="button" id="download"><svg class="esc-i esc-i--sm"><use href="#i-download"></use></svg>下载</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="esc-alert esc-alert--danger" id="err" hidden>
+      <span class="esc-alert__icon"><svg class="esc-i"><use href="#i-x-circle"></use></svg></span>
+      <div class="esc-alert__text"><span class="esc-alert__title">解析失败</span><span class="esc-alert__body" id="err-msg">—</span></div>
+    </div>
+
+    <div class="esc-grid esc-grid--2" style="gap: var(--esc-sp-4); align-items: stretch">
+      <section class="esc-pane" style="height: 26rem">
+        <div class="esc-pane__head"><span class="esc-pane__title"><svg class="esc-i esc-i--sm"><use href="#i-edit"></use></svg>输入</span><span class="esc-badge esc-badge--mono">JSON</span></div>
+        <div class="esc-pane__body esc-pane__body--flush">
+          <textarea id="in" class="esc-textarea" spellcheck="false" aria-label="JSON 输入" style="flex:1 1 auto; min-height:0; height:100%; border:0; border-radius:0; box-shadow:none; background:transparent; font-family:var(--esc-font-mono); font-size:var(--esc-fs-xs); line-height:1.7; padding:var(--esc-sp-3); resize:none"></textarea>
+        </div>
+        <div class="esc-pane__foot"><span>粘贴 JSON</span><span class="esc-mono" id="st-in">—</span></div>
+      </section>
+      <section class="esc-pane" style="height: 26rem">
+        <div class="esc-pane__head"><span class="esc-pane__title"><svg class="esc-i esc-i--sm"><use href="#i-terminal"></use></svg>结果</span><span class="esc-push"></span><span class="esc-badge esc-badge--mono" id="st-time">—</span></div>
+        <div class="esc-pane__body esc-pane__body--flush">
+          <pre id="out" class="esc-code__pre" style="flex:1 1 auto; max-height:none; height:100%; background:transparent; border-radius:0"></pre>
+        </div>
+        <div class="esc-pane__foot"><span><span class="esc-dot esc-dot--ok" style="margin-inline-end:.4rem"></span><span class="esc-mono" id="st-out">—</span></span><span>键 <span class="esc-mono" id="st-keys">—</span> · 深 <span class="esc-mono" id="st-depth">—</span></span></div>
+      </section>
+    </div>
+
+    <div class="esc-card">
+      <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i esc-i--sm"><use href="#i-clock"></use></svg>运行日志</div><span class="esc-section__meta">最近 20 条</span></div>
+      <div class="esc-card__body esc-card__body--flush">
+        <div class="esc-log" id="log" style="max-height:9rem; border:0; border-radius:0; background:transparent"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="esc-statusbar">
+  <span class="esc-statusbar__item"><span class="esc-dot esc-dot--ok esc-dot--pulse"></span>本地处理</span>
+  <span class="esc-statusbar__item">UTF-8</span>
+  <span class="esc-statusbar__item">JSON.parse</span>
+  <span class="esc-statusbar__item esc-statusbar__item--push">Esc UI v1.0</span>
+</footer>
+
+<script type="module">
+import Esc from "../../dist/esc.js";
+
+const $ = (s, r = document) => r.querySelector(s);
+const input = $("#in"), out = $("#out"), errBox = $("#err"), errMsg = $("#err-msg");
+const logBox = $("#log"), stats = { inSize: $("#st-in"), outSize: $("#st-out"), keys: $("#st-keys"), depth: $("#st-depth"), time: $("#st-time") };
+let dirty = false;
+
+function countKeys(v, acc = { n: 0, d: 0 }) {
+  if (v && typeof v === "object") {
+    acc.d += 1;
+    const kids = Array.isArray(v) ? v : Object.keys(v);
+    acc.n += Array.isArray(v) ? 0 : kids.length;
+    for (const k of kids) countKeys(Array.isArray(v) ? v[k] : v[k], acc);
+  }
+  return acc;
+}
+
+function bytes(s) { return new Blob([s]).size; }
+
+function human(b) {
+  if (b < 1024) return b + " B";
+  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+  return (b / 1048576).toFixed(2) + " MB";
+}
+
+function log(level, msg) {
+  const line = document.createElement("div");
+  line.className = "esc-log__line";
+  const t = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+  line.innerHTML = '<span class="esc-log__time">' + t + '</span><span class="esc-log__level esc-log__level--' + level + '">' + level + '</span><span class="esc-log__msg"></span>';
+  line.querySelector(".esc-log__msg").textContent = msg;
+  logBox.append(line);
+  logBox.scrollTop = logBox.scrollHeight;
+}
+
+function sortDeep(v) {
+  if (Array.isArray(v)) return v.map(sortDeep);
+  if (v && typeof v === "object") {
+    const out = {};
+    for (const k of Object.keys(v).sort((a, b) => a.localeCompare(b))) out[k] = sortDeep(v[k]);
+    return out;
+  }
+  return v;
+}
+
+function showError(msg) {
+  errBox.hidden = false;
+  errMsg.textContent = msg;
+  out.textContent = "";
+  log("err", msg);
+}
+
+function run({ quiet = false } = {}) {
+  const t0 = performance.now();
+  errBox.hidden = true;
+  const raw = input.value.trim();
+  if (!raw) { out.textContent = ""; log("warn", "输入为空"); return; }
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (e) {
+    showError(String(e.message || e));
+    return;
+  }
+  const mode = document.querySelector("[name=mode]:checked").value;
+  const indent = Number(document.querySelector("[name=indent]:checked").value);
+  const sort = $("#sort").checked;
+  const value = sort ? sortDeep(data) : data;
+  const text = mode === "compact" ? JSON.stringify(value) : JSON.stringify(value, null, indent);
+  out.textContent = text;
+  const ms = performance.now() - t0;
+  const c = countKeys(value);
+  stats.inSize.textContent = human(bytes(raw));
+  stats.outSize.textContent = human(bytes(text));
+  stats.keys.textContent = String(c.n);
+  stats.depth.textContent = String(c.d);
+  stats.time.textContent = ms.toFixed(2) + " ms";
+  dirty = true;
+  log("ok", (mode === "compact" ? "压缩" : "格式化") + "完成 · " + text.length + " 字符 · " + ms.toFixed(2) + " ms");
+  if (!quiet) Esc.toast({ title: mode === "compact" ? "已压缩" : "已格式化", body: human(bytes(text)), kind: "ok", timeout: 1800 });
+}
+
+for (const el of document.querySelectorAll("[name=mode],[name=indent],#sort")) {
+  el.addEventListener("change", () => { if (input.value.trim()) run({ quiet: true }); });
+}
+
+$("#run").addEventListener("click", () => run());
+$("#clear").addEventListener("click", () => {
+  input.value = ""; out.textContent = ""; errBox.hidden = true;
+  log("info", "已清空");
+});
+$("#sample").addEventListener("click", () => {
+  input.value = JSON.stringify({ project: "esc-ui", version: "1.0.0", hue: 325, tags: ["design", "tools", "oklch"], author: { name: "咕噜菰落", site: "https://esc.2snap.site" }, features: { light: true, dark: true, hue: true } }, null, 2);
+  run({ quiet: true });
+  log("info", "已载入示例");
+});
+$("#download").addEventListener("click", () => {
+  if (!out.textContent) { Esc.toast({ title: "没有可导出的结果", kind: "warn" }); return; }
+  const blob = new Blob([out.textContent], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "formatted.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  log("ok", "已导出 formatted.json");
+});
+
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); run(); }
+});
+
+log("info", "就绪 · 支持 Ctrl/⌘ + Enter 运行");
+input.value = JSON.stringify({ project: "esc-ui", version: "1.0.0", hue: 325, tags: ["design", "tools", "oklch"] }, null, 2);
+run({ quiet: true });
+logBox.innerHTML = "";
+log("info", "就绪 · 支持 Ctrl/⌘ + Enter 运行");
+log("ok", "示例已载入");
+</script>
+<footer class="esc-footer">
+  <div class="esc-footer__inner">
+    <span>Esc UI · 一套给小工具的设计语言 · <span class="esc-mono">--esc-hue</span> 是唯一的调色旋钮</span>
+    <span class="esc-mono esc-t-2xs">v1.0.0 · MIT · <span data-token="--esc-hue">325</span></span>
+  </div>
+</footer>
+<script src="../../dist/icons.js"></script>
+<script type="module" src="../../dist/esc.js"></script>
+<script type="module" src="../../showcase/assets/live.js"></script>
+</body>
+</html>

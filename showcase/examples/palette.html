@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>色板生成 · Esc UI</title>
+<meta name="description" content="Esc UI 是一套为小工具准备的、由单一色相驱动的设计语言与样式模板。">
+<script src="../../dist/boot.js"></script>
+<link rel="stylesheet" href="../../dist/esc.css">
+<link rel="stylesheet" href="../../showcase/assets/showcase.css">
+</head>
+<body class="esc-app">
+<header class="esc-navbar">
+  <div class="esc-navbar__inner">
+    <a class="esc-nav__brand" href="./index.html" aria-label="Esc UI 首页">
+      <span class="esc-nav__logo"><svg class="esc-i esc-i--sm"><use href="#i-logo"></use></svg></span>
+      Esc UI
+      <span class="esc-badge esc-badge--mono esc-badge--outline">v1.0</span>
+    </a>
+    <nav class="esc-nav" aria-label="主导航">
+      <a class="esc-nav__link" href="./../index.html">总览</a>
+      <a class="esc-nav__link" href="./../foundations.html">基础</a>
+      <a class="esc-nav__link" href="./../components.html">组件</a>
+      <a class="esc-nav__link" href="./../examples/json-tool.html">示例</a>
+    </nav>
+    <div class="esc-navbar__actions">
+      <div class="esc-pop" data-esc-pop>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <div class="esc-pop__panel" id="esc-hue-pop" style="--esc-pop-w: 17rem">
+          <div class="esc-hue">
+            <div class="esc-hue__head">
+              <span class="esc-hue__title"><svg class="esc-i"><use href="#i-palette"></use></svg>主题色</span>
+              <span class="esc-hue__readout" data-esc-hue-value>325</span>
+            </div>
+            <div class="esc-slider esc-slider--hue">
+              <input type="range" min="0" max="360" step="1" value="325" data-esc-hue-input aria-label="色相">
+            </div>
+            <div class="esc-hue__presets" role="radiogroup" aria-label="预设色相"><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:0" data-esc-hue-preset="0" aria-label="色相 0"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:35" data-esc-hue-preset="35" aria-label="色相 35"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:70" data-esc-hue-preset="70" aria-label="色相 70"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:110" data-esc-hue-preset="110" aria-label="色相 110"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:150" data-esc-hue-preset="150" aria-label="色相 150"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:190" data-esc-hue-preset="190" aria-label="色相 190"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:230" data-esc-hue-preset="230" aria-label="色相 230"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:270" data-esc-hue-preset="270" aria-label="色相 270"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:300" data-esc-hue-preset="300" aria-label="色相 300"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:325" data-esc-hue-preset="325" aria-label="色相 325"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:345" data-esc-hue-preset="345" aria-label="色相 345"></button></div>
+            <div class="esc-hue__foot">
+              <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
+              <div class="esc-theme" role="group" aria-label="亮暗模式">
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+        <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
+        <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
+        <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="esc-app__main">
+  <div class="esc-stack" style="gap: var(--esc-sp-4)">
+    <div class="esc-row esc-row--between">
+      <div class="esc-stack esc-stack--tight">
+        <span class="esc-eyebrow">Example 03 · 生成器</span>
+        <h1 class="esc-title">色板生成</h1>
+        <p class="esc-t-xs esc-dim">全局色相 + 局部彩度/明度，生成一组同源色板，并检查它们与页面底色的对比度。</p>
+      </div>
+      <span class="esc-badge esc-badge--accent esc-badge--mono">OKLCH</span>
+    </div>
+
+    <div class="esc-split" style="--esc-split-aside: 21rem">
+      <div class="esc-stack">
+        <section class="esc-card esc-card--accent">
+          <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i esc-i--sm"><use href="#i-palette"></use></svg>参数</div><span class="esc-badge esc-badge--mono esc-badge--outline">实时</span></div>
+          <div class="esc-card__body">
+            <div class="esc-slider esc-slider--hue"><div class="esc-slider__head"><span class="esc-slider__label">色相（全局）</span><span class="esc-slider__value" id="hue-val" data-esc-value>325</span></div>
+              <input type="range" id="hue" min="0" max="360" value="325" aria-label="色相"></div>
+            <div class="esc-slider"><div class="esc-slider__head"><span class="esc-slider__label">彩度</span><span class="esc-slider__value" id="chroma-val" data-esc-value>13</span></div>
+              <input type="range" id="chroma" min="0" max="30" value="13" aria-label="彩度"></div>
+            <div class="esc-slider"><div class="esc-slider__head"><span class="esc-slider__label">明度</span><span class="esc-slider__value" id="light-val" data-esc-value>70</span></div>
+              <input type="range" id="light" min="40" max="85" value="70" aria-label="明度"></div>
+            <div class="esc-field"><span class="esc-field__label">和谐关系</span>
+              <div class="esc-seg" role="group" aria-label="和谐关系" style="flex-wrap:wrap">
+                <label class="esc-seg__item"><input type="radio" name="harmony" value="mono" checked>单色</label>
+                <label class="esc-seg__item"><input type="radio" name="harmony" value="analogous">类似</label>
+                <label class="esc-seg__item"><input type="radio" name="harmony" value="complementary">互补</label>
+                <label class="esc-seg__item"><input type="radio" name="harmony" value="triadic">三角</label>
+                <label class="esc-seg__item"><input type="radio" name="harmony" value="tetradic">四角</label>
+              </div>
+            </div>
+          </div>
+          <div class="esc-card__foot"><button class="esc-btn esc-btn--primary esc-btn--wide" type="button" id="apply"><svg class="esc-i esc-i--sm"><use href="#i-copy"></use></svg>复制 CSS 变量</button></div>
+        </section>
+        <div class="esc-alert esc-alert--info">
+          <span class="esc-alert__icon"><svg class="esc-i"><use href="#i-info"></use></svg></span>
+          <div class="esc-alert__text"><span class="esc-alert__title">对比度是算出来的，不是猜的</span><span class="esc-alert__body">右侧数值为色块与当前页面底色的 WCAG 对比度，≥ 4.5:1 才适合作为文字色。</span></div>
+        </div>
+      </div>
+
+      <div class="esc-stack">
+        <section class="esc-card">
+          <div class="esc-card__head"><div class="esc-card__title">生成结果</div><span class="esc-section__meta">点色块复制 HEX</span></div>
+          <div class="esc-card__body"><div class="esc-swatches" id="swatches"></div></div>
+        </section>
+        <section class="esc-card">
+          <div class="esc-card__head"><div class="esc-card__title">对比度检查</div><span class="esc-badge esc-badge--mono">vs 页面底色</span></div>
+          <div class="esc-card__body"><div class="esc-kv" id="contrast"></div></div>
+        </section>
+        <section class="esc-card">
+          <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i esc-i--sm"><use href="#i-code"></use></svg>导出</div>
+            <button class="esc-copy" type="button" data-esc-copy="#export" data-esc-copy-toast="off"><span class="esc-copy__icon esc-copy__copy"><svg class="esc-i esc-i--sm"><use href="#i-copy"></use></svg></span><span class="esc-copy__icon esc-copy__ok"><svg class="esc-i esc-i--sm"><use href="#i-check"></use></svg></span>复制</button>
+          </div>
+          <div class="esc-card__body esc-card__body--flush"><pre class="esc-code__pre" id="export" style="max-height:12rem"></pre></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="esc-statusbar">
+  <span class="esc-statusbar__item"><span class="esc-dot esc-dot--accent"></span>OKLCH → sRGB</span>
+  <span class="esc-statusbar__item">WCAG 2.1 对比度</span>
+  <span class="esc-statusbar__item esc-statusbar__item--push">Esc UI v1.0</span>
+</footer>
+
+<script type="module">
+import Esc, { getHue, setHue } from "../../dist/esc.js";
+
+const $ = (s) => document.querySelector(s);
+const probe = document.createElement("canvas");
+probe.width = probe.height = 1;
+const ctx = probe.getContext("2d", { willReadFrequently: true });
+
+function toRgb(color) {
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = "#000";
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
+}
+const hex = (rgb) => "#" + rgb.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
+const lum = (rgb) => rgb.map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; })
+  .reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (a, b) => { const l1 = lum(a), l2 = lum(b); return ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)); };
+
+const HARMONY = {
+  mono: [0, 0, 0, 0, 0, 0],
+  analogous: [-36, -18, 0, 18, 36, 54],
+  complementary: [0, 0, 180, 180, 0, 180],
+  triadic: [0, 120, 240, 0, 120, 240],
+  tetradic: [0, 90, 180, 270, 45, 135],
+};
+const LIGHT = [0.72, 0.64, 0.56, 0.78, 0.68, 0.6];
+
+function colors() {
+  const base = Number($("#hue").value);
+  const c = Number($("#chroma").value) / 100;
+  const l = Number($("#light").value) / 100;
+  const kind = document.querySelector("[name=harmony]:checked").value;
+  return HARMONY[kind].map((off, i) => {
+    const lightness = Math.min(0.94, Math.max(0.22, l + (LIGHT[i] - 0.7)));
+    return { i: i + 1, hue: (base + off + 360) % 360, l: lightness, c };
+  });
+}
+
+function render() {
+  const list = colors();
+  const grid = $("#swatches");
+  const table = $("#contrast");
+  const bg = toRgb(getComputedStyle(document.documentElement).getPropertyValue("--esc-bg").trim() || "#ffffff");
+  grid.innerHTML = "";
+  table.innerHTML = "";
+  const css = [];
+
+  list.forEach((col) => {
+    const color = "oklch(" + col.l.toFixed(3) + " " + col.c.toFixed(3) + " " + col.hue.toFixed(1) + ")";
+    const rgb = toRgb(color);
+    const h = hex(rgb);
+    css.push("  --esc-c" + col.i + ": " + color + ";");
+    const ratio = contrast(rgb, bg);
+    const pass = ratio >= 4.5 ? "ok" : ratio >= 3 ? "warn" : "danger";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "esc-swatch";
+    btn.innerHTML = '<span class="esc-swatch__chip" style="--c:' + h + '"></span>'
+      + '<span class="esc-swatch__label">c' + col.i + " · h" + Math.round(col.hue) + "</span>"
+      + '<span class="esc-swatch__value">' + h + "</span>";
+    btn.addEventListener("click", async () => {
+      await Esc.copy(h);
+      Esc.toast({ title: "已复制 " + h, kind: "ok", timeout: 1200 });
+    });
+    grid.append(btn);
+
+    const row = document.createElement("div");
+    row.className = "esc-kv__row";
+    row.innerHTML = '<dt class="esc-row esc-row--tight" style="gap:.5rem"><span class="esc-swatch__chip" style="--c:' + h + '; width:1rem; height:1rem; display:inline-block"></span><span class="esc-mono esc-t-2xs">' + h + "</span></dt>"
+      + '<dd><span class="esc-badge esc-badge--' + pass + ' esc-badge--mono">' + ratio.toFixed(2) + ":1</span></dd>";
+    table.append(row);
+  });
+
+  $("#export").textContent = ":root {\n" + css.join("\n") + "\n}";
+  $("#hue-val").textContent = $("#hue").value;
+  $("#chroma-val").textContent = (Number($("#chroma").value) / 100).toFixed(2);
+  $("#light-val").textContent = (Number($("#light").value) / 100).toFixed(2);
+}
+
+for (const id of ["#chroma", "#light"]) $(id).addEventListener("input", render);
+$("#hue").addEventListener("input", () => { setHue(Number($("#hue").value)); render(); });
+document.querySelectorAll("[name=harmony]").forEach((el) => el.addEventListener("change", render));
+document.addEventListener("esc:hue", () => { $("#hue").value = String(getHue()); render(); });
+
+$("#apply").addEventListener("click", async () => {
+  await Esc.copy($("#export").textContent);
+  Esc.toast({ title: "已复制 CSS 变量", kind: "ok" });
+});
+
+$("#hue").value = String(getHue());
+render();
+</script>
+<footer class="esc-footer">
+  <div class="esc-footer__inner">
+    <span>Esc UI · 一套给小工具的设计语言 · <span class="esc-mono">--esc-hue</span> 是唯一的调色旋钮</span>
+    <span class="esc-mono esc-t-2xs">v1.0.0 · MIT · <span data-token="--esc-hue">325</span></span>
+  </div>
+</footer>
+<script src="../../dist/icons.js"></script>
+<script type="module" src="../../dist/esc.js"></script>
+<script type="module" src="../../showcase/assets/live.js"></script>
+</body>
+</html>

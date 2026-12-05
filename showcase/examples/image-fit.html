@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片尺寸换算 · Esc UI</title>
+<meta name="description" content="Esc UI 是一套为小工具准备的、由单一色相驱动的设计语言与样式模板。">
+<script src="../../dist/boot.js"></script>
+<link rel="stylesheet" href="../../dist/esc.css">
+<link rel="stylesheet" href="../../showcase/assets/showcase.css">
+</head>
+<body class="esc-app">
+<header class="esc-navbar">
+  <div class="esc-navbar__inner">
+    <a class="esc-nav__brand" href="./index.html" aria-label="Esc UI 首页">
+      <span class="esc-nav__logo"><svg class="esc-i esc-i--sm"><use href="#i-logo"></use></svg></span>
+      Esc UI
+      <span class="esc-badge esc-badge--mono esc-badge--outline">v1.0</span>
+    </a>
+    <nav class="esc-nav" aria-label="主导航">
+      <a class="esc-nav__link" href="./../index.html">总览</a>
+      <a class="esc-nav__link" href="./../foundations.html">基础</a>
+      <a class="esc-nav__link" href="./../components.html">组件</a>
+      <a class="esc-nav__link" href="./../examples/json-tool.html">示例</a>
+    </nav>
+    <div class="esc-navbar__actions">
+      <div class="esc-pop" data-esc-pop>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <div class="esc-pop__panel" id="esc-hue-pop" style="--esc-pop-w: 17rem">
+          <div class="esc-hue">
+            <div class="esc-hue__head">
+              <span class="esc-hue__title"><svg class="esc-i"><use href="#i-palette"></use></svg>主题色</span>
+              <span class="esc-hue__readout" data-esc-hue-value>325</span>
+            </div>
+            <div class="esc-slider esc-slider--hue">
+              <input type="range" min="0" max="360" step="1" value="325" data-esc-hue-input aria-label="色相">
+            </div>
+            <div class="esc-hue__presets" role="radiogroup" aria-label="预设色相"><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:0" data-esc-hue-preset="0" aria-label="色相 0"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:35" data-esc-hue-preset="35" aria-label="色相 35"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:70" data-esc-hue-preset="70" aria-label="色相 70"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:110" data-esc-hue-preset="110" aria-label="色相 110"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:150" data-esc-hue-preset="150" aria-label="色相 150"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:190" data-esc-hue-preset="190" aria-label="色相 190"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:230" data-esc-hue-preset="230" aria-label="色相 230"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:270" data-esc-hue-preset="270" aria-label="色相 270"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:300" data-esc-hue-preset="300" aria-label="色相 300"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:325" data-esc-hue-preset="325" aria-label="色相 325"></button><button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:345" data-esc-hue-preset="345" aria-label="色相 345"></button></div>
+            <div class="esc-hue__foot">
+              <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
+              <div class="esc-theme" role="group" aria-label="亮暗模式">
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+        <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
+        <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
+        <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="esc-app__main">
+  <div class="esc-stack" style="gap: var(--esc-sp-4)">
+    <div class="esc-row esc-row--between">
+      <div class="esc-stack esc-stack--tight">
+        <span class="esc-eyebrow">Example 02 · 计算器</span>
+        <h1 class="esc-title">图片尺寸换算</h1>
+        <p class="esc-t-xs esc-dim">给定原始尺寸与目标比例，算出裁切后的输出尺寸、像素量与预估体积。</p>
+      </div>
+      <span class="esc-badge esc-badge--mono esc-badge--outline">本地计算</span>
+    </div>
+
+    <div class="esc-split" style="--esc-split-aside: 22rem">
+      <div class="esc-stack">
+        <section class="esc-card">
+          <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i esc-i--sm"><use href="#i-image"></use></svg>原始尺寸</div></div>
+          <div class="esc-card__body">
+            <label class="esc-drop" id="drop" data-esc-drop>
+              <input type="file" accept="image/*" hidden>
+              <span class="esc-drop__icon"><svg class="esc-i"><use href="#i-upload"></use></svg></span>
+              <span class="esc-drop__title">拖入一张图片</span>
+              <span class="esc-drop__hint" data-esc-drop-name>或点击选择，自动读取宽高</span>
+            </label>
+            <div class="esc-grid esc-grid--2" style="--esc-gap: var(--esc-sp-3)">
+              <div class="esc-field"><span class="esc-field__label">宽</span>
+                <div class="esc-stepper"><button class="esc-stepper__btn" type="button" data-esc-step="-1" aria-label="减少"><svg class="esc-i esc-i--sm"><use href="#i-minus"></use></svg></button><input class="esc-stepper__value" id="w" type="number" value="1920" min="1" aria-label="宽"><button class="esc-stepper__btn" type="button" data-esc-step="1" aria-label="增加"><svg class="esc-i esc-i--sm"><use href="#i-plus"></use></svg></button></div>
+              </div>
+              <div class="esc-field"><span class="esc-field__label">高</span>
+                <div class="esc-stepper"><button class="esc-stepper__btn" type="button" data-esc-step="-1" aria-label="减少"><svg class="esc-i esc-i--sm"><use href="#i-minus"></use></svg></button><input class="esc-stepper__value" id="h" type="number" value="1080" min="1" aria-label="高"><button class="esc-stepper__btn" type="button" data-esc-step="1" aria-label="增加"><svg class="esc-i esc-i--sm"><use href="#i-plus"></use></svg></button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="esc-card">
+          <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i esc-i--sm"><use href="#i-target"></use></svg>目标设置</div></div>
+          <div class="esc-card__body">
+            <div class="esc-field"><span class="esc-field__label">比例</span>
+              <div class="esc-seg" role="group" aria-label="目标比例">
+                <label class="esc-seg__item"><input type="radio" name="ratio" value="16:9" data-label="16:9" checked>16:9</label>
+                <label class="esc-seg__item"><input type="radio" name="ratio" value="4:3" data-label="4:3">4:3</label>
+                <label class="esc-seg__item"><input type="radio" name="ratio" value="1:1" data-label="1:1">1:1</label>
+                <label class="esc-seg__item"><input type="radio" name="ratio" value="3:2" data-label="3:2">3:2</label>
+              </div>
+            </div>
+            <div class="esc-slider"><div class="esc-slider__head"><span class="esc-slider__label">质量</span><span class="esc-slider__value" id="q-val" data-esc-value>82%</span></div>
+              <input type="range" id="q" min="40" max="100" value="82" aria-label="质量"></div>
+            <div class="esc-field"><label class="esc-field__label" for="fmt">导出格式</label>
+              <div class="esc-select"><select id="fmt"><option value="webp" selected>WebP</option><option value="avif">AVIF</option><option value="jpg">JPEG</option><option value="png">PNG</option></select></div>
+            </div>
+            <label class="esc-switch"><input type="checkbox" id="up" role="switch"><span class="esc-switch__track"></span>允许放大到 1600px</label>
+          </div>
+        </section>
+      </div>
+
+      <div class="esc-stack">
+        <section class="esc-card esc-card--accent">
+          <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i esc-i--sm"><use href="#i-image"></use></svg>输出</div>
+            <button class="esc-copy" type="button" id="copy"><span class="esc-copy__icon esc-copy__copy"><svg class="esc-i esc-i--sm"><use href="#i-copy"></use></svg></span><span class="esc-copy__icon esc-copy__ok"><svg class="esc-i esc-i--sm"><use href="#i-check"></use></svg></span>复制</button>
+          </div>
+          <div class="esc-card__body">
+            <div class="esc-readout esc-readout--lg esc-readout--accent">
+              <span class="esc-readout__label">输出尺寸</span>
+              <span class="esc-readout__value"><span id="out-w">1,920</span> × <span id="out-h">1,080</span></span>
+            </div>
+            <div class="esc-grid esc-grid--3" style="--esc-gap: var(--esc-sp-3)">
+              <div class="esc-stat"><span class="esc-stat__label">像素</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="out-px">2.07 MP</span></div>
+              <div class="esc-stat"><span class="esc-stat__label">预估体积</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="out-size">—</span></div>
+              <div class="esc-stat"><span class="esc-stat__label">比例</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="out-ratio">1.78:1</span></div>
+            </div>
+            <div class="esc-divider"></div>
+            <div class="esc-row esc-row--between"><span class="esc-t-xs esc-dim">裁切</span><span class="esc-mono esc-t-xs" id="crop">—</span></div>
+            <div class="esc-row esc-row--between"><span class="esc-t-xs esc-dim">格式</span><span class="esc-mono esc-t-xs" id="fmt-val">WEBP</span></div>
+          </div>
+        </section>
+        <section class="esc-card">
+          <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i esc-i--sm"><use href="#i-clock"></use></svg>最近计算</div></div>
+          <div class="esc-card__body esc-card__body--flush">
+            <ul class="esc-list" id="history" style="padding: var(--esc-sp-2)"></ul>
+          </div>
+        </section>
+        <div class="esc-alert esc-alert--neutral">
+          <span class="esc-alert__icon"><svg class="esc-i"><use href="#i-info"></use></svg></span>
+          <div class="esc-alert__text"><span class="esc-alert__title">体积为估算值</span><span class="esc-alert__body">真实编码后的体积取决于画面复杂度，仅供排期参考。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="esc-statusbar">
+  <span class="esc-statusbar__item"><span class="esc-dot esc-dot--accent"></span>实时计算</span>
+  <span class="esc-statusbar__item">webp · avif · jpg · png</span>
+  <span class="esc-statusbar__item esc-statusbar__item--push">Esc UI v1.0</span>
+</footer>
+
+<script type="module">
+import Esc from "../../dist/esc.js";
+const $ = (s) => document.querySelector(s);
+const state = { w: 1920, h: 1080, ratio: 16 / 9, ratioLabel: "16:9" };
+const history = [];
+
+function format(n) { return n.toLocaleString("en-US"); }
+
+function estimate(px, quality, format) {
+  const bpp = format === "avif" ? 0.09 : format === "webp" ? 0.13 : format === "png" ? 0.6 : 0.22;
+  const bytes = px * bpp * (0.35 + quality / 145);
+  return bytes < 1048576 ? (bytes / 1024).toFixed(0) + " KB" : (bytes / 1048576).toFixed(2) + " MB";
+}
+
+function compute() {
+  const allowUp = $("#up").checked;
+  const quality = Number($("#q").value);
+  const fmt = $("#fmt").value;
+  const r = state.ratio;
+  let ow, oh;
+  if (state.w / state.h > r) { oh = state.h; ow = Math.round(oh * r); }
+  else { ow = state.w; oh = Math.round(ow / r); }
+  if (allowUp) {
+    const scale = Math.max(1, 1600 / ow);
+    if (scale > 1) { ow = Math.round(ow * scale); oh = Math.round(oh * scale); }
+  }
+  const px = ow * oh;
+  $("#out-w").textContent = format(ow);
+  $("#out-h").textContent = format(oh);
+  $("#out-px").textContent = (px / 1e6).toFixed(2) + " MP";
+  $("#out-size").textContent = estimate(px, quality, fmt);
+  $("#out-ratio").textContent = (ow / oh).toFixed(2) + ":1";
+  $("#crop").textContent = ow < state.w || oh < state.h
+    ? "裁掉 " + format(state.w - ow) + " × " + format(state.h - oh) + " px"
+    : "无需裁切";
+  $("#q-val").textContent = quality + "%";
+  $("#fmt-val").textContent = fmt.toUpperCase();
+}
+
+function pushHistory() {
+  const item = state.w + "×" + state.h + " → " + $("#out-w").textContent + "×" + $("#out-h").textContent;
+  history.unshift(item);
+  history.length = Math.min(history.length, 4);
+  const list = $("#history");
+  list.innerHTML = "";
+  history.forEach((h, i) => {
+    const li = document.createElement("li");
+    li.className = "esc-list__item" + (i === 0 ? "" : "");
+    li.innerHTML = '<span class="esc-list__lead"><svg class="esc-i esc-i--sm"><use href="#i-clock"></use></svg></span><div class="esc-list__body"><span class="esc-list__title"></span></div><span class="esc-list__trail">刚刚</span>';
+    li.querySelector(".esc-list__title").textContent = h;
+    list.append(li);
+  });
+}
+
+function setSize(w, h, silent) {
+  state.w = Math.max(1, Math.round(w));
+  state.h = Math.max(1, Math.round(h));
+  $("#w").value = String(state.w);
+  $("#h").value = String(state.h);
+  compute();
+  if (!silent) Esc.setHue(Esc.getHue());
+}
+
+for (const id of ["#w", "#h"]) {
+  $(id).addEventListener("input", () => setSize(Number($("#w").value), Number($("#h").value), true));
+}
+for (const el of document.querySelectorAll("[name=ratio]")) {
+  el.addEventListener("change", () => {
+    const v = el.value;
+    state.ratioLabel = el.dataset.label || v;
+    state.ratio = v === "free" ? state.w / state.h : Number(v.split(":")[0]) / Number(v.split(":")[1]);
+    compute(); pushHistory();
+    Esc.toast({ title: "比例 " + state.ratioLabel, kind: "info", timeout: 1200 });
+  });
+}
+$("#up").addEventListener("change", () => { compute(); pushHistory(); });
+$("#q").addEventListener("input", compute);
+$("#fmt").addEventListener("change", compute);
+$("#copy").addEventListener("click", async () => {
+  await Esc.copy($("#out-w").textContent + " × " + $("#out-h").textContent + " px · " + $("#out-size").textContent);
+  Esc.toast({ title: "已复制输出尺寸", kind: "ok", timeout: 1500 });
+});
+
+const drop = $("#drop");
+drop.addEventListener("esc:files", async (e) => {
+  const file = e.detail.files[0];
+  if (!file) return;
+  const name = drop.querySelector("[data-esc-drop-name]");
+  name.textContent = file.name + " · " + (file.size / 1024).toFixed(0) + " KB";
+  try {
+    const bmp = await createImageBitmap(file);
+    setSize(bmp.width, bmp.height, true);
+    compute(); pushHistory();
+    Esc.toast({ title: "已读取尺寸", body: bmp.width + " × " + bmp.height, kind: "ok" });
+  } catch {
+    Esc.toast({ title: "无法读取该图片", kind: "danger" });
+  }
+});
+
+compute();
+pushHistory();
+</script>
+<footer class="esc-footer">
+  <div class="esc-footer__inner">
+    <span>Esc UI · 一套给小工具的设计语言 · <span class="esc-mono">--esc-hue</span> 是唯一的调色旋钮</span>
+    <span class="esc-mono esc-t-2xs">v1.0.0 · MIT · <span data-token="--esc-hue">325</span></span>
+  </div>
+</footer>
+<script src="../../dist/icons.js"></script>
+<script type="module" src="../../dist/esc.js"></script>
+<script type="module" src="../../showcase/assets/live.js"></script>
+</body>
+</html>
