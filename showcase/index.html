@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>总览 · Esc UI</title>
+<meta name="description" content="Esc UI 是一套为小工具准备的、由单一色相驱动的设计语言与样式模板。">
+<script src="../dist/boot.js"></script>
+<link rel="stylesheet" href="../dist/esc.css">
+<link rel="stylesheet" href="../showcase/assets/showcase.css">
+</head>
+<body class="esc-app">
+<header class="esc-navbar">
+  <div class="esc-navbar__inner">
+    <a class="esc-nav__brand" href="./index.html" aria-label="Esc UI 首页">
+      <span class="esc-nav__logo"><svg class="esc-i esc-i--sm"><use href="#i-logo"></use></svg></span>
+      Esc UI
+      <span class="esc-badge esc-badge--mono esc-badge--outline">v1.0</span>
+    </a>
+    <nav class="esc-nav" aria-label="主导航">
+      <a class="esc-nav__link is-current" aria-current="page" href="./index.html">总览</a>
+      <a class="esc-nav__link" href="./foundations.html">基础</a>
+      <a class="esc-nav__link" href="./components.html">组件</a>
+      <a class="esc-nav__link" href="./examples/json-tool.html">示例</a>
+    </nav>
+    <div class="esc-navbar__actions">
+      <div class="esc-pop" data-esc-pop>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <div class="esc-pop__panel" id="esc-hue-pop" style="--esc-pop-w: 17rem">
+          <div class="esc-hue">
+            <div class="esc-hue__head">
+              <span class="esc-hue__title"><svg class="esc-i"><use href="#i-palette"></use></svg>主题色</span>
+              <span class="esc-hue__readout" data-esc-hue-value>325</span>
+            </div>
+            <div class="esc-slider esc-slider--hue">
+              <input type="range" min="0" max="360" step="1" value="325" data-esc-hue-input aria-label="色相">
+            </div>
+            <div class="esc-hue__presets" role="radiogroup" aria-label="预设色相">
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:0" data-esc-hue-preset="0" aria-label="色相 0"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:35" data-esc-hue-preset="35" aria-label="色相 35"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:70" data-esc-hue-preset="70" aria-label="色相 70"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:110" data-esc-hue-preset="110" aria-label="色相 110"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:150" data-esc-hue-preset="150" aria-label="色相 150"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:190" data-esc-hue-preset="190" aria-label="色相 190"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:230" data-esc-hue-preset="230" aria-label="色相 230"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:270" data-esc-hue-preset="270" aria-label="色相 270"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:300" data-esc-hue-preset="300" aria-label="色相 300"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:325" data-esc-hue-preset="325" aria-label="色相 325"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:345" data-esc-hue-preset="345" aria-label="色相 345"></button>
+            </div>
+            <div class="esc-hue__foot">
+              <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
+              <div class="esc-theme" role="group" aria-label="亮暗模式">
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+        <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
+        <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
+        <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="esc-page esc-flow">
+
+  <!-- hero ------------------------------------------------------------- -->
+  <section class="doc-hero esc-glow">
+    <span class="esc-eyebrow">Design system · template</span>
+    <div class="esc-row esc-row--tight">
+      <span class="doc-mark"><svg class="esc-i"><use href="#i-logo"></use></svg></span>
+      <h1 class="doc-hero__title">Esc UI</h1>
+    </div>
+    <p class="doc-hero__lede">
+      一套为「小工具」准备的统一设计语言：按钮、滑块、列表、浮层、表格、空状态，
+      全部由 <span class="esc-mono">--esc-hue</span> 一个变量驱动。
+      换色相，整套界面换气质；换主题，明暗两套都成立。
+    </p>
+    <div class="esc-row">
+      <a class="esc-btn esc-btn--primary esc-btn--lg" href="./components.html">浏览组件 <svg class="esc-i"><use href="#i-arrow-right"></use></svg></a>
+      <a class="esc-btn esc-btn--outline esc-btn--lg" href="./examples/json-tool.html">看一个真实工具</a>
+      <a class="esc-btn esc-btn--ghost esc-btn--lg" href="./foundations.html">基础规范</a>
+    </div>
+    <div class="esc-row esc-row--tight">
+      <span class="esc-chip" aria-pressed="true">纯 CSS</span>
+      <span class="esc-chip" aria-pressed="true">零依赖</span>
+      <span class="esc-chip" aria-pressed="true">OKLCH 色相引擎</span>
+      <span class="esc-chip" aria-pressed="true">浅色 / 深色</span>
+      <span class="esc-chip" aria-pressed="true">键盘可达</span>
+      <span class="esc-chip" aria-pressed="true">离屏可用</span>
+    </div>
+  </section>
+
+  <!-- live playground -------------------------------------------------- -->
+  <section class="esc-grid esc-grid--wide">
+    <div class="esc-card esc-card--accent">
+      <div class="esc-card__head">
+        <div class="esc-card__title"><svg class="esc-i"><use href="#i-sliders"></use></svg>现场调校 · 唯一旋钮</div>
+        <span class="esc-badge esc-badge--mono esc-badge--outline">--esc-hue</span>
+      </div>
+      <div class="esc-card__body">
+        <div class="esc-slider esc-slider--hue">
+          <div class="esc-slider__head">
+            <span class="esc-slider__label">色相</span>
+            <span class="esc-slider__value" data-esc-hue-value>325</span>
+          </div>
+          <input type="range" min="0" max="360" step="1" value="325" data-esc-hue-input aria-label="色相">
+          <div class="esc-slider__scale"><span>0 红</span><span>120 绿</span><span>240 蓝</span><span>360</span></div>
+        </div>
+        <div class="esc-row esc-row--between">
+          <div class="esc-hue__presets" role="radiogroup" aria-label="预设色相">
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:0" data-esc-hue-preset="0" aria-label="色相 0"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:35" data-esc-hue-preset="35" aria-label="色相 35"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:70" data-esc-hue-preset="70" aria-label="色相 70"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:110" data-esc-hue-preset="110" aria-label="色相 110"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:150" data-esc-hue-preset="150" aria-label="色相 150"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:190" data-esc-hue-preset="190" aria-label="色相 190"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:230" data-esc-hue-preset="230" aria-label="色相 230"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:270" data-esc-hue-preset="270" aria-label="色相 270"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:300" data-esc-hue-preset="300" aria-label="色相 300"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:325" data-esc-hue-preset="325" aria-label="色相 325"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:345" data-esc-hue-preset="345" aria-label="色相 345"></button>
+          </div>
+          <div class="esc-row esc-row--tight">
+            <div class="esc-theme" role="group" aria-label="亮暗模式">
+              <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+              <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+              <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+            </div>
+            <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>恢复默认</button>
+          </div>
+        </div>
+        <div class="esc-divider"></div>
+        <div class="esc-swatches">
+            <div class="esc-swatch" data-live-token="--esc-accent">
+              <span class="esc-swatch__chip"></span>
+              <span class="esc-swatch__label">accent</span>
+              <span class="esc-swatch__value"></span>
+            </div>
+            <div class="esc-swatch" data-live-token="--esc-accent-soft">
+              <span class="esc-swatch__chip"></span>
+              <span class="esc-swatch__label">accent-soft</span>
+              <span class="esc-swatch__value"></span>
+            </div>
+            <div class="esc-swatch" data-live-token="--esc-accent-soft-fg">
+              <span class="esc-swatch__chip"></span>
+              <span class="esc-swatch__label">accent-soft-fg</span>
+              <span class="esc-swatch__value"></span>
+            </div>
+            <div class="esc-swatch" data-live-token="--esc-surface-2">
+              <span class="esc-swatch__chip"></span>
+              <span class="esc-swatch__label">surface-2</span>
+              <span class="esc-swatch__value"></span>
+            </div>
+            <div class="esc-swatch" data-live-token="--esc-well">
+              <span class="esc-swatch__chip"></span>
+              <span class="esc-swatch__label">well</span>
+              <span class="esc-swatch__value"></span>
+            </div>
+            <div class="esc-swatch" data-live-token="--esc-fg">
+              <span class="esc-swatch__chip"></span>
+              <span class="esc-swatch__label">fg</span>
+              <span class="esc-swatch__value"></span>
+            </div>
+        </div>
+      </div>
+      <div class="esc-card__foot esc-card__foot--start">
+        <span class="esc-field__hint">滑块、色块、文字全部实时读取同一批 token，没有任何重复定义。</span>
+      </div>
+    </div>
+
+    <div class="esc-stack">
+      <div class="esc-card">
+        <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i"><use href="#i-layers"></use></svg>四层表面</div></div>
+        <div class="esc-card__body">
+          <div class="esc-well esc-pad-3"><span class="esc-eyebrow">well · 输入与代码</span><div class="esc-t-sm esc-mono esc-mt-2">0xFF · 1.2 MB</div></div>
+          <div class="esc-card esc-pad-3"><span class="esc-eyebrow">surface · 卡片</span><div class="esc-t-sm esc-mt-2">内容承载层</div></div>
+          <div class="esc-card esc-card--plain esc-pad-3" style="background: var(--esc-float); border-color: var(--esc-line)"><span class="esc-eyebrow">float · 浮层</span><div class="esc-t-sm esc-mt-2">弹层、对话框、提示</div></div>
+        </div>
+      </div>
+      <div class="esc-card">
+        <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i"><use href="#i-type"></use></svg>数字先行</div></div>
+        <div class="esc-card__body">
+          <div class="esc-row esc-row--between"><span class="esc-muted esc-t-xs">输出尺寸</span><span class="esc-mono esc-num">1920 × 1080</span></div>
+          <div class="esc-row esc-row--between"><span class="esc-muted esc-t-xs">体积</span><span class="esc-mono esc-num">248.6 KB</span></div>
+          <div class="esc-row esc-row--between"><span class="esc-muted esc-t-xs">耗时</span><span class="esc-mono esc-num">1 284 ms</span></div>
+          <p class="esc-note esc-t-xs esc-muted">凡是用户要读、要比、要复制的值，一律等宽 + tabular-nums。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- principles ------------------------------------------------------- -->
+  <section class="esc-section">
+    <div class="esc-section__head">
+      <div class="esc-stack esc-stack--tight">
+        <span class="esc-eyebrow">01 · Why</span>
+        <h2 class="esc-title esc-title--bare">四条设计原则</h2>
+      </div>
+      <span class="esc-section__meta">它们决定了这套系统里每一个组件的形状</span>
+    </div>
+    <div class="esc-grid esc-grid--4">
+      <div class="esc-card"><div class="esc-card__body">
+        <span class="esc-badge esc-badge--accent esc-badge--mono">01</span>
+        <div class="esc-title esc-title--sm">单一色相</div>
+        <p class="esc-t-xs esc-dim">不用六个品牌色。中性色带一点色相、强调色就是色相本身，改一个变量，整套界面重新协调。</p>
+      </div></div>
+      <div class="esc-card"><div class="esc-card__body">
+        <span class="esc-badge esc-badge--accent esc-badge--mono">02</span>
+        <div class="esc-title esc-title--sm">用层次，不用边框</div>
+        <p class="esc-t-xs esc-dim">页面 / 卡片 / 内凹 / 浮层四层色调区分层级，实线边框只留给结构，其余交给虚线与留白。</p>
+      </div></div>
+      <div class="esc-card"><div class="esc-card__body">
+        <span class="esc-badge esc-badge--accent esc-badge--mono">03</span>
+        <div class="esc-title esc-title--sm">数字先行</div>
+        <p class="esc-t-xs esc-dim">工具的本质是「输入 → 输出」。等宽字体、tabular-nums、标签在上、值在右，扫一眼就懂。</p>
+      </div></div>
+      <div class="esc-card"><div class="esc-card__body">
+        <span class="esc-badge esc-badge--accent esc-badge--mono">04</span>
+        <div class="esc-title esc-title--sm">克制的动效</div>
+        <p class="esc-t-xs esc-dim">只有 hover、按下、入场三种动作，时长 110–320ms，全部尊重 prefers-reduced-motion。</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- signature ------------------------------------------------------- -->
+  <section class="esc-section">
+    <div class="esc-section__head">
+      <div class="esc-stack esc-stack--tight">
+        <span class="esc-eyebrow">02 · Signature</span>
+        <h2 class="esc-title esc-title--bare">三个可识别的记号</h2>
+      </div>
+    </div>
+    <div class="esc-grid esc-grid--3">
+      <div class="esc-card esc-card__body esc-stack">
+        <div class="esc-title esc-title--sm">色相竖条</div>
+        <p class="esc-t-xs esc-dim">标题、选中项、抽屉边缘都有一条 3px 圆角色条，颜色永远是 <code>--esc-accent</code>。</p>
+        <div class="esc-well esc-pad-3"><div class="esc-title">参数面板</div></div>
+      </div>
+      <div class="esc-card esc-card__body esc-stack">
+        <div class="esc-title esc-title--sm">虚线分隔</div>
+        <p class="esc-t-xs esc-dim">卡片头、列表分隔、输入区、空状态底纹都使用同一种虚线，密度统一。</p>
+        <div class="esc-well esc-pad-3">
+          <div class="esc-row esc-row--between esc-t-xs"><span>输入</span><span class="esc-mono">2.4 MB</span></div>
+          <div class="esc-divider"></div>
+          <div class="esc-row esc-row--between esc-t-xs"><span>输出</span><span class="esc-mono">248 KB</span></div>
+        </div>
+      </div>
+      <div class="esc-card esc-card__body esc-stack">
+        <div class="esc-title esc-title--sm">实心刻度滑块</div>
+        <p class="esc-t-xs esc-dim">轨道用色调填满已选区间，拇指是带环的「珠子」，悬停时会微微长大。</p>
+        <div class="esc-slider esc-slider--ticks"><div class="esc-slider__head"><span class="esc-slider__label">强度</span><span class="esc-slider__value" data-esc-value>64</span></div><input type="range" min="0" max="100" value="64" aria-label="强度"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- quick start ------------------------------------------------------ -->
+  <section class="esc-section">
+    <div class="esc-section__head">
+      <div class="esc-stack esc-stack--tight">
+        <span class="esc-eyebrow">03 · Use</span>
+        <h2 class="esc-title esc-title--bare">把模板装进下一个工具</h2>
+      </div>
+      <span class="esc-section__meta">四个文件，零构建，直接引用</span>
+    </div>
+    <div class="esc-grid esc-grid--wide">
+      <div class="esc-stack">
+        <div class="esc-code">
+          <div class="esc-code__head">
+            <span class="esc-code__name">index.html</span>
+            <span class="esc-code__meta">4 行</span>
+            <button class="esc-copy" type="button" data-esc-copy="#quick-1" data-esc-copy-toast="off">
+              <span class="esc-copy__icon esc-copy__copy"><svg class="esc-i esc-i--sm"><use href="#i-copy"></use></svg></span>
+              <span class="esc-copy__icon esc-copy__ok"><svg class="esc-i esc-i--sm"><use href="#i-check"></use></svg></span>
+              复制
+            </button>
+          </div>
+          <pre class="esc-code__pre"><code id="quick-1">&lt;script src="boot.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="esc.min.css"&gt;
+...
+&lt;script src="icons.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="esc.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+        <div class="esc-code">
+          <div class="esc-code__head">
+            <span class="esc-code__name">tool.html</span>
+            <span class="esc-code__meta">一个可用的工具骨架</span>
+            <button class="esc-copy" type="button" data-esc-copy="#quick-2" data-esc-copy-toast="off">
+              <span class="esc-copy__icon esc-copy__copy"><svg class="esc-i esc-i--sm"><use href="#i-copy"></use></svg></span>
+              <span class="esc-copy__icon esc-copy__ok"><svg class="esc-i esc-i--sm"><use href="#i-check"></use></svg></span>
+              复制
+            </button>
+          </div>
+          <pre class="esc-code__pre"><code id="quick-2">&lt;main class="esc-page esc-flow"&gt;
+  &lt;div class="esc-split"&gt;
+    &lt;section class="esc-pane"&gt;…参数…&lt;/section&gt;
+    &lt;section class="esc-pane"&gt;…结果…&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        </div>
+      </div>
+      <div class="esc-stack">
+        <div class="esc-card"><div class="esc-card__body">
+          <div class="esc-title esc-title--sm">三步</div>
+          <ol class="esc-steps esc-steps--stack">
+            <li class="esc-steps__item is-done"><span class="esc-steps__dot"></span>复制 dist</li>
+            <li class="esc-steps__item is-current"><span class="esc-steps__dot"></span>套骨架</li>
+            <li class="esc-steps__item"><span class="esc-steps__dot"></span>调节色相</li>
+          </ol>
+          <p class="esc-t-xs esc-dim">复制 <code>dist/</code> 到新项目，先用 <code>starter/tool.html</code> 起手，再按组件文档往里填。</p>
+        </div></div>
+        <div class="esc-alert esc-alert--info">
+          <span class="esc-alert__icon"><svg class="esc-i"><use href="#i-info"></use></svg></span>
+          <div class="esc-alert__text">
+            <span class="esc-alert__title">本地预览需要一个服务器</span>
+            <span class="esc-alert__body">ES module 不能从 file:// 加载：<code>node scripts/serve.mjs</code> 后访问 localhost:4173 即可。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- explore ---------------------------------------------------------- -->
+  <section class="esc-section">
+    <div class="esc-section__head">
+      <div class="esc-stack esc-stack--tight">
+        <span class="esc-eyebrow">04 · Explore</span>
+        <h2 class="esc-title esc-title--bare">继续往下看</h2>
+      </div>
+    </div>
+    <div class="esc-grid esc-grid--3">
+      <a class="esc-card esc-card--link" href="./foundations.html"><div class="esc-card__body">
+        <span class="esc-badge esc-badge--accent"><svg class="esc-i esc-i--sm"><use href="#i-palette"></use></svg> 基础</span>
+        <div class="esc-title esc-title--sm">颜色、字体、间距、动效</div>
+        <p class="esc-t-xs esc-dim">全部 token 的取值、用途，以及为什么它们随色相而动。</p>
+      </div></a>
+      <a class="esc-card esc-card--link" href="./components.html"><div class="esc-card__body">
+        <span class="esc-badge esc-badge--accent"><svg class="esc-i esc-i--sm"><use href="#i-grid"></use></svg> 组件</span>
+        <div class="esc-title esc-title--sm">40+ 个可直接抄的片段</div>
+        <p class="esc-t-xs esc-dim">按钮、字段、滑块、列表、浮层、表格、空状态，含键盘行为说明。</p>
+      </div></a>
+      <a class="esc-card esc-card--link" href="./examples/json-tool.html"><div class="esc-card__body">
+        <span class="esc-badge esc-badge--accent"><svg class="esc-i esc-i--sm"><use href="#i-terminal"></use></svg> 示例</span>
+        <div class="esc-title esc-title--sm">三个完整小工具</div>
+        <p class="esc-t-xs esc-dim">JSON 格式化、图片尺寸计算、色板生成——都是能跑的真实页面。</p>
+      </div></a>
+    </div>
+  </section>
+
+</main>
+<footer class="esc-footer">
+  <div class="esc-footer__inner">
+    <span>Esc UI · 一套给小工具的设计语言 · <span class="esc-mono">--esc-hue</span> 是唯一的调色旋钮</span>
+    <span class="esc-mono esc-t-2xs">v1.0.0 · MIT · <span data-token="--esc-hue">325</span></span>
+  </div>
+</footer>
+<script src="../dist/icons.js"></script>
+<script type="module" src="../dist/esc.js"></script>
+<script type="module" src="../showcase/assets/live.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/* ============================================================================
+   Documentation-site helpers. This file is NOT part of Esc UI — it only styles
+   the pages in /showcase. Everything tool-facing comes from dist/esc.css.
+   ========================================================================= */
+
+:root {
+  --doc-nav-w: 13rem;
+}
+
+body {
+  background-image: radial-gradient(
+    120% 60% at 50% -10%,
+    color-mix(in oklch, var(--esc-accent) 10%, transparent),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+}
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: var(--doc-nav-w) minmax(0, 1fr);
+  gap: var(--esc-sp-8);
+  align-items: start;
+  padding-block: var(--esc-sp-6) var(--esc-sp-10);
+}
+@media (max-width: 60rem) {
+  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: var(--esc-sp-4); }
+  .doc-layout > .esc-aside { position: static; max-height: none; }
+}
+
+.doc-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esc-sp-4);
+  padding-block: var(--esc-sp-6) var(--esc-sp-2);
+}
+.doc-hero__title {
+  font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: var(--esc-sp-3);
+  flex-wrap: wrap;
+}
+.doc-hero__lede {
+  max-width: 38rem;
+  font-size: var(--esc-fs-lg);
+  line-height: var(--esc-lh-loose);
+  color: var(--esc-fg-2);
+}
+.doc-mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: var(--esc-accent);
+  color: var(--esc-on-accent);
+  box-shadow: var(--esc-shadow-2);
+}
+.doc-mark .esc-i { width: 1.9rem; height: 1.9rem; stroke-width: 1.5; }
+
+.doc-anchor { scroll-margin-top: 5rem; }
+.doc-section { display: flex; flex-direction: column; gap: var(--esc-sp-4); padding-block-start: var(--esc-sp-2); }
+.doc-section__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--esc-sp-3); }
+.doc-section__num {
+  font-family: var(--esc-font-mono);
+  font-size: var(--esc-fs-xs);
+  color: var(--esc-accent-fg);
+  background: var(--esc-accent-soft);
+  border-radius: var(--esc-r-xs);
+  padding: 0.05em 0.45em;
+}
+.doc-note { color: var(--esc-fg-3); font-size: var(--esc-fs-xs); max-width: 46rem; line-height: var(--esc-lh-loose); }
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esc-sp-3);
+  padding: var(--esc-sp-4);
+  border: var(--esc-hair-strong) dashed var(--esc-line);
+  border-radius: var(--esc-r-md);
+  background: color-mix(in oklch, var(--esc-surface), transparent 40%);
+}
+.demo--stack { flex-direction: column; align-items: stretch; }
+.demo--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); align-items: start; }
+.demo--bare { padding: 0; border: 0; background: none; }
+.demo__label {
+  grid-column: 1 / -1;
+  width: 100%;
+  font-family: var(--esc-font-mono);
+  font-size: var(--esc-fs-2xs);
+  color: var(--esc-fg-3);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.spec { width: 100%; font-size: var(--esc-fs-xs); }
+.spec caption { color: var(--esc-fg-3); text-align: start; padding-block-end: var(--esc-sp-2); }
+.spec th, .spec td { padding: 0.4rem 0.6rem; border-block-end: var(--esc-hair-strong) dashed var(--esc-line); text-align: start; vertical-align: top; }
+.spec thead th { font-size: var(--esc-fs-2xs); text-transform: uppercase; letter-spacing: var(--esc-ls-caps); color: var(--esc-fg-3); }
+.spec code { white-space: nowrap; }
+.spec td:last-child { font-family: var(--esc-font-mono); font-size: var(--esc-fs-2xs); color: var(--esc-fg-2); }
+
+.hue-strip { display: flex; height: 2.5rem; border-radius: var(--esc-r-sm); overflow: hidden; border: var(--esc-hair) solid var(--esc-line); }
+.hue-strip > i { flex: 1 1 0; }
+
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: var(--esc-sp-2); }
+.icon-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: var(--esc-sp-2) 0.25rem;
+  border-radius: var(--esc-r-sm);
+  border: var(--esc-hair) solid transparent;
+  color: var(--esc-fg-2);
+  transition: background-color 120ms var(--esc-ease), border-color 120ms var(--esc-ease), color 120ms var(--esc-ease);
+}
+.icon-cell:hover { background: var(--esc-surface-2); border-color: var(--esc-line); color: var(--esc-fg); }
+.icon-cell .esc-i { width: 1.3rem; height: 1.3rem; }
+.icon-cell span { font-family: var(--esc-font-mono); font-size: 0.62rem; color: var(--esc-fg-3); }
+
+.ramp { display: flex; gap: 2px; }
+.ramp > i { flex: 1 1 0; height: 2rem; border-radius: 2px; }
+
+.live-value { font-family: var(--esc-font-mono); font-size: 0.65rem; color: var(--esc-fg-3); }
+
+.doc-kbd-row { display: flex; flex-wrap: wrap; gap: var(--esc-sp-2); align-items: center; font-size: var(--esc-fs-xs); color: var(--esc-fg-3); }
+
+.doc-footer { border-block-start: var(--esc-hair-strong) dashed var(--esc-line); padding-block: var(--esc-sp-6); color: var(--esc-fg-3); font-size: var(--esc-fs-xs); }
+
+.app-preview {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 0;
+  border: var(--esc-hair) solid var(--esc-line);
+  border-radius: var(--esc-r-lg);
+  overflow: hidden;
+  background: var(--esc-bg);
+  min-height: 18rem;
+}
+.app-preview__side {
+  border-inline-end: var(--esc-hair) solid var(--esc-line);
+  background: var(--esc-surface);
+  padding: var(--esc-sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esc-sp-2);
+}
+.app-preview__main { padding: var(--esc-sp-3); display: flex; flex-direction: column; gap: var(--esc-sp-3); }
+@media (max-width: 44rem) {
+  .app-preview { grid-template-columns: minmax(0, 1fr); }
+  .app-preview__side { border-inline-end: 0; border-block-end: var(--esc-hair) solid var(--esc-line); }
+}

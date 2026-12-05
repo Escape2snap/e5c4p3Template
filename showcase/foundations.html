@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基础规范 · Esc UI</title>
+<meta name="description" content="Esc UI 是一套为小工具准备的、由单一色相驱动的设计语言与样式模板。">
+<script src="../dist/boot.js"></script>
+<link rel="stylesheet" href="../dist/esc.css">
+<link rel="stylesheet" href="../showcase/assets/showcase.css">
+</head>
+<body class="esc-app">
+<header class="esc-navbar">
+  <div class="esc-navbar__inner">
+    <a class="esc-nav__brand" href="./index.html" aria-label="Esc UI 首页">
+      <span class="esc-nav__logo"><svg class="esc-i esc-i--sm"><use href="#i-logo"></use></svg></span>
+      Esc UI
+      <span class="esc-badge esc-badge--mono esc-badge--outline">v1.0</span>
+    </a>
+    <nav class="esc-nav" aria-label="主导航">
+      <a class="esc-nav__link" href="./index.html">总览</a>
+      <a class="esc-nav__link is-current" aria-current="page" href="./foundations.html">基础</a>
+      <a class="esc-nav__link" href="./components.html">组件</a>
+      <a class="esc-nav__link" href="./examples/json-tool.html">示例</a>
+    </nav>
+    <div class="esc-navbar__actions">
+      <div class="esc-pop" data-esc-pop>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <div class="esc-pop__panel" id="esc-hue-pop" style="--esc-pop-w: 17rem">
+          <div class="esc-hue">
+            <div class="esc-hue__head">
+              <span class="esc-hue__title"><svg class="esc-i"><use href="#i-palette"></use></svg>主题色</span>
+              <span class="esc-hue__readout" data-esc-hue-value>325</span>
+            </div>
+            <div class="esc-slider esc-slider--hue">
+              <input type="range" min="0" max="360" step="1" value="325" data-esc-hue-input aria-label="色相">
+            </div>
+            <div class="esc-hue__presets" role="radiogroup" aria-label="预设色相">
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:0" data-esc-hue-preset="0" aria-label="色相 0"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:35" data-esc-hue-preset="35" aria-label="色相 35"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:70" data-esc-hue-preset="70" aria-label="色相 70"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:110" data-esc-hue-preset="110" aria-label="色相 110"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:150" data-esc-hue-preset="150" aria-label="色相 150"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:190" data-esc-hue-preset="190" aria-label="色相 190"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:230" data-esc-hue-preset="230" aria-label="色相 230"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:270" data-esc-hue-preset="270" aria-label="色相 270"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:300" data-esc-hue-preset="300" aria-label="色相 300"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:325" data-esc-hue-preset="325" aria-label="色相 325"></button>
+            <button class="esc-hue__dot" role="radio" aria-checked="false" style="--h:345" data-esc-hue-preset="345" aria-label="色相 345"></button>
+            </div>
+            <div class="esc-hue__foot">
+              <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
+              <div class="esc-theme" role="group" aria-label="亮暗模式">
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+        <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
+        <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
+        <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="esc-page esc-flow">
+  <div class="esc-stack esc-stack--tight">
+    <span class="esc-eyebrow">01 · Foundations</span>
+    <h1 class="esc-title esc-title--bare doc-hero__title" style="font-size:var(--esc-fs-3xl)">基础规范</h1>
+    <p class="doc-note">颜色、字体、间距、圆角、阴影、动效与图标。所有数值都以 token 形式暴露，改 token 等于改整套系统。</p>
+  </div>
+
+  <div class="esc-sidebar" style="--esc-aside-w:12rem">
+    <div class="esc-stack">
+
+      <!-- hue model ---------------------------------------------------- -->
+      <section class="doc-section doc-anchor" id="hue">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Colour</span><h2 class="esc-title">色相引擎</h2></div>
+          <span class="esc-badge esc-badge--mono esc-badge--accent" data-token="--esc-hue">325</span>
+        </div>
+        <p class="doc-note">整套色板由 <code>--esc-hue</code> 推导：中性面保留 0.004–0.02 的微量色相（所以灰也带一点性格），强调色直接使用该色相，亮度（L）与彩度（C）是常数。</p>
+        <div class="esc-stack esc-stack--tight">
+          <span class="esc-eyebrow">色相环 0°–360°</span>
+          <div class="hue-strip" data-hue-wheel="36"></div>
+        </div>
+        <div class="esc-grid esc-grid--3">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">中性阶梯 · C 0.01</span><div class="ramp" data-hue-ramp="12" data-chroma="0.01"></div></div>
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">强调阶梯 · C 0.13</span><div class="ramp" data-hue-ramp="12" data-chroma="0.13"></div></div>
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">浓烈阶梯 · C 0.20</span><div class="ramp" data-hue-ramp="12" data-chroma="0.2"></div></div>
+        </div>
+        <div class="esc-alert esc-alert--neutral">
+          <span class="esc-alert__icon"><svg class="esc-i"><use href="#i-info"></use></svg></span>
+          <div class="esc-alert__text"><span class="esc-alert__title">为什么强调色文字比强调色暗？</span>
+          <span class="esc-alert__body">实心色块可以用 L 0.58，但同样的值当文字就会不达标。因此 <code>--esc-accent</code>（面）与 <code>--esc-accent-fg</code>（字）是两个 token，后者固定 L 0.50 / 0.81，保证任意色相下对比度 ≥ 4.5:1。</span></div>
+        </div>
+      </section>
+
+      <!-- semantic tokens --------------------------------------------- -->
+      <section class="doc-section doc-anchor" id="tokens">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Semantic tokens</span><h2 class="esc-title">语义 token 全表</h2></div>
+          <span class="esc-section__meta">右侧为当前主题下的计算值</span>
+        </div>
+        <div class="esc-card esc-pad-4"><div class="esc-kv">
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-bg</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-bg); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">页面底色</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-surface</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-surface); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">卡片</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-surface-2</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-surface-2); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">次级填充</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-well</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-well); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">内凹层</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-float</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-float); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">浮层</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-line</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-line); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">细线</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-line-strong</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-line-strong); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">强细线</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-fg</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-fg); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">主文字</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-fg-2</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-fg-2); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">次文字</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-fg-3</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-fg-3); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">弱文字</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-accent</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-accent); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">强调色</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-accent-soft</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-accent-soft); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">强调浅底</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-accent-soft-fg</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-accent-soft-fg); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">浅底文字</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-accent-fg</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-accent-fg); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">强调文字</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-on-accent</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-on-accent); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">反色字</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-select</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-select); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">选区</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-sh-a</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-sh-a); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">低阴影</span></dd></div>
+          <div class="esc-kv__row"><dt class="esc-mono esc-t-2xs">--esc-inv-bg</dt><dd style="display:flex; align-items:center; gap:0.5rem; justify-content:flex-end"><span class="esc-swatch__chip" style="--c: var(--esc-inv-bg); display:inline-block; width:1.1rem; height:1.1rem; vertical-align:-0.2em; margin-inline-end:.5rem"></span><span class="esc-t-xs">反色底</span></dd></div>
+        </div></div>
+        <div class="esc-table-wrap">
+          <table class="spec">
+            <caption>core tokens · 单位与用途</caption>
+            <thead><tr><th>Token</th><th>用途</th><th>备注</th></tr></thead>
+            <tbody>
+              <tr><td><code>--esc-hue</code></td><td>色相 0–360</td><td>唯一旋钮，写入 &lt;html&gt; 的 inline style</td></tr>
+              <tr><td><code>--esc-chroma</code></td><td>彩度倍率</td><td>0 = 灰阶，1 = 默认，1.6 = 浓烈</td></tr>
+              <tr><td><code>--esc-r-md</code></td><td>控件圆角</td><td>0.75rem；卡片用 --esc-r-lg (1rem)</td></tr>
+              <tr><td><code>--esc-h-md</code></td><td>控件高度</td><td>2.25rem；sm 1.75rem，lg 2.75rem</td></tr>
+              <tr><td><code>--esc-page-max</code></td><td>页面最大宽</td><td>72rem，工具页常用 --esc-page--wide 88rem</td></tr>
+              <tr><td><code>--esc-t</code></td><td>基础时长</td><td>190ms；fast 110ms，slow 320ms</td></tr>
+              <tr><td><code>--esc-speed</code></td><td>动效开关</td><td>prefers-reduced-motion 时自动置 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- status ------------------------------------------------------ -->
+      <section class="doc-section doc-anchor" id="status">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Status</span><h2 class="esc-title">语义状态色</h2></div>
+          <span class="esc-section__meta">固定色相，永不被 --esc-hue 改写</span>
+        </div>
+        <p class="doc-note">成功/警告/危险/信息四种状态使用固定色相（152° / 78° / 27° / 250°），只让彩度跟随 <code>--esc-chroma</code>。原因是：状态必须一眼可辨，不能因为用户调了色相就变成另一种含义。</p>
+        <div class="esc-grid esc-grid--4">
+          <div class="esc-card esc-pad-3 esc-stack esc-stack--tight">
+  <div class="esc-row esc-row--between"><span class="esc-dot esc-dot--ok"></span><span class="esc-eyebrow">成功 152°</span></div>
+  <div class="esc-row esc-row--tight"><span class="esc-swatch__chip" style="--c: var(--esc-ok); width:2.2rem; height:1.2rem"></span><span class="esc-swatch__chip" style="--c: var(--esc-ok-soft); width:2.2rem; height:1.2rem"></span><span class="esc-swatch__chip" style="--c: var(--esc-ok-fg); width:2.2rem; height:1.2rem"></span></div>
+  <span class="esc-t-2xs esc-muted">保存成功、校验通过</span>
+</div>
+          <div class="esc-card esc-pad-3 esc-stack esc-stack--tight">
+  <div class="esc-row esc-row--between"><span class="esc-dot esc-dot--warn"></span><span class="esc-eyebrow">警告 78°</span></div>
+  <div class="esc-row esc-row--tight"><span class="esc-swatch__chip" style="--c: var(--esc-warn); width:2.2rem; height:1.2rem"></span><span class="esc-swatch__chip" style="--c: var(--esc-warn-soft); width:2.2rem; height:1.2rem"></span><span class="esc-swatch__chip" style="--c: var(--esc-warn-fg); width:2.2rem; height:1.2rem"></span></div>
+  <span class="esc-t-2xs esc-muted">体积偏大、参数越界</span>
+</div>
+          <div class="esc-card esc-pad-3 esc-stack esc-stack--tight">
+  <div class="esc-row esc-row--between"><span class="esc-dot esc-dot--danger"></span><span class="esc-eyebrow">危险 27°</span></div>
+  <div class="esc-row esc-row--tight"><span class="esc-swatch__chip" style="--c: var(--esc-danger); width:2.2rem; height:1.2rem"></span><span class="esc-swatch__chip" style="--c: var(--esc-danger-soft); width:2.2rem; height:1.2rem"></span><span class="esc-swatch__chip" style="--c: var(--esc-danger-fg); width:2.2rem; height:1.2rem"></span></div>
+  <span class="esc-t-2xs esc-muted">删除、不可恢复、解析失败</span>
+</div>
+          <div class="esc-card esc-pad-3 esc-stack esc-stack--tight">
+  <div class="esc-row esc-row--between"><span class="esc-dot esc-dot--info"></span><span class="esc-eyebrow">信息 250°</span></div>
+  <div class="esc-row esc-row--tight"><span class="esc-swatch__chip" style="--c: var(--esc-info); width:2.2rem; height:1.2rem"></span><span class="esc-swatch__chip" style="--c: var(--esc-info-soft); width:2.2rem; height:1.2rem"></span><span class="esc-swatch__chip" style="--c: var(--esc-info-fg); width:2.2rem; height:1.2rem"></span></div>
+  <span class="esc-t-2xs esc-muted">提示、说明、外部链接</span>
+</div>
+        </div>
+      </section>
+
+      <!-- categorical ------------------------------------------------- -->
+      <section class="doc-section doc-anchor" id="series">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Series</span><h2 class="esc-title">分类色板</h2></div>
+          <span class="esc-section__meta">同一色轮上每隔 62° 取一色</span>
+        </div>
+        <p class="doc-note">图表、分组、标签用 <code>--esc-c1..c6</code>。它们与主题同源，所以调色相时整张图表一起搬家，不会出现「蓝色数据 + 紫色界面」的割裂。</p>
+        <div class="esc-swatches">
+                    <div class="esc-swatch" data-live-token="--esc-c1">
+            <span class="esc-swatch__chip"></span>
+            <span class="esc-swatch__label">c1</span>
+            <span class="esc-swatch__value"></span>
+          </div>
+          <div class="esc-swatch" data-live-token="--esc-c2">
+            <span class="esc-swatch__chip"></span>
+            <span class="esc-swatch__label">c2</span>
+            <span class="esc-swatch__value"></span>
+          </div>
+          <div class="esc-swatch" data-live-token="--esc-c3">
+            <span class="esc-swatch__chip"></span>
+            <span class="esc-swatch__label">c3</span>
+            <span class="esc-swatch__value"></span>
+          </div>
+          <div class="esc-swatch" data-live-token="--esc-c4">
+            <span class="esc-swatch__chip"></span>
+            <span class="esc-swatch__label">c4</span>
+            <span class="esc-swatch__value"></span>
+          </div>
+          <div class="esc-swatch" data-live-token="--esc-c5">
+            <span class="esc-swatch__chip"></span>
+            <span class="esc-swatch__label">c5</span>
+            <span class="esc-swatch__value"></span>
+          </div>
+          <div class="esc-swatch" data-live-token="--esc-c6">
+            <span class="esc-swatch__chip"></span>
+            <span class="esc-swatch__label">c6</span>
+            <span class="esc-swatch__value"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- type -------------------------------------------------------- -->
+      <section class="doc-section doc-anchor" id="type">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Typography</span><h2 class="esc-title">字体与字号</h2></div>
+        </div>
+        <p class="doc-note">Roboto（自托管 woff2）承担界面；中文回落 PingFang / 微软雅黑 / Noto Sans CJK。凡是数字、路径、颜色值、代码一律 JetBrains Mono + tabular-nums。</p>
+        <div class="esc-card esc-pad-4 esc-stack">
+          <div class="esc-row esc-row--between"><span class="esc-mono esc-t-xs">--esc-font-sans</span><span class="esc-t-sm">Roboto, PingFang SC, Noto Sans CJK, sans-serif</span></div>
+          <div class="esc-row esc-row--between"><span class="esc-mono esc-t-xs">--esc-font-mono</span><span class="esc-t-sm esc-mono">JetBrains Mono, ui-monospace</span></div>
+          <div class="esc-divider"></div>
+          <div class="esc-row esc-row--between"><span class="esc-mono esc-t-xs">字重</span><span class="esc-t-sm">400 normal · 500 medium · 700 bold</span></div>
+          <div class="esc-row esc-row--between"><span class="esc-mono esc-t-xs">行高</span><span class="esc-t-sm esc-mono">1.2 tight / 1.35 snug / 1.5 base / 1.75 prose</span></div>
+          <div class="esc-row esc-row--between"><span class="esc-mono esc-t-xs">字距</span><span class="esc-t-sm esc-mono">-0.011em 标题 · 0.06em 大写微标签</span></div>
+        </div>
+        <div class="esc-table-wrap"><table class="spec">
+          <thead><tr><th>Token</th><th>规格</th><th>样本</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr>
+  <td><code>--esc-fs-4xl</code></td>
+  <td class="esc-mono">2.25rem / 36px</td>
+  <td><span style="font-size:36px; line-height:1.3">Aa 中文 123</span></td>
+  <td>Display：工具名、大结果</td>
+</tr>
+<tr>
+  <td><code>--esc-fs-3xl</code></td>
+  <td class="esc-mono">1.875rem / 30px</td>
+  <td><span style="font-size:30px; line-height:1.3">Aa 中文 123</span></td>
+  <td>H1：页面标题</td>
+</tr>
+<tr>
+  <td><code>--esc-fs-2xl</code></td>
+  <td class="esc-mono">1.5rem / 24px</td>
+  <td><span style="font-size:24px; line-height:1.3">Aa 中文 123</span></td>
+  <td>H2：区块标题</td>
+</tr>
+<tr>
+  <td><code>--esc-fs-xl</code></td>
+  <td class="esc-mono">1.25rem / 20px</td>
+  <td><span style="font-size:20px; line-height:1.3">Aa 中文 123</span></td>
+  <td>H3 / readout 数字</td>
+</tr>
+<tr>
+  <td><code>--esc-fs-lg</code></td>
+  <td class="esc-mono">1.0625rem / 17px</td>
+  <td><span style="font-size:17px; line-height:1.3">Aa 中文 123</span></td>
+  <td>导语、大号控件</td>
+</tr>
+<tr>
+  <td><code>--esc-fs-md</code></td>
+  <td class="esc-mono">0.9375rem / 15px</td>
+  <td><span style="font-size:15px; line-height:1.3">Aa 中文 123</span></td>
+  <td>正文默认</td>
+</tr>
+<tr>
+  <td><code>--esc-fs-sm</code></td>
+  <td class="esc-mono">0.875rem / 14px</td>
+  <td><span style="font-size:14px; line-height:1.3">Aa 中文 123</span></td>
+  <td>控件、密集正文</td>
+</tr>
+<tr>
+  <td><code>--esc-fs-xs</code></td>
+  <td class="esc-mono">0.8125rem / 13px</td>
+  <td><span style="font-size:13px; line-height:1.3">Aa 中文 123</span></td>
+  <td>说明、表头、小按钮</td>
+</tr>
+<tr>
+  <td><code>--esc-fs-2xs</code></td>
+  <td class="esc-mono">0.75rem / 12px</td>
+  <td><span style="font-size:12px; line-height:1.3">Aa 中文 123</span></td>
+  <td>徽章、微标签</td>
+</tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- space / radius / shadow ------------------------------------- -->
+      <section class="doc-section doc-anchor" id="space">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Space & shape</span><h2 class="esc-title">间距、圆角、阴影</h2></div>
+        </div>
+        <div class="esc-grid esc-grid--2">
+          <div class="esc-card esc-pad-4 esc-stack">
+            <span class="esc-eyebrow">间距 4px 基准</span>
+            <div class="esc-stack esc-stack--tight">
+                            <div class="esc-row esc-row--tight"><span class="esc-mono esc-t-2xs" style="width:3.2rem">sp-1</span><span style="height:.55rem; width:4px; background:var(--esc-accent-soft-hover); border-radius:2px"></span><span class="esc-t-2xs esc-muted">4px</span></div>
+              <div class="esc-row esc-row--tight"><span class="esc-mono esc-t-2xs" style="width:3.2rem">sp-2</span><span style="height:.55rem; width:8px; background:var(--esc-accent-soft-hover); border-radius:2px"></span><span class="esc-t-2xs esc-muted">8px</span></div>
+              <div class="esc-row esc-row--tight"><span class="esc-mono esc-t-2xs" style="width:3.2rem">sp-3</span><span style="height:.55rem; width:12px; background:var(--esc-accent-soft-hover); border-radius:2px"></span><span class="esc-t-2xs esc-muted">12px</span></div>
+              <div class="esc-row esc-row--tight"><span class="esc-mono esc-t-2xs" style="width:3.2rem">sp-4</span><span style="height:.55rem; width:16px; background:var(--esc-accent-soft-hover); border-radius:2px"></span><span class="esc-t-2xs esc-muted">16px</span></div>
+              <div class="esc-row esc-row--tight"><span class="esc-mono esc-t-2xs" style="width:3.2rem">sp-5</span><span style="height:.55rem; width:20px; background:var(--esc-accent-soft-hover); border-radius:2px"></span><span class="esc-t-2xs esc-muted">20px</span></div>
+              <div class="esc-row esc-row--tight"><span class="esc-mono esc-t-2xs" style="width:3.2rem">sp-6</span><span style="height:.55rem; width:24px; background:var(--esc-accent-soft-hover); border-radius:2px"></span><span class="esc-t-2xs esc-muted">24px</span></div>
+              <div class="esc-row esc-row--tight"><span class="esc-mono esc-t-2xs" style="width:3.2rem">sp-7</span><span style="height:.55rem; width:32px; background:var(--esc-accent-soft-hover); border-radius:2px"></span><span class="esc-t-2xs esc-muted">32px</span></div>
+              <div class="esc-row esc-row--tight"><span class="esc-mono esc-t-2xs" style="width:3.2rem">sp-8</span><span style="height:.55rem; width:40px; background:var(--esc-accent-soft-hover); border-radius:2px"></span><span class="esc-t-2xs esc-muted">40px</span></div>
+            </div>
+          </div>
+          <div class="esc-card esc-pad-4 esc-stack">
+            <span class="esc-eyebrow">圆角</span>
+            <div class="esc-row" style="align-items:flex-end">
+                            <div class="esc-stack esc-stack--tight" style="align-items:center"><div style="width:2.2rem; height:2.2rem; background:var(--esc-surface-2); border:var(--esc-hair) solid var(--esc-line-strong); border-radius:6px"></div><span class="esc-t-2xs esc-mono">xs</span></div>
+              <div class="esc-stack esc-stack--tight" style="align-items:center"><div style="width:2.2rem; height:2.2rem; background:var(--esc-surface-2); border:var(--esc-hair) solid var(--esc-line-strong); border-radius:8px"></div><span class="esc-t-2xs esc-mono">sm</span></div>
+              <div class="esc-stack esc-stack--tight" style="align-items:center"><div style="width:2.2rem; height:2.2rem; background:var(--esc-surface-2); border:var(--esc-hair) solid var(--esc-line-strong); border-radius:12px"></div><span class="esc-t-2xs esc-mono">md</span></div>
+              <div class="esc-stack esc-stack--tight" style="align-items:center"><div style="width:2.2rem; height:2.2rem; background:var(--esc-surface-2); border:var(--esc-hair) solid var(--esc-line-strong); border-radius:16px"></div><span class="esc-t-2xs esc-mono">lg</span></div>
+              <div class="esc-stack esc-stack--tight" style="align-items:center"><div style="width:2.2rem; height:2.2rem; background:var(--esc-surface-2); border:var(--esc-hair) solid var(--esc-line-strong); border-radius:20px"></div><span class="esc-t-2xs esc-mono">xl</span></div>
+            </div>
+            <div class="esc-divider"></div>
+            <span class="esc-eyebrow">阴影：只用在高程 2 的浮层</span>
+            <div class="esc-row">
+              <div class="esc-card esc-pad-3 esc-t-2xs" style="box-shadow: var(--esc-shadow-1)">shadow-1</div>
+              <div class="esc-card esc-pad-3 esc-t-2xs" style="box-shadow: var(--esc-shadow-2)">shadow-2</div>
+              <div class="esc-card esc-pad-3 esc-t-2xs" style="box-shadow: var(--esc-shadow-3)">shadow-3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- motion ------------------------------------------------------ -->
+      <section class="doc-section doc-anchor" id="motion">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Motion</span><h2 class="esc-title">动效</h2></div>
+          <span class="esc-section__meta">只有 hover / press / 入场三种</span>
+        </div>
+        <div class="esc-table-wrap"><table class="spec">
+          <thead><tr><th>Token</th><th>值</th><th>用在</th></tr></thead>
+          <tbody>
+            <tr><td><code>--esc-t-fast</code></td><td>110ms</td><td>hover 底色、hover 文字</td></tr>
+            <tr><td><code>--esc-t</code></td><td>190ms</td><td>常规过渡、展开</td></tr>
+            <tr><td><code>--esc-t-slow</code></td><td>320ms</td><td>进度、面板入场</td></tr>
+            <tr><td><code>--esc-ease</code></td><td>cubic-bezier(.22,.68,.3,1)</td><td>默认曲线</td></tr>
+            <tr><td><code>--esc-ease-spring</code></td><td>cubic-bezier(.34,1.32,.64,1)</td><td>拇指、开关、位移</td></tr>
+            <tr><td><code>--esc-press</code></td><td>0.97</td><td>按下缩放</td></tr>
+          </tbody>
+        </table></div>
+        <div class="demo">
+          <span class="demo__label">把鼠标放上去 / 按下去 / 看入场</span>
+          <button class="esc-btn esc-btn--primary">按下会缩小</button>
+          <button class="esc-btn esc-btn--soft">柔和强调</button>
+          <span class="esc-chip" aria-pressed="true">切换态</span>
+          <span class="esc-dot esc-dot--ok esc-dot--pulse"></span>
+          <div class="esc-spinner"></div>
+        </div>
+      </section>
+
+      <!-- icons ------------------------------------------------------- -->
+      <section class="doc-section doc-anchor" id="icons">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Icons</span><h2 class="esc-title">图标</h2></div>
+          <span class="esc-section__meta">64 个 · 24px 网格 · 1.6 描边 · 点击复制</span>
+        </div>
+        <p class="doc-note">图标是内联 SVG symbol（<code>dist/icons.js</code> 注入），描边用 <code>currentColor</code>，所以永远跟随文字颜色，不需要额外样式。</p>
+        <div class="icon-grid">
+          <button class="icon-cell" type="button" data-icon-id="i-arrow-left" aria-label="复制 i-arrow-left">
+  <svg class="esc-i"><use href="#i-arrow-left"></use></svg>
+  <span>arrow-left</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-arrow-right" aria-label="复制 i-arrow-right">
+  <svg class="esc-i"><use href="#i-arrow-right"></use></svg>
+  <span>arrow-right</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-arrow-up" aria-label="复制 i-arrow-up">
+  <svg class="esc-i"><use href="#i-arrow-up"></use></svg>
+  <span>arrow-up</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-arrow-down" aria-label="复制 i-arrow-down">
+  <svg class="esc-i"><use href="#i-arrow-down"></use></svg>
+  <span>arrow-down</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-chevron-left" aria-label="复制 i-chevron-left">
+  <svg class="esc-i"><use href="#i-chevron-left"></use></svg>
+  <span>chevron-left</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-chevron-right" aria-label="复制 i-chevron-right">
+  <svg class="esc-i"><use href="#i-chevron-right"></use></svg>
+  <span>chevron-right</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-chevron-up" aria-label="复制 i-chevron-up">
+  <svg class="esc-i"><use href="#i-chevron-up"></use></svg>
+  <span>chevron-up</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-chevron-down" aria-label="复制 i-chevron-down">
+  <svg class="esc-i"><use href="#i-chevron-down"></use></svg>
+  <span>chevron-down</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-plus" aria-label="复制 i-plus">
+  <svg class="esc-i"><use href="#i-plus"></use></svg>
+  <span>plus</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-minus" aria-label="复制 i-minus">
+  <svg class="esc-i"><use href="#i-minus"></use></svg>
+  <span>minus</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-x" aria-label="复制 i-x">
+  <svg class="esc-i"><use href="#i-x"></use></svg>
+  <span>x</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-check" aria-label="复制 i-check">
+  <svg class="esc-i"><use href="#i-check"></use></svg>
+  <span>check</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-search" aria-label="复制 i-search">
+  <svg class="esc-i"><use href="#i-search"></use></svg>
+  <span>search</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-sliders" aria-label="复制 i-sliders">
+  <svg class="esc-i"><use href="#i-sliders"></use></svg>
+  <span>sliders</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-sun" aria-label="复制 i-sun">
+  <svg class="esc-i"><use href="#i-sun"></use></svg>
+  <span>sun</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-moon" aria-label="复制 i-moon">
+  <svg class="esc-i"><use href="#i-moon"></use></svg>
+  <span>moon</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-monitor" aria-label="复制 i-monitor">
+  <svg class="esc-i"><use href="#i-monitor"></use></svg>
+  <span>monitor</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-palette" aria-label="复制 i-palette">
+  <svg class="esc-i"><use href="#i-palette"></use></svg>
+  <span>palette</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-copy" aria-label="复制 i-copy">
+  <svg class="esc-i"><use href="#i-copy"></use></svg>
+  <span>copy</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-trash" aria-label="复制 i-trash">
+  <svg class="esc-i"><use href="#i-trash"></use></svg>
+  <span>trash</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-download" aria-label="复制 i-download">
+  <svg class="esc-i"><use href="#i-download"></use></svg>
+  <span>download</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-upload" aria-label="复制 i-upload">
+  <svg class="esc-i"><use href="#i-upload"></use></svg>
+  <span>upload</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-external" aria-label="复制 i-external">
+  <svg class="esc-i"><use href="#i-external"></use></svg>
+  <span>external</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-play" aria-label="复制 i-play">
+  <svg class="esc-i"><use href="#i-play"></use></svg>
+  <span>play</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-pause" aria-label="复制 i-pause">
+  <svg class="esc-i"><use href="#i-pause"></use></svg>
+  <span>pause</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-refresh" aria-label="复制 i-refresh">
+  <svg class="esc-i"><use href="#i-refresh"></use></svg>
+  <span>refresh</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-undo" aria-label="复制 i-undo">
+  <svg class="esc-i"><use href="#i-undo"></use></svg>
+  <span>undo</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-redo" aria-label="复制 i-redo">
+  <svg class="esc-i"><use href="#i-redo"></use></svg>
+  <span>redo</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-info" aria-label="复制 i-info">
+  <svg class="esc-i"><use href="#i-info"></use></svg>
+  <span>info</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-alert" aria-label="复制 i-alert">
+  <svg class="esc-i"><use href="#i-alert"></use></svg>
+  <span>alert</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-check-circle" aria-label="复制 i-check-circle">
+  <svg class="esc-i"><use href="#i-check-circle"></use></svg>
+  <span>check-circle</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-x-circle" aria-label="复制 i-x-circle">
+  <svg class="esc-i"><use href="#i-x-circle"></use></svg>
+  <span>x-circle</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-help" aria-label="复制 i-help">
+  <svg class="esc-i"><use href="#i-help"></use></svg>
+  <span>help</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-clock" aria-label="复制 i-clock">
+  <svg class="esc-i"><use href="#i-clock"></use></svg>
+  <span>clock</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-calendar" aria-label="复制 i-calendar">
+  <svg class="esc-i"><use href="#i-calendar"></use></svg>
+  <span>calendar</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-tag" aria-label="复制 i-tag">
+  <svg class="esc-i"><use href="#i-tag"></use></svg>
+  <span>tag</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-folder" aria-label="复制 i-folder">
+  <svg class="esc-i"><use href="#i-folder"></use></svg>
+  <span>folder</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-file" aria-label="复制 i-file">
+  <svg class="esc-i"><use href="#i-file"></use></svg>
+  <span>file</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-image" aria-label="复制 i-image">
+  <svg class="esc-i"><use href="#i-image"></use></svg>
+  <span>image</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-link" aria-label="复制 i-link">
+  <svg class="esc-i"><use href="#i-link"></use></svg>
+  <span>link</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-lock" aria-label="复制 i-lock">
+  <svg class="esc-i"><use href="#i-lock"></use></svg>
+  <span>lock</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-eye" aria-label="复制 i-eye">
+  <svg class="esc-i"><use href="#i-eye"></use></svg>
+  <span>eye</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-eye-off" aria-label="复制 i-eye-off">
+  <svg class="esc-i"><use href="#i-eye-off"></use></svg>
+  <span>eye-off</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-edit" aria-label="复制 i-edit">
+  <svg class="esc-i"><use href="#i-edit"></use></svg>
+  <span>edit</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-list" aria-label="复制 i-list">
+  <svg class="esc-i"><use href="#i-list"></use></svg>
+  <span>list</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-grid" aria-label="复制 i-grid">
+  <svg class="esc-i"><use href="#i-grid"></use></svg>
+  <span>grid</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-more-h" aria-label="复制 i-more-h">
+  <svg class="esc-i"><use href="#i-more-h"></use></svg>
+  <span>more-h</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-more-v" aria-label="复制 i-more-v">
+  <svg class="esc-i"><use href="#i-more-v"></use></svg>
+  <span>more-v</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-drag" aria-label="复制 i-drag">
+  <svg class="esc-i"><use href="#i-drag"></use></svg>
+  <span>drag</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-home" aria-label="复制 i-home">
+  <svg class="esc-i"><use href="#i-home"></use></svg>
+  <span>home</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-filter" aria-label="复制 i-filter">
+  <svg class="esc-i"><use href="#i-filter"></use></svg>
+  <span>filter</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-save" aria-label="复制 i-save">
+  <svg class="esc-i"><use href="#i-save"></use></svg>
+  <span>save</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-code" aria-label="复制 i-code">
+  <svg class="esc-i"><use href="#i-code"></use></svg>
+  <span>code</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-terminal" aria-label="复制 i-terminal">
+  <svg class="esc-i"><use href="#i-terminal"></use></svg>
+  <span>terminal</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-keyboard" aria-label="复制 i-keyboard">
+  <svg class="esc-i"><use href="#i-keyboard"></use></svg>
+  <span>keyboard</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-wheel" aria-label="复制 i-wheel">
+  <svg class="esc-i"><use href="#i-wheel"></use></svg>
+  <span>wheel</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-reset" aria-label="复制 i-reset">
+  <svg class="esc-i"><use href="#i-reset"></use></svg>
+  <span>reset</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-star" aria-label="复制 i-star">
+  <svg class="esc-i"><use href="#i-star"></use></svg>
+  <span>star</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-hash" aria-label="复制 i-hash">
+  <svg class="esc-i"><use href="#i-hash"></use></svg>
+  <span>hash</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-type" aria-label="复制 i-type">
+  <svg class="esc-i"><use href="#i-type"></use></svg>
+  <span>type</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-target" aria-label="复制 i-target">
+  <svg class="esc-i"><use href="#i-target"></use></svg>
+  <span>target</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-layers" aria-label="复制 i-layers">
+  <svg class="esc-i"><use href="#i-layers"></use></svg>
+  <span>layers</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-bell" aria-label="复制 i-bell">
+  <svg class="esc-i"><use href="#i-bell"></use></svg>
+  <span>bell</span>
+</button>
+<button class="icon-cell" type="button" data-icon-id="i-logo" aria-label="复制 i-logo">
+  <svg class="esc-i"><use href="#i-logo"></use></svg>
+  <span>logo</span>
+</button>
+        </div>
+      </section>
+
+      <!-- density ----------------------------------------------------- -->
+      <section class="doc-section doc-anchor" id="density">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Density</span><h2 class="esc-title">密度</h2></div>
+          <span class="esc-section__meta">&lt;html data-density="compact"&gt;</span>
+        </div>
+        <p class="doc-note">同一套组件，只改三个高度与三个间距 token。表单密集的工具切 compact，展示型的用默认或 roomy。</p>
+        <div class="esc-grid esc-grid--2">
+          <div class="esc-card esc-stack"><div class="esc-card__head"><div class="esc-card__title">默认密度</div></div><div class="esc-card__body">
+            <input class="esc-input" value="comfortable" aria-label="默认密度示例">
+            <div class="esc-row"><button class="esc-btn esc-btn--primary">运行</button><button class="esc-btn">重置</button></div>
+          </div></div>
+          <div class="esc-card esc-stack" data-density="compact"><div class="esc-card__head"><div class="esc-card__title">紧凑密度</div></div><div class="esc-card__body">
+            <input class="esc-input" value="compact" aria-label="紧凑密度示例">
+            <div class="esc-row"><button class="esc-btn esc-btn--primary">运行</button><button class="esc-btn">重置</button></div>
+          </div></div>
+        </div>
+        <div class="esc-row"><button class="esc-btn esc-btn--outline" type="button" data-esc-density-toggle aria-pressed="false">切换全局密度</button><span class="esc-t-xs esc-muted">会在 compact / comfortable 之间切换，并写入 localStorage。</span></div>
+      </section>
+
+      <!-- a11y -------------------------------------------------------- -->
+      <section class="doc-section doc-anchor" id="a11y">
+        <div class="esc-section__head">
+          <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Accessibility</span><h2 class="esc-title">无障碍承诺</h2></div>
+        </div>
+        <ul class="esc-prose">
+          <li>正文对比度 ≥ 4.5:1，弱文字 ≥ 3:1，任意色相下都成立（亮度是常数）。</li>
+          <li>焦点永远可见：统一的 <code>2px</code> 色相环 + offset，不受鼠标点击影响。</li>
+          <li>状态不靠颜色单独表达：图标、文字、图案同时出现。</li>
+          <li>键盘：Tab 顺序即视觉顺序，标签页支持 ← → Home End，对话框用原生 <code>&lt;dialog&gt;</code> 支持 Esc。</li>
+          <li><code>prefers-reduced-motion</code> 时 <code>--esc-speed: 0</code>，所有过渡即时完成。</li>
+          <li>触屏最小命中 44px（<code>--esc-h-lg</code>），密集控件在移动端自动放宽。</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <aside class="esc-aside">
+      <span class="esc-eyebrow">On this page</span>
+      <nav class="esc-sidenav">
+        <a class="esc-sidenav__link" href="#hue">色相引擎</a>
+        <a class="esc-sidenav__link" href="#tokens">语义 token</a>
+        <a class="esc-sidenav__link" href="#status">状态色</a>
+        <a class="esc-sidenav__link" href="#series">分类色板</a>
+        <a class="esc-sidenav__link" href="#type">字体</a>
+        <a class="esc-sidenav__link" href="#space">间距与形状</a>
+        <a class="esc-sidenav__link" href="#motion">动效</a>
+        <a class="esc-sidenav__link" href="#icons">图标</a>
+        <a class="esc-sidenav__link" href="#density">密度</a>
+        <a class="esc-sidenav__link" href="#a11y">无障碍</a>
+      </nav>
+    </aside>
+  </div>
+</main>
+<footer class="esc-footer">
+  <div class="esc-footer__inner">
+    <span>Esc UI · 一套给小工具的设计语言 · <span class="esc-mono">--esc-hue</span> 是唯一的调色旋钮</span>
+    <span class="esc-mono esc-t-2xs">v1.0.0 · MIT · <span data-token="--esc-hue">325</span></span>
+  </div>
+</footer>
+<script src="../dist/icons.js"></script>
+<script type="module" src="../dist/esc.js"></script>
+<script type="module" src="../showcase/assets/live.js"></script>
+</body>
+</html>
