@@ -163,7 +163,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 | `.esc-pop` + `[data-esc-pop-trigger]` + `.esc-pop__panel` | 弹层；点外部 / Esc 关闭；`--start` `--up` `--center` 定方向；`--esc-pop-w` 控宽 |
 | `dialog.esc-dialog` | 原生对话框；`__head` `__body` `__foot`；`--sm` `--lg` `--sheet`；点遮罩关闭 |
 | `.esc-toasts` | toast 容器（由 `Esc.toast()` 自动创建） |
-| `[data-tip="…"]` | 纯 CSS tooltip；`data-tip-pos="bottom|start"` |
+| `[data-tip="…"]` | 纯 CSS tooltip；`data-tip-pos="bottom\|start"` |
 
 ## 反馈
 
