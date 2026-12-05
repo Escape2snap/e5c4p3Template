@@ -90,17 +90,13 @@
   }
   .esc-card--link:active { transform: translateY(0) scale(var(--esc-press)); }
   .esc-card--link:focus-visible { outline-offset: 3px; }
-  .esc-card--accent { border-color: var(--esc-accent-line); }
-  .esc-card--accent::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: 100%;
-    height: var(--esc-accent-bar);
-    background: linear-gradient(90deg, var(--esc-accent), transparent 85%);
-    border-radius: var(--esc-r-lg) var(--esc-r-lg) 0 0;
-    opacity: 0.9;
-    pointer-events: none;
+  /* Accent card: the marker is a real border, not a pseudo-element.
+     A 3px `::after` with a 16px top radius turns into a floating lens at high
+     zoom; a border follows the card's own radius exactly at any scale and can
+     never leave a hard edge or an orphaned capsule. */
+  .esc-card--accent {
+    border-color: var(--esc-accent-line);
+    border-block-start: 2px solid var(--esc-accent);
   }
 
   /* well: inset area for code, readouts, drop targets -------------------- */
