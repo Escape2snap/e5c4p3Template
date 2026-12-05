@@ -1,0 +1,188 @@
+/* ============================================================================
+   Esc UI · tokens  (v1)
+   ---------------------------------------------------------------------------
+   Everything visual in Esc UI is derived from ONE adjustable knob: --esc-hue.
+   Neutral surfaces keep a trace of that hue (chroma .004-.02), the accent uses
+   it directly, and the categorical series palette walks around the same wheel.
+   Lightness numbers never change with hue, so contrast is stable for every hue.
+   Colors are declared with light-dark(), so a single declaration covers both
+   themes; the active theme only switches `color-scheme`.
+   ========================================================================= */
+
+@layer esc.tokens {
+  :root {
+    /* -- 0. theme switch ----------------------------------------------------
+       `color-scheme: light dark` follows the OS. Set data-theme="light" or
+       "dark" on <html> (or on any subtree) to pin a scheme.                  */
+    color-scheme: light dark;
+
+    /* -- 1. the knob ------------------------------------------------------- */
+    --esc-hue: 325;          /* 0-360, the only thing you usually change      */
+    --esc-chroma: 1;         /* 0 = monochrome, 1 = house default, 1.6 = vivid */
+
+    /* -- 2. geometry -------------------------------------------------------- */
+    --esc-r-xs: 0.375rem;
+    --esc-r-sm: 0.5rem;
+    --esc-r-md: 0.75rem;
+    --esc-r-lg: 1rem;
+    --esc-r-xl: 1.25rem;
+    --esc-r-pill: 999px;
+
+    --esc-sp-0: 0;
+    --esc-sp-1: 0.25rem;
+    --esc-sp-2: 0.5rem;
+    --esc-sp-3: 0.75rem;
+    --esc-sp-4: 1rem;
+    --esc-sp-5: 1.25rem;
+    --esc-sp-6: 1.5rem;
+    --esc-sp-7: 2rem;
+    --esc-sp-8: 2.5rem;
+    --esc-sp-9: 3rem;
+    --esc-sp-10: 4rem;
+
+    --esc-h-sm: 1.75rem;     /* 28px control height (dense)                   */
+    --esc-h-md: 2.25rem;     /* 36px control height (default)                 */
+    --esc-h-lg: 2.75rem;     /* 44px control height (touch / hero)            */
+    --esc-hair: 1px;
+    --esc-hair-strong: 1.5px;
+    --esc-accent-bar: 3px;   /* the signature section marker                  */
+
+    --esc-page-max: 72rem;
+    --esc-page-pad: clamp(1rem, 3vw, 2rem);
+    --esc-measure: 42rem;    /* comfortable reading measure                   */
+
+    /* -- 3. type ----------------------------------------------------------- */
+    --esc-font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
+      "Noto Sans SC", "Microsoft YaHei", "PingFang TC", "Microsoft JhengHei",
+      sans-serif;
+    --esc-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono",
+      Menlo, Consolas, "Liberation Mono", monospace;
+
+    --esc-fs-2xs: 0.75rem;   /* 12 - micro labels, badges                     */
+    --esc-fs-xs: 0.8125rem;  /* 13 - captions, meta                           */
+    --esc-fs-sm: 0.875rem;   /* 14 - secondary text, dense controls           */
+    --esc-fs-md: 0.9375rem;  /* 15 - body                                     */
+    --esc-fs-lg: 1.0625rem;  /* 17 - lead paragraph, large control            */
+    --esc-fs-xl: 1.25rem;    /* 20 - h3                                       */
+    --esc-fs-2xl: 1.5rem;    /* 24 - h2                                       */
+    --esc-fs-3xl: 1.875rem;  /* 30 - h1                                       */
+    --esc-fs-4xl: 2.25rem;   /* 36 - display                                  */
+
+    --esc-fw-normal: 400;
+    --esc-fw-medium: 500;
+    --esc-fw-bold: 700;
+
+    --esc-lh-tight: 1.2;
+    --esc-lh-snug: 1.35;
+    --esc-lh: 1.5;
+    --esc-lh-loose: 1.75;    /* prose with CJK                                */
+    --esc-ls-tight: -0.011em;
+    --esc-ls-caps: 0.06em;
+
+    /* -- 4. motion --------------------------------------------------------- */
+    --esc-ease: cubic-bezier(0.22, 0.68, 0.3, 1);
+    --esc-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --esc-ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+    --esc-t-fast: 110ms;
+    --esc-t: 190ms;
+    --esc-t-slow: 320ms;
+    --esc-t-xslow: 520ms;
+    --esc-press: 0.97;       /* scale applied on :active                      */
+    --esc-speed: 1;          /* 0 = instant (set by [data-motion="none"])      */
+
+    /* -- 5. surfaces, lines, text ------------------------------------------ */
+    --esc-bg: light-dark(oklch(0.965 calc(0.006 * var(--esc-chroma)) var(--esc-hue)), oklch(0.16 calc(0.012 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-surface: light-dark(oklch(0.995 calc(0.004 * var(--esc-chroma)) var(--esc-hue)), oklch(0.215 calc(0.014 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-surface-2: light-dark(oklch(0.945 calc(0.012 * var(--esc-chroma)) var(--esc-hue)), oklch(0.27 calc(0.016 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-well: light-dark(oklch(0.945 calc(0.008 * var(--esc-chroma)) var(--esc-hue)), oklch(0.19 calc(0.013 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-float: light-dark(oklch(1 0.003 var(--esc-hue)), oklch(0.245 calc(0.015 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-veil: light-dark(oklch(0.98 0.006 var(--esc-hue) / 0.66), oklch(0.12 0.01 var(--esc-hue) / 0.66));
+
+    --esc-line: light-dark(oklch(0.90 calc(0.012 * var(--esc-chroma)) var(--esc-hue)), oklch(0.32 calc(0.018 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-line-strong: light-dark(oklch(0.84 calc(0.02 * var(--esc-chroma)) var(--esc-hue)), oklch(0.4 calc(0.02 * var(--esc-chroma)) var(--esc-hue)));
+
+    --esc-fg: light-dark(oklch(0.27 calc(0.02 * var(--esc-chroma)) var(--esc-hue)), oklch(0.95 calc(0.008 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-fg-2: light-dark(oklch(0.46 calc(0.02 * var(--esc-chroma)) var(--esc-hue)), oklch(0.76 calc(0.014 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-fg-3: light-dark(oklch(0.6 calc(0.015 * var(--esc-chroma)) var(--esc-hue)), oklch(0.6 calc(0.016 * var(--esc-chroma)) var(--esc-hue)));
+
+    /* -- 6. accent ---------------------------------------------------------- */
+    --esc-accent: light-dark(oklch(0.58 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-hover: light-dark(oklch(0.63 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.8 calc(0.12 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-active: light-dark(oklch(0.52 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.71 calc(0.13 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-fg: light-dark(oklch(0.5 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.81 calc(0.12 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-on-accent: light-dark(oklch(0.995 0.005 var(--esc-hue)), oklch(0.19 calc(0.02 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-soft: light-dark(oklch(0.94 calc(0.045 * var(--esc-chroma)) var(--esc-hue)), oklch(0.3 calc(0.055 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-soft-hover: light-dark(oklch(0.9 calc(0.06 * var(--esc-chroma)) var(--esc-hue)), oklch(0.35 calc(0.07 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-soft-fg: light-dark(oklch(0.44 calc(0.13 * var(--esc-chroma)) var(--esc-hue)), oklch(0.88 calc(0.09 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-line: light-dark(oklch(0.58 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.32), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.34));
+    --esc-ring: light-dark(oklch(0.58 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.55), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.6));
+    --esc-select: light-dark(oklch(0.9 calc(0.06 * var(--esc-chroma)) var(--esc-hue)), oklch(0.38 calc(0.08 * var(--esc-chroma)) var(--esc-hue)));
+
+    /* inverted surface, for tooltips and other overlays that must pop */
+    --esc-inv-bg: light-dark(oklch(0.27 calc(0.02 * var(--esc-chroma)) var(--esc-hue)), oklch(0.95 calc(0.01 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-inv-fg: light-dark(oklch(0.98 0.005 var(--esc-hue)), oklch(0.2 calc(0.02 * var(--esc-chroma)) var(--esc-hue)));
+
+    /* categorical palette: same wheel, six stops ---------------------------- */
+    --esc-c1: light-dark(oklch(0.62 0.15 var(--esc-hue)), oklch(0.76 0.13 var(--esc-hue)));
+    --esc-c2: light-dark(oklch(0.64 0.14 calc(var(--esc-hue) + 62)), oklch(0.77 0.12 calc(var(--esc-hue) + 62)));
+    --esc-c3: light-dark(oklch(0.66 0.13 calc(var(--esc-hue) + 124)), oklch(0.78 0.12 calc(var(--esc-hue) + 124)));
+    --esc-c4: light-dark(oklch(0.6 0.13 calc(var(--esc-hue) + 186)), oklch(0.75 0.12 calc(var(--esc-hue) + 186)));
+    --esc-c5: light-dark(oklch(0.63 0.14 calc(var(--esc-hue) + 248)), oklch(0.76 0.13 calc(var(--esc-hue) + 248)));
+    --esc-c6: light-dark(oklch(0.65 0.14 calc(var(--esc-hue) + 310)), oklch(0.78 0.12 calc(var(--esc-hue) + 310)));
+
+    /* -- 7. status (fixed hues: these must never be recolored by the knob) -- */
+    --esc-ok: light-dark(oklch(0.55 calc(0.13 * var(--esc-chroma)) 152), oklch(0.76 calc(0.13 * var(--esc-chroma)) 152));
+    --esc-ok-soft: light-dark(oklch(0.95 calc(0.04 * var(--esc-chroma)) 152), oklch(0.28 calc(0.05 * var(--esc-chroma)) 152));
+    --esc-ok-fg: light-dark(oklch(0.45 calc(0.12 * var(--esc-chroma)) 152), oklch(0.86 calc(0.1 * var(--esc-chroma)) 152));
+    --esc-warn: light-dark(oklch(0.7 calc(0.14 * var(--esc-chroma)) 78), oklch(0.8 calc(0.13 * var(--esc-chroma)) 82));
+    --esc-warn-soft: light-dark(oklch(0.96 calc(0.045 * var(--esc-chroma)) 82), oklch(0.28 calc(0.05 * var(--esc-chroma)) 82));
+    --esc-warn-fg: light-dark(oklch(0.5 calc(0.11 * var(--esc-chroma)) 66), oklch(0.88 calc(0.11 * var(--esc-chroma)) 86));
+    --esc-danger: light-dark(oklch(0.56 calc(0.18 * var(--esc-chroma)) 27), oklch(0.72 calc(0.16 * var(--esc-chroma)) 25));
+    --esc-danger-soft: light-dark(oklch(0.95 calc(0.04 * var(--esc-chroma)) 27), oklch(0.28 calc(0.06 * var(--esc-chroma)) 25));
+    --esc-danger-fg: light-dark(oklch(0.46 calc(0.17 * var(--esc-chroma)) 27), oklch(0.86 calc(0.1 * var(--esc-chroma)) 25));
+    --esc-info: light-dark(oklch(0.54 calc(0.13 * var(--esc-chroma)) 250), oklch(0.76 calc(0.11 * var(--esc-chroma)) 250));
+    --esc-info-soft: light-dark(oklch(0.95 calc(0.035 * var(--esc-chroma)) 250), oklch(0.28 calc(0.05 * var(--esc-chroma)) 250));
+    --esc-info-fg: light-dark(oklch(0.45 calc(0.13 * var(--esc-chroma)) 250), oklch(0.86 calc(0.09 * var(--esc-chroma)) 250));
+
+    /* -- 8. elevation ------------------------------------------------------ */
+    --esc-sh-a: light-dark(oklch(0.25 calc(0.04 * var(--esc-chroma)) var(--esc-hue) / 0.08), oklch(0 0 0 / 0.38));
+    --esc-sh-b: light-dark(oklch(0.25 calc(0.04 * var(--esc-chroma)) var(--esc-hue) / 0.12), oklch(0 0 0 / 0.56));
+    --esc-shadow-1: 0 1px 2px var(--esc-sh-a);
+    --esc-shadow-2: 0 2px 6px -2px var(--esc-sh-a), 0 8px 20px -10px var(--esc-sh-b);
+    --esc-shadow-3: 0 6px 16px -8px var(--esc-sh-a), 0 18px 44px -14px var(--esc-sh-b);
+
+    /* -- 9. stacking ------------------------------------------------------- */
+    --esc-z-base: 0;
+    --esc-z-sticky: 10;
+    --esc-z-float: 40;
+    --esc-z-scrim: 60;
+    --esc-z-dialog: 70;
+    --esc-z-toast: 90;
+  }
+
+  /* pinning a scheme ------------------------------------------------------- */
+  :root[data-theme="light"], .esc-scope[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"], .esc-scope[data-theme="dark"] { color-scheme: dark; }
+  :root.dark, .esc-scope.dark { color-scheme: dark; }
+  :root.light, .esc-scope.light { color-scheme: light; }
+
+  /* density: same components, tighter boxes ------------------------------- */
+  [data-density="compact"] {
+    --esc-h-sm: 1.5rem;
+    --esc-h-md: 2rem;
+    --esc-h-lg: 2.375rem;
+    --esc-sp-4: 0.75rem;
+    --esc-sp-5: 1rem;
+    --esc-sp-6: 1.25rem;
+    --esc-fs-md: 0.875rem;
+  }
+  [data-density="roomy"] {
+    --esc-h-md: 2.5rem;
+    --esc-h-lg: 3rem;
+  }
+
+  /* motion off ------------------------------------------------------------ */
+  [data-motion="none"] { --esc-speed: 0; }
+  @media (prefers-reduced-motion: reduce) { :root { --esc-speed: 0; } }
+}

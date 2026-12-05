@@ -1,0 +1,49 @@
+/* ============================================================================
+   Esc UI · reset + layer order
+   The layer order is declared here because this file is always first in the
+   bundle. Anything you write outside of these layers wins over Esc UI — that
+   is the documented, supported way to override the system.
+   ========================================================================= */
+
+@layer esc.reset, esc.tokens, esc.base, esc.layout, esc.components, esc.utilities;
+
+@layer esc.reset {
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol, pre,
+  fieldset { margin: 0; }
+
+  ul[class], ol[class], menu { padding: 0; list-style: none; }
+
+  img, svg, video, canvas, picture { display: block; max-width: 100%; }
+  img, video { height: auto; }
+
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+
+  table { border-collapse: collapse; border-spacing: 0; }
+  th { text-align: inherit; font-weight: inherit; }
+
+  a { color: inherit; text-decoration: none; }
+
+  [hidden] { display: none !important; }
+
+  :where(h1, h2, h3, h4, h5, h6) { font-size: inherit; font-weight: inherit; }
+
+  textarea { resize: vertical; }
+
+  summary { cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+
+  /* Esc UI draws its own focus ring; never remove it globally, but do not let
+     the UA add a second one on top of ours. */
+  :focus { outline: none; }
+  :focus-visible { outline: var(--esc-ring-w, 2px) solid var(--esc-ring); outline-offset: 2px; }
+
+  ::backdrop { background: var(--esc-veil); }
+}

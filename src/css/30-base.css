@@ -1,0 +1,198 @@
+/* ============================================================================
+   Esc UI · base
+   Typography, icon sizing, scrollbars, selection, and the `.esc-prose` block
+   used for any long-form copy (docs, changelogs, tool output rendered as MD).
+   ========================================================================= */
+
+@layer esc.base {
+  html {
+    background: var(--esc-bg);
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    background: var(--esc-bg);
+    color: var(--esc-fg);
+    font-family: var(--esc-font-sans);
+    font-size: var(--esc-fs-md);
+    font-weight: var(--esc-fw-normal);
+    line-height: var(--esc-lh);
+    letter-spacing: var(--esc-ls-tight);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* theme settle: colors ease instead of snapping ------------------------- */
+  body, .esc-surface, .esc-card {
+    transition: background-color calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease),
+      border-color calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--esc-fg);
+    font-weight: var(--esc-fw-bold);
+    line-height: var(--esc-lh-tight);
+    letter-spacing: var(--esc-ls-tight);
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--esc-fs-3xl); }
+  h2 { font-size: var(--esc-fs-2xl); }
+  h3 { font-size: var(--esc-fs-xl); }
+  h4 { font-size: var(--esc-fs-lg); }
+  h5, h6 { font-size: var(--esc-fs-md); }
+  h6 { color: var(--esc-fg-2); }
+
+  p, li, dd, figcaption { text-wrap: pretty; }
+
+  small { font-size: var(--esc-fs-xs); }
+  strong, b { font-weight: var(--esc-fw-bold); color: var(--esc-fg); }
+
+  /* links: dashed underline is the Esc UI signature for `secondary` */
+  :where(a:not(.esc-btn):not(.esc-nav__link):not(.esc-list__item):not([class*="esc-"])) {
+    color: var(--esc-accent-fg);
+    text-decoration: underline dashed;
+    text-decoration-color: var(--esc-accent-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    border-radius: var(--esc-r-xs);
+    transition: color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      text-decoration-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  :where(a:not([class*="esc-"])):hover {
+    color: var(--esc-accent);
+    text-decoration-color: transparent;
+    background: var(--esc-accent-soft);
+  }
+
+  /* inline code + keyboard hints ------------------------------------------ */
+  code, kbd, samp, pre { font-family: var(--esc-font-mono); font-size: 0.92em; }
+  :not(pre) > code {
+    background: var(--esc-surface-2);
+    color: var(--esc-accent-soft-fg);
+    padding: 0.1em 0.36em;
+    border-radius: var(--esc-r-xs);
+    border: var(--esc-hair) solid var(--esc-line);
+    white-space: nowrap;
+  }
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    min-width: 1.5em;
+    justify-content: center;
+    padding: 0.1em 0.4em;
+    background: var(--esc-surface);
+    color: var(--esc-fg-2);
+    border: var(--esc-hair) solid var(--esc-line-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--esc-r-xs);
+    font-size: var(--esc-fs-2xs);
+    font-weight: var(--esc-fw-medium);
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+  pre {
+    overflow: auto;
+    padding: var(--esc-sp-4);
+    background: var(--esc-well);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    line-height: var(--esc-lh-snug);
+    tab-size: 2;
+  }
+  pre code { font-size: var(--esc-fs-xs); }
+
+  hr {
+    height: 0;
+    margin: var(--esc-sp-6) 0;
+    border: 0;
+    border-top: var(--esc-hair-strong) dashed var(--esc-line-strong);
+  }
+
+  blockquote {
+    margin: var(--esc-sp-5) 0;
+    padding: var(--esc-sp-1) 0 var(--esc-sp-1) var(--esc-sp-4);
+    border-left: var(--esc-accent-bar) solid var(--esc-accent-soft);
+    color: var(--esc-fg-2);
+    font-style: normal;
+  }
+
+  mark {
+    background: var(--esc-accent-soft);
+    color: var(--esc-accent-soft-fg);
+    border-radius: 0.2em;
+    padding: 0 0.15em;
+  }
+
+  abbr[title] { text-decoration: underline dashed var(--esc-line-strong); cursor: help; }
+
+  ::selection { background: var(--esc-select); color: var(--esc-fg); }
+
+  /* numbers you act on are always tabular ------------------------------- */
+  .esc-num, .esc-readout__value, .esc-stat__value, table td, table th {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  .esc-mono, .esc-num { font-family: var(--esc-font-mono); }
+  .esc-mono { letter-spacing: 0; }
+
+  /* icons --------------------------------------------------------------- */
+  .esc-i {
+    display: inline-block;
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.18em;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .esc-i--lg { width: 1.6em; height: 1.6em; stroke-width: 1.5; }
+  .esc-i--xl { width: 2.2em; height: 2.2em; stroke-width: 1.4; }
+  .esc-i--sm { width: 0.95em; height: 0.95em; stroke-width: 1.8; }
+
+  /* scrollbars ---------------------------------------------------------- */
+  * { scrollbar-width: thin; scrollbar-color: var(--esc-line-strong) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--esc-line-strong);
+    border: 3px solid transparent;
+    border-radius: var(--esc-r-pill);
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--esc-fg-3); background-clip: content-box; }
+
+  /* long-form prose ----------------------------------------------------- */
+  .esc-prose {
+    max-width: var(--esc-measure);
+    color: var(--esc-fg-2);
+    line-height: var(--esc-lh-loose);
+  }
+  .esc-prose > * + * { margin-top: var(--esc-sp-4); }
+  .esc-prose h2 {
+    margin-top: var(--esc-sp-8);
+    font-size: var(--esc-fs-xl);
+    color: var(--esc-fg);
+  }
+  .esc-prose h3 {
+    margin-top: var(--esc-sp-6);
+    font-size: var(--esc-fs-lg);
+    color: var(--esc-fg);
+  }
+  .esc-prose ul, .esc-prose ol { padding-left: 1.35em; }
+  .esc-prose li + li { margin-top: 0.35em; }
+  .esc-prose ul li::marker { color: var(--esc-accent); }
+  .esc-prose ol li::marker { color: var(--esc-fg-3); font-family: var(--esc-font-mono); font-size: 0.9em; }
+  .esc-prose img, .esc-prose video { border-radius: var(--esc-r-md); }
+  .esc-prose hr { margin: var(--esc-sp-8) 0; }
+  .esc-prose table { width: 100%; }
+}
