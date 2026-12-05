@@ -1,0 +1,47 @@
+# 在这个项目里工作（给 AI 代理的约定）
+
+本项目用 **Esc UI** 做界面。Esc UI 不是「可选样式库」，而是本仓库的**设计语言契约**：
+一致性优先于个人偏好。开工前先读：
+
+1. `README.md`（整体与色相模型）
+2. `docs/components.md`（有哪些 class、怎么组合）
+3. `docs/patterns.md`（页面骨架、参数区、结果区怎么写）
+
+## 十条硬规则
+
+1. **不写死颜色**。只用 `--esc-*` token；确需新色则新增 token 并在说明里写用途。
+2. **不写死尺寸**。间距用 `--esc-sp-*`，控件高度用 `--esc-h-*`，圆角用 `--esc-r-*`。
+3. **不新造控件样式**。先找 `.esc-btn / .esc-field / .esc-slider / .esc-list …`；能组合就不新增。
+4. **状态色只用语义 token**：`--esc-ok / --esc-warn / --esc-danger / --esc-info`；永远不要用强调色表达错误。
+5. **数字一律** `esc-mono`（等宽）+ `tabular-nums`；标签在上、值在右。
+6. **卡片头/底部、列表分隔用虚线**（`--esc-hair-strong dashed var(--esc-line)`）；实线只用于结构外框。
+7. **动效只用** `--esc-t-*` + `--esc-ease*`，并乘 `var(--esc-speed)` 以尊重 reduced-motion。
+8. **可访问性是验收项**：图标按钮必须有 `aria-label`；状态用 `aria-pressed / aria-selected /
+   aria-current / aria-expanded` 表达，而不是只加一个视觉 class。
+9. **不要靠特异性打架**：新组件写进 `@layer esc.components`，项目覆盖写在 layer 之外。
+10. **不要移除 `outline`、不要用 `!important`**（除非在 `docs/patterns.md` 里记录过原因）。
+
+## 新页面骨架
+
+```html
+<body class="esc-app">
+  <header class="esc-navbar">…</header>   <!-- 品牌 + 色相 + 亮暗 -->
+  <main class="esc-app__main">
+    <div class="esc-split" style="--esc-split-aside: 20rem">
+      <aside class="esc-stack">…参数卡片…</aside>
+      <section class="esc-pane esc-pane--fill">…结果…</section>
+    </div>
+  </main>
+  <footer class="esc-statusbar">…</footer>
+</body>
+```
+
+## 提交前自检
+
+- [ ] 深浅两套都看过（`?theme=dark` / `?theme=light`）
+- [ ] 至少试过三个色相（如 0 / 150 / 300），没有哪个让文字读不清
+- [ ] 窄屏 375px 不横向滚动
+- [ ] 只用键盘能走完主流程（Tab / Enter / Esc）
+- [ ] 所有数字等宽、右对齐、单位有出处
+- [ ] `grep -rn "#[0-9a-fA-F]\{6\}" src/` 没有新增硬编码颜色
+- [ ] `npm run check` 通过
