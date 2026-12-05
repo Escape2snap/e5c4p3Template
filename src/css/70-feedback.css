@@ -1,0 +1,267 @@
+/* ============================================================================
+   Esc UI · feedback
+   Badges, status dots, alerts, progress, spinners, skeletons, empty states.
+   Rule of thumb: an accent tells you where to look, a status color tells you
+   whether something is wrong. Status colors never follow --esc-hue.
+   ========================================================================= */
+
+@layer esc.components {
+  /* badge ---------------------------------------------------------------- */
+  .esc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    height: 1.5rem;
+    padding-inline: var(--esc-sp-2);
+    border-radius: var(--esc-r-xs);
+    background: var(--esc-surface-2);
+    color: var(--esc-fg-2);
+    font-size: var(--esc-fs-2xs);
+    font-weight: var(--esc-fw-medium);
+    line-height: 1;
+    white-space: nowrap;
+    border: var(--esc-hair) solid transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  .esc-badge--pill { border-radius: var(--esc-r-pill); }
+  .esc-badge--accent { background: var(--esc-accent-soft); color: var(--esc-accent-soft-fg); }
+  .esc-badge--ok { background: var(--esc-ok-soft); color: var(--esc-ok-fg); }
+  .esc-badge--warn { background: var(--esc-warn-soft); color: var(--esc-warn-fg); }
+  .esc-badge--danger { background: var(--esc-danger-soft); color: var(--esc-danger-fg); }
+  .esc-badge--info { background: var(--esc-info-soft); color: var(--esc-info-fg); }
+  .esc-badge--outline { background: transparent; border-color: var(--esc-line); color: var(--esc-fg-2); }
+  .esc-badge--mono { font-family: var(--esc-font-mono); font-size: 0.72rem; letter-spacing: 0; }
+
+  /* status dot ---------------------------------------------------------- */
+  .esc-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--esc-fg-3);
+    box-shadow: 0 0 0 3px color-mix(in oklch, currentColor 14%, transparent);
+    color: var(--esc-fg-3);
+  }
+  .esc-dot--ok { background: var(--esc-ok); color: var(--esc-ok); }
+  .esc-dot--warn { background: var(--esc-warn); color: var(--esc-warn); }
+  .esc-dot--danger { background: var(--esc-danger); color: var(--esc-danger); }
+  .esc-dot--info { background: var(--esc-info); color: var(--esc-info); }
+  .esc-dot--accent { background: var(--esc-accent); color: var(--esc-accent); }
+  .esc-dot--pulse { animation: esc-pulse calc(1.6s * max(var(--esc-speed), 0.15)) var(--esc-ease) infinite; }
+  .esc-dot--lg { width: 0.65rem; height: 0.65rem; }
+  @keyframes esc-pulse {
+    0%, 100% { box-shadow: 0 0 0 2px color-mix(in oklch, currentColor 22%, transparent); }
+    50% { box-shadow: 0 0 0 6px color-mix(in oklch, currentColor 0%, transparent); }
+  }
+
+  /* alert -------------------------------------------------------------- */
+  .esc-alert {
+    --_accent: var(--esc-accent);
+    --_bg: var(--esc-accent-soft);
+    --_fg: var(--esc-accent-soft-fg);
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--esc-sp-3);
+    padding: var(--esc-sp-3) var(--esc-sp-4);
+    background: var(--_bg);
+    border-radius: var(--esc-r-md);
+    border: var(--esc-hair) solid color-mix(in oklch, var(--_accent) 22%, transparent);
+    color: var(--esc-fg);
+    font-size: var(--esc-fs-sm);
+    line-height: var(--esc-lh-snug);
+  }
+  .esc-alert::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--esc-accent-bar);
+    background: var(--_accent);
+    border-start-start-radius: var(--esc-r-md);
+    border-end-start-radius: var(--esc-r-md);
+  }
+  .esc-alert__icon {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: var(--esc-r-sm);
+    background: color-mix(in oklch, var(--_accent) 16%, transparent);
+    color: var(--_fg);
+    margin-block-start: -0.1rem;
+  }
+  .esc-alert__text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .esc-alert__title {
+    font-weight: var(--esc-fw-bold);
+    color: var(--_fg);
+    font-size: var(--esc-fs-sm);
+  }
+  .esc-alert__body { color: var(--esc-fg-2); }
+  .esc-alert__close {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--esc-r-xs);
+    color: var(--esc-fg-3);
+    margin-block-start: -0.15rem;
+    margin-inline-end: -0.25rem;
+  }
+  .esc-alert__close:hover { background: color-mix(in oklch, var(--_accent) 16%, transparent); color: var(--esc-fg); }
+  .esc-alert--ok { --_accent: var(--esc-ok); --_bg: var(--esc-ok-soft); --_fg: var(--esc-ok-fg); }
+  .esc-alert--warn { --_accent: var(--esc-warn); --_bg: var(--esc-warn-soft); --_fg: var(--esc-warn-fg); }
+  .esc-alert--danger { --_accent: var(--esc-danger); --_bg: var(--esc-danger-soft); --_fg: var(--esc-danger-fg); }
+  .esc-alert--info { --_accent: var(--esc-info); --_bg: var(--esc-info-soft); --_fg: var(--esc-info-fg); }
+  .esc-alert--neutral { --_accent: var(--esc-fg-3); --_bg: var(--esc-surface-2); --_fg: var(--esc-fg-2); }
+
+  /* progress ----------------------------------------------------------- */
+  .esc-progress {
+    --_p: var(--esc-p, 0%);
+    position: relative;
+    width: 100%;
+    height: 0.4rem;
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-line);
+    overflow: hidden;
+  }
+  .esc-progress__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--_p);
+    border-radius: inherit;
+    background: var(--esc-accent);
+    transition: width calc(var(--esc-t-slow) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-progress--lg { height: 0.6rem; }
+  .esc-progress--thin { height: 0.25rem; }
+  .esc-progress--ok .esc-progress__fill { background: var(--esc-ok); }
+  .esc-progress--warn .esc-progress__fill { background: var(--esc-warn); }
+  .esc-progress--danger .esc-progress__fill { background: var(--esc-danger); }
+  .esc-progress--indeterminate .esc-progress__fill {
+    width: 35%;
+    animation: esc-indeterminate calc(1.4s * max(var(--esc-speed), 0.4)) var(--esc-ease) infinite;
+  }
+  @keyframes esc-indeterminate {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(320%); }
+  }
+  /* native <progress> ------------------------------------------------ */
+  progress {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 0.4rem;
+    border: 0;
+    border-radius: var(--esc-r-pill);
+    overflow: hidden;
+    background: var(--esc-line);
+    color: var(--esc-accent);
+  }
+  progress::-webkit-progress-bar { background: var(--esc-line); border-radius: inherit; }
+  progress::-webkit-progress-value { background: var(--esc-accent); border-radius: inherit; }
+  progress::-moz-progress-bar { background: var(--esc-accent); border-radius: inherit; }
+
+  /* segmented meter: n blocks ------------------------------------------ */
+  .esc-meter { display: flex; gap: 2px; }
+  .esc-meter__seg {
+    flex: 1 1 0;
+    height: 0.4rem;
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-line);
+    transition: background-color calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-meter__seg.is-on { background: var(--esc-accent); }
+  .esc-meter__seg.is-warn { background: var(--esc-warn); }
+  .esc-meter__seg.is-danger { background: var(--esc-danger); }
+
+  /* spinner ------------------------------------------------------------- */
+  .esc-spinner {
+    display: inline-block;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 2px solid var(--esc-line-strong);
+    border-top-color: var(--esc-accent);
+    animation: esc-spin calc(720ms * max(var(--esc-speed), 0.35)) linear infinite;
+    flex: none;
+  }
+  .esc-spinner--sm { width: 0.85rem; height: 0.85rem; border-width: 1.5px; }
+  .esc-spinner--lg { width: 1.75rem; height: 1.75rem; border-width: 2.5px; }
+  .esc-spinner--accent { border-color: var(--esc-accent-line); border-top-color: var(--esc-accent); }
+  .esc-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .esc-dots > i {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: var(--esc-accent);
+    animation: esc-bounce calc(1.1s * max(var(--esc-speed), 0.4)) var(--esc-ease) infinite;
+  }
+  .esc-dots > i:nth-child(2) { animation-delay: 0.12s; }
+  .esc-dots > i:nth-child(3) { animation-delay: 0.24s; }
+  @keyframes esc-bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+    30% { transform: translateY(-0.25rem); opacity: 1; }
+  }
+
+  /* skeleton ------------------------------------------------------------ */
+  .esc-skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--esc-r-xs);
+    background: var(--esc-surface-2);
+    min-height: 0.75em;
+    color: transparent !important;
+    user-select: none;
+  }
+  .esc-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--esc-fg) 7%, transparent), transparent);
+    animation: esc-shimmer calc(1.4s * max(var(--esc-speed), 0.4)) var(--esc-ease) infinite;
+  }
+  @keyframes esc-shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* empty state ---------------------------------------------------------- */
+  .esc-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esc-sp-2);
+    text-align: center;
+    padding: var(--esc-sp-8) var(--esc-sp-4);
+    border: var(--esc-hair-strong) dashed var(--esc-line-strong);
+    border-radius: var(--esc-r-md);
+    background-image: repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in oklch, var(--esc-line) 55%, transparent) 7px 8px);
+  }
+  .esc-empty__icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--esc-r-md);
+    background: var(--esc-surface);
+    border: var(--esc-hair) solid var(--esc-line);
+    color: var(--esc-fg-3);
+    box-shadow: var(--esc-shadow-1);
+  }
+  .esc-empty__title { font-size: var(--esc-fs-md); font-weight: var(--esc-fw-bold); color: var(--esc-fg); }
+  .esc-empty__desc {
+    font-size: var(--esc-fs-xs);
+    color: var(--esc-fg-3);
+    max-width: 28ch;
+    line-height: var(--esc-lh-snug);
+  }
+}

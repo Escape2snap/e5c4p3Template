@@ -1,0 +1,303 @@
+/* ============================================================================
+   Esc UI · choice controls
+   Switch, checkbox, radio, segmented control, chip, and choice cards.
+   Markup patterns are fixed on purpose (one span for the box, one for the
+   track) because pseudo-elements on form controls are not reliable across
+   engines. Native inputs that are NOT wrapped still get `accent-color` so a
+   forgotten wrapper degrades to something usable instead of a bare box.
+   ========================================================================= */
+
+@layer esc.components {
+  /* fallback for raw checkboxes/radios ---------------------------------- */
+  :where(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--esc-accent);
+    width: 1.05rem;
+    height: 1.05rem;
+    cursor: pointer;
+  }
+
+  /* the wrapper trims the raw input ------------------------------------- */
+  .esc-check, .esc-radio {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--esc-sp-2);
+    cursor: pointer;
+    min-width: 0;
+    line-height: var(--esc-lh-snug);
+    padding-block: 0.1rem;
+  }
+  .esc-check > input, .esc-radio > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .esc-check__box, .esc-radio__box {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-block-start: 0.1em;
+    border-radius: 0.3rem;
+    border: 1.5px solid var(--esc-line-strong);
+    background: var(--esc-well);
+    box-shadow: inset 0 1px 2px var(--esc-sh-a);
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      border-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-radio__box { border-radius: 50%; }
+  .esc-check__box::after {
+    content: "";
+    width: 0.55rem;
+    height: 0.3rem;
+    margin-block-start: -0.1rem;
+    border-inline-start: 2px solid var(--esc-on-accent);
+    border-block-end: 2px solid var(--esc-on-accent);
+    transform: rotate(-45deg) scale(0.5);
+    opacity: 0;
+    transition: opacity calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      transform calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease-spring);
+  }
+  .esc-radio__box::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--esc-on-accent);
+    transform: scale(0.2);
+    opacity: 0;
+    transition: opacity calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      transform calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease-spring);
+  }
+  .esc-check > input:checked + .esc-check__box,
+  .esc-radio > input:checked + .esc-radio__box {
+    background: var(--esc-accent);
+    border-color: var(--esc-accent);
+    box-shadow: none;
+  }
+  .esc-check > input:checked + .esc-check__box::after { opacity: 1; transform: rotate(-45deg) scale(1); }
+  .esc-radio > input:checked + .esc-radio__box::after { opacity: 1; transform: scale(1); }
+  .esc-check > input:indeterminate + .esc-check__box {
+    background: var(--esc-accent);
+    border-color: var(--esc-accent);
+  }
+  .esc-check > input:indeterminate + .esc-check__box::after {
+    opacity: 1;
+    width: 0.55rem;
+    height: 0;
+    margin-block-start: 0;
+    border-inline-start: 0;
+    border-block-end: 2px solid var(--esc-on-accent);
+    transform: none;
+  }
+  .esc-check:hover .esc-check__box, .esc-radio:hover .esc-radio__box { border-color: var(--esc-accent); }
+  .esc-check > input:focus-visible + .esc-check__box,
+  .esc-radio > input:focus-visible + .esc-radio__box {
+    outline: 2px solid var(--esc-ring);
+    outline-offset: 2px;
+  }
+  .esc-check > input:disabled ~ *, .esc-radio > input:disabled ~ * { opacity: 0.5; }
+  .esc-check__text, .esc-radio__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+    font-size: var(--esc-fs-sm);
+    color: var(--esc-fg);
+  }
+  .esc-check__desc, .esc-radio__desc {
+    font-size: var(--esc-fs-xs);
+    color: var(--esc-fg-3);
+  }
+
+  /* switch -------------------------------------------------------------- */
+  .esc-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esc-sp-2);
+    cursor: pointer;
+    font-size: var(--esc-fs-sm);
+  }
+  .esc-switch > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .esc-switch__track {
+    position: relative;
+    flex: none;
+    width: 2.4rem;
+    height: 1.35rem;
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-line-strong);
+    box-shadow: inset 0 1px 2px var(--esc-sh-a);
+    transition: background-color calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-switch__track::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.15rem;
+    inset-inline-start: 0.15rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: var(--esc-surface);
+    box-shadow: var(--esc-shadow-1);
+    transition: transform calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease-spring);
+  }
+  .esc-switch > input:checked + .esc-switch__track { background: var(--esc-accent); }
+  .esc-switch > input:checked + .esc-switch__track::after { transform: translateX(1.05rem); }
+  .esc-switch > input:focus-visible + .esc-switch__track {
+    outline: 2px solid var(--esc-ring);
+    outline-offset: 2px;
+  }
+  .esc-switch > input:disabled + .esc-switch__track { opacity: 0.5; }
+  .esc-switch--sm .esc-switch__track { width: 2rem; height: 1.15rem; }
+  .esc-switch--sm .esc-switch__track::after { width: 0.85rem; height: 0.85rem; }
+  .esc-switch--sm > input:checked + .esc-switch__track::after { transform: translateX(0.85rem); }
+
+  /* segmented control: radios in a well --------------------------------- */
+  .esc-seg {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 2px;
+    padding: 3px;
+    background: var(--esc-well);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    box-shadow: inset 0 1px 2px var(--esc-sh-a);
+    max-width: 100%;
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+  .esc-seg::-webkit-scrollbar { display: none; }
+  .esc-seg__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    flex: 1 1 auto;
+    padding-inline: var(--esc-sp-3);
+    height: calc(var(--esc-h-md) - 0.5rem);
+    border-radius: calc(var(--esc-r-md) - 3px);
+    color: var(--esc-fg-2);
+    font-size: var(--esc-fs-xs);
+    font-weight: var(--esc-fw-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      box-shadow calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-seg__item > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .esc-seg__item:hover { color: var(--esc-fg); background: color-mix(in oklch, var(--esc-surface), transparent 30%); }
+  .esc-seg__item:has(input:checked) {
+    background: var(--esc-surface);
+    color: var(--esc-fg);
+    box-shadow: var(--esc-shadow-1);
+  }
+  .esc-seg__item:has(input:checked) .esc-i { color: var(--esc-accent-fg); }
+  .esc-seg__item:has(input:focus-visible) {
+    outline: 2px solid var(--esc-ring);
+    outline-offset: 1px;
+  }
+  .esc-seg--fill { display: flex; }
+  .esc-seg--pill { border-radius: var(--esc-r-pill); padding-inline: 4px; }
+  .esc-seg--pill .esc-seg__item { border-radius: var(--esc-r-pill); }
+  .esc-seg--sm .esc-seg__item { height: calc(var(--esc-h-sm) - 0.4rem); font-size: var(--esc-fs-2xs); }
+
+  /* chips: filter toggles, active = aria-pressed ------------------------ */
+  .esc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    height: var(--esc-h-sm);
+    padding-inline: var(--esc-sp-3);
+    border-radius: var(--esc-r-pill);
+    border: var(--esc-hair) solid var(--esc-line);
+    background: transparent;
+    color: var(--esc-fg-2);
+    font-size: var(--esc-fs-xs);
+    font-weight: var(--esc-fw-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      border-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-chip:hover { border-color: var(--esc-accent-line); color: var(--esc-fg); }
+  .esc-chip[aria-pressed="true"], .esc-chip.is-on {
+    background: var(--esc-accent-soft);
+    color: var(--esc-accent-soft-fg);
+    border-color: transparent;
+  }
+  .esc-chip__x {
+    display: inline-grid;
+    place-items: center;
+    width: 1.1em;
+    height: 1.1em;
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  .esc-chip__x:hover { opacity: 1; background: color-mix(in oklch, currentColor 18%, transparent); }
+
+  /* choice cards: radio/checkbox rendered as a tile --------------------- */
+  .esc-choice {
+    position: relative;
+    display: flex;
+    gap: var(--esc-sp-3);
+    align-items: flex-start;
+    padding: var(--esc-sp-3);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    background: var(--esc-surface);
+    cursor: pointer;
+    transition: border-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      box-shadow calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-choice > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .esc-choice:hover { border-color: var(--esc-line-strong); }
+  .esc-choice:has(input:checked) {
+    border-color: var(--esc-accent);
+    background: color-mix(in oklch, var(--esc-accent-soft), var(--esc-surface) 55%);
+    box-shadow: 0 0 0 1px var(--esc-accent-line);
+  }
+  .esc-choice:has(input:focus-visible) { outline: 2px solid var(--esc-ring); outline-offset: 2px; }
+  .esc-choice__icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    border-radius: var(--esc-r-sm);
+    background: var(--esc-surface-2);
+    color: var(--esc-fg-2);
+  }
+  .esc-choice:has(input:checked) .esc-choice__icon {
+    background: var(--esc-accent);
+    color: var(--esc-on-accent);
+  }
+  .esc-choice__text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .esc-choice__title { font-size: var(--esc-fs-sm); font-weight: var(--esc-fw-medium); color: var(--esc-fg); }
+  .esc-choice__desc { font-size: var(--esc-fs-xs); color: var(--esc-fg-3); line-height: var(--esc-lh-snug); }
+}

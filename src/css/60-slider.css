@@ -1,0 +1,198 @@
+/* ============================================================================
+   Esc UI · sliders
+   A range input is the most-used control in a small tool, so it gets the most
+   care: tonal track, accent fill, a bead thumb that grows on hover, optional
+   tick grooves, and a monospace value that always sits in the same place.
+   JS (or the value binding below) sets --esc-p: 0..100% on the input; without
+   JS the track simply renders unfilled and stays fully usable.
+   ========================================================================= */
+
+@layer esc.components {
+  .esc-slider {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esc-sp-1);
+    min-width: 0;
+  }
+  .esc-slider__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--esc-sp-3);
+  }
+  .esc-slider__label {
+    font-size: var(--esc-fs-xs);
+    font-weight: var(--esc-fw-medium);
+    color: var(--esc-fg-2);
+  }
+  .esc-slider__value {
+    font-family: var(--esc-font-mono);
+    font-size: var(--esc-fs-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--esc-accent-soft-fg);
+    background: var(--esc-accent-soft);
+    border-radius: var(--esc-r-xs);
+    padding: 0.1em 0.45em;
+    min-width: 3.2em;
+    text-align: center;
+  }
+  .esc-slider__scale {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--esc-font-mono);
+    font-size: var(--esc-fs-2xs);
+    color: var(--esc-fg-3);
+  }
+  /* the control --------------------------------------------------------- */
+  .esc-range, :where(input[type="range"]) {
+    --_p: var(--esc-p, 0%);
+    --_track-h: 0.4rem;
+    --_thumb: 1.05rem;
+    --_fill: var(--esc-accent);
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 1.5rem;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .esc-range::-webkit-slider-runnable-track,
+  :where(input[type="range"])::-webkit-slider-runnable-track {
+    height: var(--_track-h);
+    border-radius: var(--esc-r-pill);
+    background-image: linear-gradient(90deg, var(--_fill) 0 var(--_p), var(--esc-line) var(--_p) 100%);
+  }
+  .esc-range::-moz-range-track,
+  :where(input[type="range"])::-moz-range-track {
+    height: var(--_track-h);
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-line);
+  }
+  .esc-range::-moz-range-progress,
+  :where(input[type="range"])::-moz-range-progress {
+    height: var(--_track-h);
+    border-radius: var(--esc-r-pill);
+    background: var(--_fill);
+  }
+  .esc-range::-webkit-slider-thumb,
+  :where(input[type="range"])::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: var(--_thumb);
+    height: var(--_thumb);
+    margin-block-start: calc((var(--_track-h) - var(--_thumb)) / 2);
+    border-radius: 50%;
+    background: var(--esc-surface);
+    border: 2px solid var(--_fill);
+    box-shadow: var(--esc-shadow-1);
+    transition: transform calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease-spring),
+      box-shadow calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-range::-moz-range-thumb,
+  :where(input[type="range"])::-moz-range-thumb {
+    width: var(--_thumb);
+    height: var(--_thumb);
+    border-radius: 50%;
+    background: var(--esc-surface);
+    border: 2px solid var(--_fill);
+    box-shadow: var(--esc-shadow-1);
+  }
+  .esc-range:hover::-webkit-slider-thumb,
+  :where(input[type="range"]):hover::-webkit-slider-thumb { transform: scale(1.12); }
+  .esc-range:active::-webkit-slider-thumb,
+  :where(input[type="range"]):active::-webkit-slider-thumb {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 6px var(--esc-ring);
+  }
+  .esc-range:focus-visible,
+  :where(input[type="range"]):focus-visible { outline: none; }
+  .esc-range:focus-visible::-webkit-slider-thumb,
+  :where(input[type="range"]):focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px var(--esc-ring);
+  }
+
+  /* tick grooves: 5 marks by default ------------------------------------- */
+  .esc-slider--ticks .esc-range::-webkit-slider-runnable-track {
+    background-image:
+      linear-gradient(90deg, var(--_fill) 0 var(--_p), var(--esc-line) var(--_p) 100%),
+      repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), color-mix(in oklch, var(--esc-fg) 22%, transparent) calc(20% - 1px) 20%);
+  }
+  .esc-slider--thin .esc-range { --_track-h: 0.25rem; --_thumb: 0.85rem; }
+  .esc-slider--thick .esc-range { --_track-h: 0.65rem; --_thumb: 1.35rem; }
+
+  /* hue slider: the rainbow is literal, so it is not themed ------------- */
+  .esc-slider--hue .esc-range,
+  .esc-slider--hue :where(input[type="range"]) {
+    --_fill: transparent;
+    --_track-h: 0.8rem;
+    --_thumb: 1.15rem;
+  }
+  .esc-slider--hue .esc-range::-webkit-slider-runnable-track,
+  .esc-slider--hue :where(input[type="range"])::-webkit-slider-runnable-track {
+    background-image: linear-gradient(90deg,
+      oklch(0.72 0.15 0), oklch(0.72 0.15 30), oklch(0.72 0.15 60),
+      oklch(0.72 0.15 90), oklch(0.72 0.15 120), oklch(0.72 0.15 150),
+      oklch(0.72 0.15 180), oklch(0.72 0.15 210), oklch(0.72 0.15 240),
+      oklch(0.72 0.15 270), oklch(0.72 0.15 300), oklch(0.72 0.15 330),
+      oklch(0.72 0.15 360));
+  }
+  .esc-slider--hue .esc-range::-moz-range-track,
+  .esc-slider--hue :where(input[type="range"])::-moz-range-track {
+    background: linear-gradient(90deg,
+      oklch(0.72 0.15 0), oklch(0.72 0.15 60), oklch(0.72 0.15 120),
+      oklch(0.72 0.15 180), oklch(0.72 0.15 240), oklch(0.72 0.15 300),
+      oklch(0.72 0.15 360));
+  }
+  .esc-slider--hue .esc-range::-moz-range-progress,
+  .esc-slider--hue :where(input[type="range"])::-moz-range-progress { background: transparent; }
+  .esc-slider--hue .esc-range::-webkit-slider-thumb,
+  .esc-slider--hue :where(input[type="range"])::-webkit-slider-thumb {
+    background: oklch(0.72 0.15 var(--esc-hue));
+    border: 2px solid light-dark(white, oklch(0.25 0.02 var(--esc-hue)));
+    box-shadow: var(--esc-shadow-1), 0 0 0 1px light-dark(oklch(0 0 0 / 0.12), oklch(1 0 0 / 0.12));
+  }
+  .esc-slider--hue .esc-range::-moz-range-thumb,
+  .esc-slider--hue :where(input[type="range"])::-moz-range-thumb {
+    background: oklch(0.72 0.15 var(--esc-hue));
+    border: 2px solid light-dark(white, oklch(0.25 0.02 var(--esc-hue)));
+  }
+
+  /* dual thumb range (min..max) ----------------------------------------- */
+  .esc-range2 {
+    position: relative;
+    height: 1.5rem;
+    min-width: 0;
+  }
+  .esc-range2 input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    background: transparent;
+    pointer-events: none;
+    --_fill: transparent;
+  }
+  .esc-range2 input[type="range"]::-webkit-slider-runnable-track { background: transparent; }
+  .esc-range2 input[type="range"]::-moz-range-track { background: transparent; }
+  .esc-range2 input[type="range"]::-moz-range-progress { background: transparent; }
+  .esc-range2 input[type="range"]::-webkit-slider-thumb { pointer-events: auto; }
+  .esc-range2 input[type="range"]::-moz-range-thumb { pointer-events: auto; }
+  .esc-range2::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    height: 0.4rem;
+    margin-block-start: -0.2rem;
+    inset-inline: 0;
+    border-radius: var(--esc-r-pill);
+    background: linear-gradient(90deg,
+      var(--esc-line) 0 var(--esc-from, 0%),
+      var(--esc-accent) var(--esc-from, 0%) var(--esc-to, 100%),
+      var(--esc-line) var(--esc-to, 100%) 100%);
+  }
+}
