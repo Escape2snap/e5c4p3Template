@@ -1,0 +1,256 @@
+/* ============================================================================
+   Esc UI · surfaces
+   The four tonal layers of the system:
+     bg       page canvas        (never used for content boxes)
+     surface  cards, bars        (elevation 1)
+     well     inputs, code, inset scrolling areas (elevation -1)
+     float    popovers, dialogs  (elevation 2, the only real drop shadow)
+   Elevation is expressed by TONE first and shadow second — switching themes
+   never changes which layer feels 'on top'.
+   ========================================================================= */
+
+@layer esc.components {
+  /* card ------------------------------------------------------------------ */
+  .esc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--esc-surface);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-card-r, var(--esc-r-lg));
+    box-shadow: var(--esc-shadow-1);
+  }
+  .esc-card--flush { border-radius: 0; border-inline: 0; }
+  .esc-card--flat { box-shadow: none; background: var(--esc-bg); }
+  .esc-card--well { background: var(--esc-well); }
+  .esc-card--soft { background: var(--esc-accent-soft); border-color: transparent; box-shadow: none; }
+  .esc-card--plain { background: transparent; border-color: transparent; box-shadow: none; }
+  .esc-card--clip { overflow: clip; }
+
+  .esc-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esc-sp-3);
+    padding: var(--esc-sp-3) var(--esc-sp-4);
+    border-bottom: var(--esc-hair-strong) dashed var(--esc-line);
+    border-radius: var(--esc-card-r, var(--esc-r-lg)) var(--esc-card-r, var(--esc-r-lg)) 0 0;
+  }
+  .esc-card__head--plain { border-bottom: 0; padding-bottom: 0; }
+  .esc-card__title {
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-2);
+    font-size: var(--esc-fs-md);
+    font-weight: var(--esc-fw-bold);
+    color: var(--esc-fg);
+    line-height: var(--esc-lh-snug);
+    min-width: 0;
+  }
+  .esc-card__sub {
+    color: var(--esc-fg-3);
+    font-size: var(--esc-fs-xs);
+    font-weight: var(--esc-fw-normal);
+    line-height: var(--esc-lh-snug);
+  }
+  .esc-card__body {
+    padding: var(--esc-sp-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--esc-gap, var(--esc-sp-3));
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .esc-card__body--tight { --esc-gap: var(--esc-sp-2); }
+  .esc-card__body--flush { padding: 0; }
+  .esc-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--esc-sp-2);
+    padding: var(--esc-sp-3) var(--esc-sp-4);
+    border-top: var(--esc-hair-strong) dashed var(--esc-line);
+    background: color-mix(in oklch, var(--esc-surface), var(--esc-bg) 45%);
+    border-radius: 0 0 var(--esc-card-r, var(--esc-r-lg)) var(--esc-card-r, var(--esc-r-lg));
+  }
+  .esc-card__foot--start { justify-content: flex-start; }
+
+  /* interactive card ----------------------------------------------------- */
+  .esc-card--link {
+    transition: transform calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease),
+      box-shadow calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease),
+      border-color calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-card--link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--esc-shadow-2);
+    border-color: var(--esc-line-strong);
+  }
+  .esc-card--link:active { transform: translateY(0) scale(var(--esc-press)); }
+  .esc-card--link:focus-visible { outline-offset: 3px; }
+  .esc-card--accent { border-color: var(--esc-accent-line); }
+  .esc-card--accent::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: var(--esc-accent-bar);
+    background: linear-gradient(90deg, var(--esc-accent), transparent 85%);
+    border-radius: var(--esc-r-lg) var(--esc-r-lg) 0 0;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  /* well: inset area for code, readouts, drop targets -------------------- */
+  .esc-well {
+    background: var(--esc-well);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    box-shadow: inset 0 1px 2px var(--esc-sh-a);
+    padding: var(--esc-sp-3);
+    min-width: 0;
+  }
+  .esc-well--flush { padding: 0; }
+  .esc-well--scroll { overflow: auto; max-height: var(--esc-well-max, 22rem); }
+
+  /* scope: a theme island inside a page -------------------------------- */
+  .esc-scope {
+    background: var(--esc-bg);
+    color: var(--esc-fg);
+    border-radius: var(--esc-r-md);
+    padding: var(--esc-sp-4);
+    border: var(--esc-hair) dashed var(--esc-line-strong);
+  }
+  .esc-scope--surface { background: var(--esc-surface); border-style: solid; }
+
+  /* headings with the signature bar ------------------------------------- */
+  .esc-title {
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-2);
+    font-size: var(--esc-fs-lg);
+    font-weight: var(--esc-fw-bold);
+    color: var(--esc-fg);
+    line-height: var(--esc-lh-snug);
+  }
+  .esc-title::before {
+    content: "";
+    flex: none;
+    width: var(--esc-accent-bar);
+    height: 1.1em;
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-accent);
+  }
+  .esc-title--sm { font-size: var(--esc-fs-md); }
+  .esc-title--bare::before { display: none; }
+  .esc-title--sub { font-size: var(--esc-fs-sm); color: var(--esc-fg-2); font-weight: var(--esc-fw-medium); }
+
+  .esc-eyebrow {
+    font-size: var(--esc-fs-2xs);
+    font-weight: var(--esc-fw-bold);
+    letter-spacing: var(--esc-ls-caps);
+    text-transform: uppercase;
+    color: var(--esc-fg-3);
+  }
+
+  /* dividers ------------------------------------------------------------ */
+  .esc-divider {
+    height: 0;
+    border: 0;
+    border-top: var(--esc-hair-strong) dashed var(--esc-line);
+    margin: var(--esc-sp-1) 0;
+  }
+  .esc-divider--solid { border-top-style: solid; }
+  .esc-divider--accent { border-top-color: var(--esc-accent-line); }
+  .esc-divider--vertical {
+    border-top: 0;
+    border-left: var(--esc-hair-strong) dashed var(--esc-line);
+    width: 0;
+    height: auto;
+    align-self: stretch;
+    margin: 0 var(--esc-sp-1);
+  }
+
+  /* labelled separator: ——— 设置 ——— -------------------------------- */
+  .esc-sep {
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-3);
+    color: var(--esc-fg-3);
+    font-size: var(--esc-fs-2xs);
+    font-weight: var(--esc-fw-medium);
+    letter-spacing: var(--esc-ls-caps);
+    text-transform: uppercase;
+  }
+  .esc-sep::before, .esc-sep::after {
+    content: "";
+    flex: 1 1 auto;
+    border-top: var(--esc-hair-strong) dashed var(--esc-line);
+  }
+
+  /* hatch: used behind empty zones and drop targets --------------------- */
+  .esc-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 7px,
+      var(--esc-line) 7px 8px
+    );
+    border-radius: var(--esc-r-md);
+  }
+
+  /* disclosure: details/summary, used for code snippets and advanced opts -- */
+  .esc-acc {
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    background: var(--esc-surface);
+    overflow: clip;
+  }
+  .esc-acc > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-2);
+    padding: var(--esc-sp-2) var(--esc-sp-3);
+    min-height: 2.25rem;
+    color: var(--esc-fg-2);
+    font-size: var(--esc-fs-xs);
+    font-weight: var(--esc-fw-medium);
+    list-style: none;
+    cursor: pointer;
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-acc > summary:hover { background: var(--esc-surface-2); color: var(--esc-fg); }
+  .esc-acc > summary::-webkit-details-marker { display: none; }
+  .esc-acc > summary::after {
+    content: "";
+    margin-inline-start: auto;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease);
+    opacity: 0.7;
+  }
+  .esc-acc[open] > summary::after { transform: rotate(225deg); }
+  .esc-acc[open] > summary { border-block-end: var(--esc-hair-strong) dashed var(--esc-line); }
+  .esc-acc__body { padding: var(--esc-sp-3); display: flex; flex-direction: column; gap: var(--esc-sp-3); }
+  /* ambient wash: the only decorative gradient in the system ------------ */
+  .esc-glow { position: relative; isolation: isolate; }
+  .esc-glow::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 24rem;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      60% 100% at 50% 0%,
+      var(--esc-accent-line),
+      transparent 70%
+    );
+    opacity: 0.55;
+  }
+}

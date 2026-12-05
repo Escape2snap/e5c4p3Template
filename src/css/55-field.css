@@ -1,0 +1,310 @@
+/* ============================================================================
+   Esc UI · form fields
+   Inputs live in the `well` tonal layer so they read as places to type into.
+   Any native input/textarea/select/checkbox/radio that is not otherwise
+   classed already picks up Esc UI styling; `:where()` keeps the specificity at
+   zero so your own rules always win without !important.
+   ========================================================================= */
+
+@layer esc.components {
+  /* field wrapper --------------------------------------------------------- */
+  .esc-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esc-sp-2);
+    min-width: 0;
+  }
+  .esc-field__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--esc-sp-3);
+  }
+  .esc-field__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esc-sp-1);
+    font-size: var(--esc-fs-xs);
+    font-weight: var(--esc-fw-medium);
+    color: var(--esc-fg-2);
+    line-height: var(--esc-lh-snug);
+  }
+  .esc-field__req { color: var(--esc-danger-fg); font-weight: var(--esc-fw-bold); }
+  .esc-field__hint {
+    font-size: var(--esc-fs-xs);
+    color: var(--esc-fg-3);
+    line-height: var(--esc-lh-snug);
+  }
+  .esc-field__hint--mono { font-family: var(--esc-font-mono); font-size: var(--esc-fs-2xs); }
+  .esc-field__error {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    font-size: var(--esc-fs-xs);
+    color: var(--esc-danger-fg);
+  }
+  .esc-field.is-invalid .esc-field__label { color: var(--esc-danger-fg); }
+
+  /* settings row: label | control -------------------------------------- */
+  .esc-field--row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--esc-sp-4);
+    padding-block: var(--esc-sp-2);
+  }
+  .esc-field--row .esc-field__label { font-size: var(--esc-fs-sm); color: var(--esc-fg); }
+  .esc-field--row .esc-field__text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+  .esc-field--row .esc-field__control { justify-self: end; }
+
+  /* text controls -------------------------------------------------------- */
+  .esc-input,
+  .esc-textarea,
+  .esc-select select,
+  :where(
+    input:not([type]),
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"],
+    textarea,
+    select
+  ) {
+    width: 100%;
+    min-width: 0;
+    height: var(--esc-h-md);
+    padding-inline: var(--esc-sp-3);
+    padding-block: 0;
+    background: var(--esc-well);
+    color: var(--esc-fg);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    box-shadow: inset 0 1px 2px var(--esc-sh-a);
+    font-family: inherit;
+    font-size: var(--esc-fs-sm);
+    line-height: 1.4;
+    appearance: none;
+    transition: border-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      box-shadow calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-textarea, :where(textarea) {
+    height: auto;
+    min-height: calc(var(--esc-h-lg) * 2);
+    padding: var(--esc-sp-2) var(--esc-sp-3);
+    line-height: var(--esc-lh);
+    resize: vertical;
+  }
+  .esc-input::placeholder, :where(input, textarea)::placeholder {
+    color: var(--esc-fg-3);
+    opacity: 1;
+  }
+  .esc-input:hover, .esc-textarea:hover, .esc-select:hover select, :where(input, textarea, select):hover {
+    border-color: var(--esc-line-strong);
+  }
+  .esc-input:focus, .esc-textarea:focus, .esc-select:focus-within select,
+  :where(input, textarea, select):focus {
+    outline: none;
+    border-color: var(--esc-accent);
+    box-shadow: 0 0 0 3px var(--esc-ring);
+  }
+  .esc-input:disabled, .esc-textarea:disabled,
+  :where(input, textarea, select):disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .esc-input[aria-invalid="true"], .esc-textarea[aria-invalid="true"],
+  .esc-field.is-invalid .esc-input, .esc-field.is-invalid .esc-textarea {
+    border-color: var(--esc-danger);
+    box-shadow: 0 0 0 3px var(--esc-danger-soft);
+  }
+  .esc-input--mono, .esc-textarea--mono {
+    font-family: var(--esc-font-mono);
+    font-size: var(--esc-fs-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .esc-input--sm { height: var(--esc-h-sm); font-size: var(--esc-fs-xs); }
+  .esc-input--lg { height: var(--esc-h-lg); font-size: var(--esc-fs-md); }
+  .esc-input--pill { border-radius: var(--esc-r-pill); padding-inline: var(--esc-sp-4); }
+
+  /* select: wrapper carries the chevron --------------------------------- */
+  .esc-select {
+    position: relative;
+    display: block;
+    min-width: 0;
+  }
+  .esc-select select {
+    padding-inline-end: calc(var(--esc-sp-3) + 1.4em);
+    cursor: pointer;
+  }
+  .esc-select::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: var(--esc-sp-3);
+    inset-block-start: 50%;
+    width: 0.55em;
+    height: 0.55em;
+    margin-block-start: -0.42em;
+    border-right: 1.5px solid var(--esc-fg-3);
+    border-bottom: 1.5px solid var(--esc-fg-3);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  /* input group: addon | control | addon --------------------------------- */
+  .esc-input-group {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    background: var(--esc-well);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    box-shadow: inset 0 1px 2px var(--esc-sh-a);
+    transition: border-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      box-shadow calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-input-group:focus-within {
+    border-color: var(--esc-accent);
+    box-shadow: 0 0 0 3px var(--esc-ring);
+  }
+  .esc-input-group > * { min-width: 0; }
+  .esc-input-group :where(.esc-input, input, textarea, select) {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .esc-input-group :where(.esc-input, input):focus { box-shadow: none; }
+  .esc-input-group__addon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esc-sp-1);
+    padding-inline: var(--esc-sp-3);
+    color: var(--esc-fg-3);
+    font-size: var(--esc-fs-xs);
+    font-family: var(--esc-font-mono);
+    white-space: nowrap;
+    flex: none;
+  }
+  .esc-input-group__addon + * { padding-inline-start: 0; }
+  .esc-input-group__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--esc-sp-3);
+    color: var(--esc-fg-2);
+    border-inline-start: var(--esc-hair) solid var(--esc-line);
+    border-radius: 0 var(--esc-r-md) var(--esc-r-md) 0;
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-input-group__btn:hover { background: var(--esc-surface-2); color: var(--esc-fg); }
+  .esc-input-group__btn:first-child {
+    border-inline-start: 0;
+    border-inline-end: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md) 0 0 var(--esc-r-md);
+  }
+
+  /* stepper: − [value] + ------------------------------------------------ */
+  .esc-stepper {
+    display: inline-flex;
+    align-items: center;
+    background: var(--esc-well);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    overflow: hidden;
+  }
+  .esc-stepper__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--esc-h-md);
+    height: var(--esc-h-md);
+    color: var(--esc-fg-2);
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-stepper__btn:hover { background: var(--esc-surface-2); color: var(--esc-fg); }
+  .esc-stepper__btn:active { background: var(--esc-accent-soft); color: var(--esc-accent-soft-fg); }
+  .esc-stepper__value {
+    min-width: 3.75rem;
+    text-align: center;
+    font-family: var(--esc-font-mono);
+    font-size: var(--esc-fs-sm);
+    font-variant-numeric: tabular-nums;
+    border: 0;
+    border-inline: var(--esc-hair) solid var(--esc-line);
+    background: transparent;
+    height: var(--esc-h-md);
+    box-shadow: none;
+    padding: 0 var(--esc-sp-1);
+  }
+
+  /* range/color/file native fixes --------------------------------------- */
+  :where(input[type="file"]) {
+    font-size: var(--esc-fs-xs);
+    color: var(--esc-fg-2);
+    padding: var(--esc-sp-1) var(--esc-sp-2);
+  }
+  :where(input[type="file"])::file-selector-button {
+    font: inherit;
+    font-size: var(--esc-fs-xs);
+    margin-inline-end: var(--esc-sp-2);
+    padding: 0.3em 0.7em;
+    border: var(--esc-hair) solid var(--esc-line-strong);
+    border-radius: var(--esc-r-sm);
+    background: var(--esc-surface-2);
+    color: var(--esc-fg);
+    cursor: pointer;
+  }
+  :where(input[type="color"]) {
+    width: 3rem;
+    height: var(--esc-h-md);
+    padding: 0.2rem;
+    cursor: pointer;
+  }
+  :where(input[type="color"])::-webkit-color-swatch-wrapper { padding: 0; }
+  :where(input[type="color"])::-webkit-color-swatch { border: 0; border-radius: var(--esc-r-xs); }
+  :where(input[type="search"])::-webkit-search-cancel-button { cursor: pointer; }
+
+  /* fieldset ------------------------------------------------------------ */
+  .esc-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esc-gap, var(--esc-sp-3));
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  .esc-fieldset__legend {
+    padding: 0;
+    margin-bottom: var(--esc-sp-1);
+    font-size: var(--esc-fs-xs);
+    font-weight: var(--esc-fw-bold);
+    letter-spacing: var(--esc-ls-caps);
+    text-transform: uppercase;
+    color: var(--esc-fg-3);
+  }
+
+  /* character counter --------------------------------------------------- */
+  .esc-count {
+    font-family: var(--esc-font-mono);
+    font-size: var(--esc-fs-2xs);
+    color: var(--esc-fg-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .esc-count.is-over { color: var(--esc-danger-fg); }
+
+  @media (max-width: 32rem) {
+    .esc-field--row { grid-template-columns: minmax(0, 1fr); gap: var(--esc-sp-2); }
+    .esc-field--row .esc-field__control { justify-self: stretch; }
+  }
+}

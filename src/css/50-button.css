@@ -1,0 +1,271 @@
+/* ============================================================================
+   Esc UI · buttons & inline actions
+   One base class, six intents, three sizes. Intent is a modifier, never a
+   separate component:
+     (default) neutral fill   secondary actions that need to look clickable
+     --primary                the single most likely next action on screen
+     --soft                   tonal accent, safe for repeated use
+     --outline                tertiary, sits on busy backgrounds
+     --ghost                  icon-only / toolbar / menu triggers
+     --danger, --danger-soft  destructive
+   ========================================================================= */
+
+@layer esc.components {
+  .esc-btn {
+    --_bg: var(--esc-surface-2);
+    --_fg: var(--esc-fg);
+    --_bd: var(--esc-line);
+    --_bg-h: color-mix(in oklch, var(--esc-surface-2), var(--esc-accent) 9%);
+    --_bg-a: color-mix(in oklch, var(--esc-surface-2), var(--esc-accent) 16%);
+    --_shadow: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    height: var(--esc-h-md);
+    padding-inline: var(--esc-sp-4);
+    border-radius: var(--esc-r-md);
+    border: var(--esc-hair) solid var(--_bd);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--esc-fs-sm);
+    font-weight: var(--esc-fw-medium);
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: var(--_shadow);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      border-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      box-shadow calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease),
+      transform calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-btn:hover { background: var(--_bg-h); }
+  .esc-btn:active {
+    background: var(--_bg-a);
+    transform: scale(var(--esc-press));
+  }
+  .esc-btn:focus-visible { outline-offset: 2px; }
+  .esc-btn:disabled, .esc-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .esc-btn .esc-i { font-size: 1.05em; }
+  .esc-btn kbd {
+    background: color-mix(in oklch, currentColor 14%, transparent);
+    border-color: color-mix(in oklch, currentColor 22%, transparent);
+    border-bottom-width: 1px;
+    color: inherit;
+    opacity: 0.82;
+  }
+
+  /* intents ------------------------------------------------------------- */
+  .esc-btn--primary {
+    --_bg: var(--esc-accent);
+    --_fg: var(--esc-on-accent);
+    --_bd: transparent;
+    --_bg-h: var(--esc-accent-hover);
+    --_bg-a: var(--esc-accent-active);
+    --_shadow: 0 1px 2px var(--esc-sh-b);
+  }
+  .esc-btn--soft {
+    --_bg: var(--esc-accent-soft);
+    --_fg: var(--esc-accent-soft-fg);
+    --_bd: transparent;
+    --_bg-h: var(--esc-accent-soft-hover);
+    --_bg-a: var(--esc-accent-soft);
+  }
+  .esc-btn--outline {
+    --_bg: transparent;
+    --_fg: var(--esc-fg);
+    --_bd: var(--esc-line-strong);
+    --_bg-h: var(--esc-surface-2);
+    --_bg-a: var(--esc-surface-2);
+  }
+  .esc-btn--outline:hover { border-color: var(--esc-fg-3); }
+  .esc-btn--ghost {
+    --_bg: transparent;
+    --_fg: var(--esc-fg-2);
+    --_bd: transparent;
+    --_bg-h: var(--esc-surface-2);
+    --_bg-a: var(--esc-surface-2);
+    padding-inline: var(--esc-sp-3);
+  }
+  .esc-btn--ghost:hover { color: var(--esc-fg); }
+  .esc-btn--danger {
+    --_bg: var(--esc-danger);
+    --_fg: light-dark(oklch(0.995 0.01 27), oklch(0.17 0.02 27));
+    --_bd: transparent;
+    --_bg-h: color-mix(in oklch, var(--esc-danger), white 12%);
+    --_bg-a: color-mix(in oklch, var(--esc-danger), black 10%);
+  }
+  .esc-btn--danger-soft {
+    --_bg: var(--esc-danger-soft);
+    --_fg: var(--esc-danger-fg);
+    --_bd: transparent;
+    --_bg-h: color-mix(in oklch, var(--esc-danger-soft), var(--esc-danger) 12%);
+    --_bg-a: color-mix(in oklch, var(--esc-danger-soft), var(--esc-danger) 18%);
+  }
+  .esc-btn--ok {
+    --_bg: var(--esc-ok-soft);
+    --_fg: var(--esc-ok-fg);
+    --_bd: transparent;
+    --_bg-h: color-mix(in oklch, var(--esc-ok-soft), var(--esc-ok) 14%);
+    --_bg-a: color-mix(in oklch, var(--esc-ok-soft), var(--esc-ok) 20%);
+  }
+
+  /* sizes -------------------------------------------------------------- */
+  .esc-btn--sm {
+    height: var(--esc-h-sm);
+    padding-inline: var(--esc-sp-3);
+    font-size: var(--esc-fs-xs);
+    border-radius: var(--esc-r-sm);
+    gap: 0.35em;
+  }
+  .esc-btn--lg {
+    height: var(--esc-h-lg);
+    padding-inline: var(--esc-sp-6);
+    font-size: var(--esc-fs-md);
+    border-radius: var(--esc-r-md);
+  }
+  .esc-btn--wide { width: 100%; }
+
+  /* icon button: square, no label -------------------------------------- */
+  .esc-btn--icon {
+    width: var(--esc-h-md);
+    padding-inline: 0;
+    aspect-ratio: 1;
+    flex: none;
+  }
+  .esc-btn--icon.esc-btn--sm { width: var(--esc-h-sm); }
+  .esc-btn--icon.esc-btn--lg { width: var(--esc-h-lg); }
+  .esc-btn--icon.esc-btn--ghost { padding-inline: 0; }
+
+  /* states ------------------------------------------------------------- */
+  .esc-btn[aria-pressed="true"], .esc-btn.is-on {
+    background: var(--esc-accent-soft);
+    color: var(--esc-accent-soft-fg);
+    border-color: transparent;
+  }
+  .esc-btn.is-busy {
+    color: transparent !important;
+    pointer-events: none;
+  }
+  .esc-btn.is-busy::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    color: var(--_fg);
+    animation: esc-spin calc(700ms * max(var(--esc-speed), 0.4)) linear infinite;
+  }
+
+  /* button group: joined siblings -------------------------------------- */
+  .esc-btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+  }
+  .esc-btn-group > .esc-btn {
+    border-radius: 0;
+    border-inline-end-width: 0;
+  }
+  .esc-btn-group > .esc-btn:first-child {
+    border-start-start-radius: var(--esc-r-md);
+    border-end-start-radius: var(--esc-r-md);
+  }
+  .esc-btn-group > .esc-btn:last-child {
+    border-start-end-radius: var(--esc-r-md);
+    border-end-end-radius: var(--esc-r-md);
+    border-inline-end-width: var(--esc-hair);
+  }
+  .esc-btn-group--pill > .esc-btn:first-child { border-start-start-radius: var(--esc-r-pill); border-end-start-radius: var(--esc-r-pill); }
+  .esc-btn-group--pill > .esc-btn:last-child { border-start-end-radius: var(--esc-r-pill); border-end-end-radius: var(--esc-r-pill); }
+
+  /* text link with the Esc UI hover wash -------------------------------- */
+  .esc-link {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.1em 0.35em;
+    margin: -0.1em -0.35em;
+    border-radius: var(--esc-r-xs);
+    color: var(--esc-accent-fg);
+    font-weight: var(--esc-fw-medium);
+    text-decoration: underline dashed;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--esc-accent-line);
+    text-underline-offset: 0.22em;
+    transition: color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--esc-accent-soft);
+    opacity: 0;
+    transform: scale(0.86);
+    transition: opacity calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      transform calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-link:hover {
+    color: var(--esc-accent);
+    text-decoration-color: transparent;
+  }
+  .esc-link:hover::before { opacity: 1; transform: scale(1); }
+
+  /* floating action button (back to top, add, run) ---------------------- */
+  .esc-fab {
+    position: fixed;
+    inset-block-end: var(--esc-sp-6);
+    inset-inline-end: var(--esc-sp-6);
+    z-index: var(--esc-z-sticky);
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-float);
+    color: var(--esc-accent-fg);
+    border: var(--esc-hair) solid var(--esc-line);
+    box-shadow: var(--esc-shadow-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease-spring),
+      opacity calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease),
+      background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-fab:hover { background: var(--esc-surface); transform: translateY(-2px); }
+  .esc-fab:active { transform: scale(var(--esc-press)); }
+  .esc-fab[hidden] { display: none; }
+
+  .esc-iconbtn {
+    width: var(--esc-h-md);
+    height: var(--esc-h-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--esc-r-sm);
+    color: var(--esc-fg-2);
+    border: var(--esc-hair) solid transparent;
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-iconbtn:hover { background: var(--esc-surface-2); color: var(--esc-fg); }
+  .esc-iconbtn:active { transform: scale(var(--esc-press)); }
+
+  @keyframes esc-spin { to { transform: rotate(1turn); } }
+}
