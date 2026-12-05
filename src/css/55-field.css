@@ -110,8 +110,14 @@
   .esc-input:hover, .esc-textarea:hover, .esc-select:hover select, :where(input, textarea, select):hover {
     border-color: var(--esc-line-strong);
   }
+  /* the focus ring belongs to text-ish controls only; a range/checkbox/color
+     input would otherwise get a rectangle drawn around its whole box */
   .esc-input:focus, .esc-textarea:focus, .esc-select:focus-within select,
-  :where(input, textarea, select):focus {
+  :where(
+    input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="hidden"]),
+    textarea,
+    select
+  ):focus {
     outline: none;
     border-color: var(--esc-accent);
     box-shadow: 0 0 0 3px var(--esc-ring);
