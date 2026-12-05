@@ -224,7 +224,7 @@ $("#clear").addEventListener("click", () => {
   log("info", "已清空");
 });
 $("#sample").addEventListener("click", () => {
-  input.value = JSON.stringify({ project: "esc-ui", version: "1.0.0", hue: 325, tags: ["design", "tools", "oklch"], author: { name: "咕噜菰落", site: "https://esc.2snap.site" }, features: { light: true, dark: true, hue: true } }, null, 2);
+  input.value = JSON.stringify({ project: "esc-ui", version: "1.0.0", hue: 325, tags: ["design", "tools", "oklch"], author: { name: "esc-ui", site: "https://example.com" }, features: { light: true, dark: true, hue: true } }, null, 2);
   run({ quiet: true });
   log("info", "已载入示例");
 });
