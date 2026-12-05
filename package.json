@@ -1,0 +1,14 @@
+{
+  "name": "esc-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Esc UI — a hue-driven design system and style template for small tools.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs 4173",
+    "check": "node scripts/check-contrast.mjs",
+    "shot": "node scripts/shot.mjs"
+  }
+}

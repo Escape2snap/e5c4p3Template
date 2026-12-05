@@ -1,0 +1,22 @@
+# 依赖 / 包管理器
+node_modules/
+.pnpm-store/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 日志与临时文件
+*.log
+/tmp/
+# 调试时临时生成的页面与脚本（例如截图用的 _tmp.html）
+showcase/_*.html
+scripts/_*.mjs
+scripts/_*.sh
+
+# 构建中间产物（dist/ 本身是要分发的，见 README）
+dist/*.map
+
