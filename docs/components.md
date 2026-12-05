@@ -102,6 +102,8 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 
 - JS 在 `input` 事件里写 `--esc-p`（填充比例）并同步 `.esc-slider__value`。
 - 变体：`--ticks`（10 格刻度）、`--thin`、`--thick`、`--hue`（彩虹轨道，全局色相用）。
+- 刻度文字用 `.esc-slider__scale--ruler`，每个标签给一个 `--f`（0–1 的比例），标签会**正对**拇指位置：
+  `style="--f:0.3333"`。首尾标签自动贴齐轨道两端，不会溢出。
 - 区间：`.esc-range2[data-esc-range2]` 内放两个 range，JS 写 `--esc-from/--esc-to`。
 - 没有 JS 时滑块仍可用，只是轨道不填色。
 
@@ -199,7 +201,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 | `data-esc-tabs` | 标签页逻辑 + 指示器 |
 | `data-esc-theme-opt="light\|dark\|auto"` | 主题按钮（自动同步 `aria-pressed`） |
 | `data-esc-theme-cycle` | 循环切换主题；内部 `data-icon-for` 自动显隐 |
-| `data-esc-hue-input` / `data-esc-hue-value` / `data-esc-hue-preset` / `data-esc-hue-reset` | 色相控制；拖动即时写入 `--esc-hue`，松手才持久化 |
+| `data-esc-hue-input` / `data-esc-hue-value` / `data-esc-hue-preset` / `data-esc-hue-reset` | 色相控制 |
 | `data-esc-density-toggle` | 切换紧凑 / 标准 |
 | `data-esc-copy="#sel"` / `data-esc-copy-text` | 复制 |
 | `data-esc-dismiss` | 移除最近的 alert / toast |

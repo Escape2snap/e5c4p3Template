@@ -9,6 +9,10 @@
 
 @layer esc.components {
   .esc-slider {
+    /* thumb/track sizes live on the wrapper so the tick ruler can line its
+       labels up with the *thumb centre* positions, not the box edges */
+    --esc-thumb: 1.05rem;
+    --esc-track-h: 0.4rem;
     display: flex;
     flex-direction: column;
     gap: var(--esc-sp-1);
@@ -43,11 +47,31 @@
     font-size: var(--esc-fs-2xs);
     color: var(--esc-fg-3);
   }
+  /* ruler: labels sit exactly under the value they name. `--f` is 0..1 and the
+     offset mirrors the thumb travel (thumb/2 .. width - thumb/2). */
+  .esc-slider__scale--ruler {
+    position: relative;
+    display: block;
+    height: 1.05rem;
+  }
+  .esc-slider__scale--ruler > span {
+    position: absolute;
+    inset-block-start: 0;
+    left: calc(
+      var(--esc-thumb, 1.05rem) / 2 +
+      (100% - var(--esc-thumb, 1.05rem)) * var(--f, 0)
+    );
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .esc-slider__scale--ruler > span:first-child { left: 0; transform: none; }
+  .esc-slider__scale--ruler > span:last-child { left: 100%; transform: translateX(-100%); }
+
   /* the control --------------------------------------------------------- */
   .esc-range, :where(input[type="range"]) {
     --_p: var(--esc-p, 0%);
-    --_track-h: 0.4rem;
-    --_thumb: 1.05rem;
+    --_track-h: var(--esc-track-h, 0.4rem);
+    --_thumb: var(--esc-thumb, 1.05rem);
     --_fill: var(--esc-accent);
     -webkit-appearance: none;
     appearance: none;
@@ -122,16 +146,13 @@
       linear-gradient(90deg, var(--_fill) 0 var(--_p), var(--esc-line) var(--_p) 100%),
       repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), color-mix(in oklch, var(--esc-fg) 22%, transparent) calc(20% - 1px) 20%);
   }
-  .esc-slider--thin .esc-range { --_track-h: 0.25rem; --_thumb: 0.85rem; }
-  .esc-slider--thick .esc-range { --_track-h: 0.65rem; --_thumb: 1.35rem; }
+  .esc-slider--thin { --esc-track-h: 0.25rem; --esc-thumb: 0.85rem; }
+  .esc-slider--thick { --esc-track-h: 0.65rem; --esc-thumb: 1.35rem; }
 
   /* hue slider: the rainbow is literal, so it is not themed ------------- */
+  .esc-slider--hue { --esc-track-h: 0.8rem; --esc-thumb: 1.15rem; }
   .esc-slider--hue .esc-range,
-  .esc-slider--hue :where(input[type="range"]) {
-    --_fill: transparent;
-    --_track-h: 0.8rem;
-    --_thumb: 1.15rem;
-  }
+  .esc-slider--hue :where(input[type="range"]) { --_fill: transparent; }
   .esc-slider--hue .esc-range::-webkit-slider-runnable-track,
   .esc-slider--hue :where(input[type="range"])::-webkit-slider-runnable-track {
     background-image: linear-gradient(90deg,

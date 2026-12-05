@@ -110,7 +110,12 @@
             <span class="esc-slider__value" data-esc-hue-value>325</span>
           </div>
           <input type="range" min="0" max="360" step="1" value="325" data-esc-hue-input aria-label="色相">
-          <div class="esc-slider__scale"><span>0 红</span><span>120 绿</span><span>240 蓝</span><span>360</span></div>
+          <div class="esc-slider__scale esc-slider__scale--ruler">
+            <span style="--f:0">0 红</span>
+            <span style="--f:0.3333">120 绿</span>
+            <span style="--f:0.6667">240 蓝</span>
+            <span style="--f:1">360</span>
+          </div>
         </div>
         <div class="esc-row esc-row--between">
           <div class="esc-hue__presets" role="radiogroup" aria-label="预设色相">
