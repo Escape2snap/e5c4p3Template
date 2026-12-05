@@ -45,3 +45,16 @@
 - [ ] 所有数字等宽、右对齐、单位有出处
 - [ ] `grep -rn "#[0-9a-fA-F]\{6\}" src/` 没有新增硬编码颜色
 - [ ] `npm run check` 通过
+- [ ] 改了 `src/` 就 `npm run build`，并把 `dist/` 一起提交
+
+## 提交
+
+信息格式见 [`CONTRIBUTING.md`](CONTRIBUTING.md)（Conventional Commits：`feat` / `fix` / `docs` / `chore` / `test` …）。
+一条提交只做一件事；修 bug 的标题写「修了什么」，body 写**为什么**（可复现的现象 + 原因）。
+
+## 已经踩过的坑（别再踩）
+
+见 `docs/patterns.md` 第 10 节，其中两条最容易重犯：
+
+1. 装饰性渐变画在 `body` 上 → 渐变图块有边界，会在页面 20% 高度留一条硬线。
+2. 用「小高度 + 大圆角」的伪元素冒充边缘 → 放大后变成一枚悬浮透镜。要贴边的线就用**真边框**。

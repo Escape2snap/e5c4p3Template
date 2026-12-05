@@ -158,9 +158,10 @@ import "../dist/esc.css";
 **② 数字不要手写宽度。**
 `width: 3.2rem` 在数字变长（1 → 1,234.56）时会跳动。用 `font-variant-numeric: tabular-nums` + `min-width` + 右对齐。
 
-**③ 不要把 `opacity` 当禁用态。**
-`opacity: .4` 会让文字对比度跌破 3:1。禁用态用 `color: var(--esc-fg-3)` + `pointer-events:none`，
-或至少保证 `opacity ≥ .55`。
+**③ 禁用态别只靠 `opacity` 蒙一层。**
+`opacity: .25` 会让用户分不清「禁用」还是「渲染坏了」。WCAG 对 inactive 组件豁免对比度要求，
+但形状与文字仍要可辨：本系统用 `opacity: .45` + `pointer-events: none`，并保留按钮的边界与图标。
+反过来，**语义错误不要用禁用态表达**——用 `--esc-danger` + 可操作的错误文案。
 
 ## 11. 什么时候该新增组件
 

@@ -14,10 +14,10 @@
 规则：
 
 1. 中性面（bg / surface / well / line / fg）保留 `0.004–0.02 × chroma` 的色相，所以灰也带一点性格。
-2. 强调色链固定 **L / C**，只让 H 变：
-   `--esc-accent: oklch(0.58 0.15 hue)` ⇄ 深色 `oklch(0.76 0.13 hue)`。
-3. 「面」与「字」分开：`--esc-accent`（色块）与 `--esc-accent-fg`（文字，L 0.50 / 0.81）——
-   因为同一个 L 值当色块好看、当文字就未必达标。
+2. 强调色链固定 **L / C**，只让 H 变。浅色 `oklch(0.54 0.15 hue)`，hover `.49`、active `.45`；
+   深色 `oklch(0.76 0.13 hue)`，hover `.80`、active `.71`。**浅色 hover 是加深而不是变浅**。
+3. 「面」与「字」分开：`--esc-accent`（色块）与 `--esc-accent-fg`（文字，L .47 / .81）——
+   因为同一个 L 值当色块好看、当文字就未必达标。浅色强调色停在 .54，是「绿色色相下白字仍 ≥ 4.5:1」的上限。
 4. 明暗两套写在一条 `light-dark(浅, 深)` 里，切换主题只改 `color-scheme`：
    `:root` 是 `light dark`（跟随系统），`[data-theme="light|dark"]` 固定。
 5. 状态色固定色相（见下），保证「红=危险」不因主题色而漂移。
@@ -141,13 +141,16 @@
 
 | 组合 | 目标 |
 |---|---|
-| `fg` / `surface`、`fg` / `bg` | 4.5 |
-| `fg-2` / `surface`、`fg-2` / `bg` | 4.5 |
-| `fg-3` / `surface` | 3.0（次级信息） |
-| `accent-fg` / `bg` | 4.5 |
+| `fg` / `surface`、`fg` / `bg`、`fg` / `float` | 4.5 |
+| `fg-2` / `surface`、`fg-2` / `bg`、`fg-2` / `float` | 4.5 |
+| `fg-3` / `surface`、`fg-3` / `bg` | 3.0（次级信息） |
+| `accent-fg` / `bg`、`accent-fg` / `surface` | 4.5 |
 | `on-accent` / `accent`、`/accent-hover`、`/accent-active` | 4.5 |
-| `accent-soft-fg` / `accent-soft` | 4.5 |
+| `accent-soft-fg` / `accent-soft`、`/accent-soft-hover` | 4.5 |
 | `ok-fg` / `ok-soft`、`warn-fg` / `warn-soft`、`danger-fg` / `danger-soft`、`info-fg` / `info-soft` | 4.5 |
 | `inv-fg` / `inv-bg` | 4.5 |
+
+实测最坏情况（24 个色相 × 明暗两套）：`on-accent / accent` 在浅色下 4.67:1、`fg-3 / bg` 3.55:1，
+其余普遍在 5:1 以上。
 
 因为 L/C 是常数，色相换到哪一档都不会掉线——这是这套系统最关键的一条约束。

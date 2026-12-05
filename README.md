@@ -11,15 +11,16 @@ Esc UI 的气质来自两个已有站点（`overdose.chat`、`esc.2snap.site`）
 
 ## 它是什么
 
-| | |
+| 维度 | 内容 |
 |---|---|
-| 形态 | 纯 CSS（约 140 kB / gzip 22 kB）+ 一个 19 kB 的可选行为脚本 |
+| 形态 | 纯 CSS：`esc.css` 142 kB（gzip 23 kB）· `esc.min.css` 101 kB（gzip 16 kB）+ 19 kB 可选行为脚本 |
 | 依赖 | 无。没有 Tailwind、没有构建步骤、没有 CDN |
 | 主题 | 浅色 / 深色 / 跟随系统，`color-scheme` + `light-dark()` 实现 |
-| 调色 | 单一 `--esc-hue`（0–360），全部色板由它推导 |
-| 字体 | 自托管 Roboto + JetBrains Mono（OFL 1.1） |
-| 组件 | 按钮、字段、滑块、选择控件、卡片、列表、表格、导航、浮层、反馈、数据展示 |
-| 无障碍 | 任意色相下正文对比度 ≥ 4.5:1，焦点环、键盘导航、`prefers-reduced-motion` 全支持 |
+| 调色 | 单一 `--esc-hue`（0–360）推导全部色板；`--esc-chroma` 调彩度（0 = 灰阶） |
+| 密度 | `data-density`：`comfortable` / `compact` / `roomy`，只改 3 个高度与 3 个间距 |
+| 字体 | 自托管 Roboto + JetBrains Mono（OFL 1.1），中文回落系统字体 |
+| 组件 | 13 组：按钮、字段、滑块、选择控件、卡片、列表、表格、导航、浮层、反馈、数据展示… + 64 枚图标 |
+| 无障碍 | 任意色相下正文对比度 ≥ 4.5:1（`npm run check` 全绿），焦点可见、键盘可达、尊重 `prefers-reduced-motion` |
 
 ## 快速开始
 
@@ -41,6 +42,9 @@ Esc UI 的气质来自两个已有站点（`overdose.chat`、`esc.2snap.site`）
 </body>
 ```
 
+想更小就用 `esc.min.css`。注意 **`dist/fonts/` 必须和 `esc.css` 一起移动**——字体路径是相对
+样式表的（`./fonts/…`），只拷一个 CSS 文件会掉回系统字体。
+
 起手页面直接抄 [`starter/tool.html`](starter/tool.html)——带注释、能跑，
 已经把「左参数 / 右结果 / 状态栏 / 色相开关」摆好。
 
@@ -54,16 +58,19 @@ src/fonts/       自托管 woff2 + 许可证
 dist/            ← 构建产物，复制这个目录就能用
 showcase/        文档站（总览 / 基础 / 组件 / 三个示例工具）
 starter/         起始模板（复制到新项目）
-docs/            规范文档：基础、组件、配方
+docs/            规范文档（基础 / 组件 / 配方）+ 截图
 scripts/         build / serve / shot / check-contrast
+CONTRIBUTING.md  提交信息规范（Conventional Commits）
 ```
 
 ## 截图
 
 | 总览 | 组件库 |
-|---|---|
+|:---:|:---:|
 | ![总览](docs/screenshots/01-overview.png) | ![组件库](docs/screenshots/02-components.png) |
-| **起始模板** | **示例：色板生成** |
+
+| 起始模板 | 示例：色板生成 |
+|:---:|:---:|
 | ![起始模板](docs/screenshots/03-starter.png) | ![色板生成](docs/screenshots/04-example-palette.png) |
 
 ## 设计原则
@@ -82,7 +89,9 @@ scripts/         build / serve / shot / check-contrast
 ```
 
 - 明度（L）与彩度（C）是**常数**，只有色相（H）变化 → 任意 hue 下对比度都稳定。
-- 「面」与「字」是两个 token：`--esc-accent` 用于实心色块，`--esc-accent-fg` 用于文字（更暗，保证 4.5:1）。
+- 浅色强调色 `--esc-accent` 取 L .54（不是更亮的 .58）：绿色色相下白字压 L .58 只有 3.96:1，
+  压到 .54 才有 4.66:1。hover / active 继续**加深**（.49 / .45）而不是变浅，悬停时也不掉线。
+- 「面」与「字」是两个 token：`--esc-accent`（实心色块）与 `--esc-accent-fg`（文字，L .47 / .81）。
 - 状态色（成功 152° / 警告 78° / 危险 27° / 信息 250°）**固定色相**，不因用户调色相而改变含义。
 - 分类色板 `--esc-c1…c6` 在同一色轮上每隔 62° 取样，调色相时整张图表一起搬家。
 - 明暗两套由一句 `light-dark(浅, 深)` 声明，切换主题只改 `color-scheme`。
@@ -108,7 +117,12 @@ scripts/         build / serve / shot / check-contrast
 所有样式都在 `@layer esc.*` 里，**你写在 layer 之外的 CSS 永远赢**，不需要 `!important`：
 
 ```css
-.esc-btn--primary { --_bg: var(--esc-ok); }   /* 换个底色就行 */
+/* 组件只读自己的局部变量，所以换皮不用碰选择器 */
+.esc-btn--primary {
+  --_bg: var(--esc-ok);
+  --_bg-h: color-mix(in oklch, var(--esc-ok), black 8%);   /* hover 与 active 是独立变量，别只改底色 */
+  --_bg-a: color-mix(in oklch, var(--esc-ok), black 14%);
+}
 ```
 
 需要新组件时，按下面的形状写，并放进 `@layer esc.components`：
@@ -133,14 +147,15 @@ npm run shot -- <url> <out.png> [w] [h]
 
 ## 无障碍
 
-- 焦点永远可见（2px 色相环 + offset），不随鼠标点击消失。
+- 焦点永远可见（2px 色相环 + offset）；滑块刻意不用整框焦点环，改用拇指光晕，拖动时不会糊住彩虹轨道。
 - 组件状态不靠颜色单独表达（图标 / 文字 / 图案同时出现）。
 - 标签页支持 ← → Home End，对话框用原生 `<dialog>`，Esc 可关。
 - 触屏最小命中 44px（`--esc-h-lg`）。
 
 ## 许可
 
-代码 MIT。字体 Roboto、JetBrains Mono 均为 SIL OFL 1.1（见 `src/fonts/*.txt`）。
+代码 MIT。字体 Roboto、JetBrains Mono 均为 SIL OFL 1.1（见 `src/fonts/LICENSE-Roboto.txt`
+与 `src/fonts/LICENSE-JetBrainsMono.txt`）。
 
 设计语言参考了 Fuwari 风格站点（[`saicaca/fuwari`](https://github.com/saicaca/fuwari)，MIT）的
 色相驱动思路与卡片气质；Esc UI 的 token 体系、组件库、文档与示例均为本项目自建。
