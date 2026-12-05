@@ -7,13 +7,13 @@
   --doc-nav-w: 13rem;
 }
 
-body {
-  background-image: radial-gradient(
-    120% 60% at 50% -10%,
-    color-mix(in oklch, var(--esc-accent) 10%, transparent),
-    transparent 70%
-  );
-  background-repeat: no-repeat;
+/* Ambience note: a body-level radial-gradient + no-repeat looks fine until you
+   notice the gradient *tile* ends on a straight line (a hard horizontal edge at
+   ~20% of the page height). Decorative washes must live in a box that fades out
+   before its own edge, so the docs reuse the .esc-glow component on the hero. */
+.doc-hero.esc-glow::before {
+  height: 30rem;
+  opacity: 0.8;
 }
 
 .doc-layout {
@@ -34,14 +34,13 @@ body {
   gap: var(--esc-sp-4);
   padding-block: var(--esc-sp-6) var(--esc-sp-2);
 }
+/* the mark is centred against the wordmark itself, not against
+   an eyebrow + title block (that used to push it 13px too high) */
 .doc-hero__title {
   font-size: clamp(2.1rem, 5.2vw, 3.1rem);
-  line-height: 1.06;
+  line-height: 1.02;
   letter-spacing: -0.02em;
-  display: flex;
-  align-items: center;
-  gap: var(--esc-sp-3);
-  flex-wrap: wrap;
+  display: block;
 }
 .doc-hero__lede {
   max-width: 38rem;
