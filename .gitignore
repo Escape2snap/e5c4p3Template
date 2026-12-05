@@ -12,10 +12,9 @@ Thumbs.db
 # 日志与临时文件
 *.log
 /tmp/
-# 调试时临时生成的页面与脚本（例如截图用的 _tmp.html）
-showcase/_*.html
-scripts/_*.mjs
-scripts/_*.sh
+# 调试时临时生成的页面与脚本（例如截图用的 _tmp.html、一次性的校验脚本）
+showcase/_*
+scripts/_*
 
 # 构建中间产物（dist/ 本身是要分发的，见 README）
 dist/*.map
