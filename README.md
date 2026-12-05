@@ -128,6 +128,9 @@ npm run serve      # http://localhost:4173/showcase/
 npm run shot -- <url> <out.png> [w] [h]
 ```
 
+提交信息遵循 [CONTRIBUTING.md](CONTRIBUTING.md) 里的 Conventional Commits 约定
+（`feat` / `fix` / `docs` / `chore` / `test` …），改了 `src/` 记得一起提交重新生成的 `dist/`。
+
 ## 无障碍
 
 - 焦点永远可见（2px 色相环 + offset），不随鼠标点击消失。
