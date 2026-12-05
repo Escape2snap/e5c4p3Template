@@ -351,7 +351,17 @@ document.addEventListener("click", (event) => {
 document.addEventListener("input", (event) => {
   const el = event.target;
   if (!(el instanceof HTMLInputElement)) return;
-  if (el.type === "range") paintRange(el);
+  if (el.type !== "range") return;
+  paintRange(el);
+  /* dragging the hue slider must repaint the whole system live; only the
+     final `change` writes to storage so we do not hammer localStorage */
+  if (el.hasAttribute("data-esc-hue-input")) setHue(el.value, { persist: false });
+});
+
+document.addEventListener("change", (event) => {
+  const el = event.target;
+  if (!(el instanceof HTMLInputElement)) return;
+  if (el.type === "range" && el.hasAttribute("data-esc-hue-input")) setHue(el.value);
 });
 
 document.addEventListener("keydown", (event) => {
