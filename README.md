@@ -3,8 +3,8 @@
 > 一套为「小工具」准备的设计语言，和一个可以直接复制的样式模板。
 > 整套界面的颜色只由一个变量决定：`--esc-hue`。
 
-Esc UI 的气质来自两个已有站点（`overdose.chat`、`esc.2snap.site`）：暗色调、克制的紫粉、
-圆角卡片、虚线分隔、随色相漂移的中性色。但它不是那两个站点的复制品——它把「文章站的美学」
+视觉气质承接自 [Fuwari](https://github.com/saicaca/fuwari)（一个 Astro 博客主题）：暗色调、克制的紫粉、
+圆角卡片、虚线分隔、随色相漂移的中性色。但它不是那个主题的复制品——它把「文章站的美学」
 重新组织成「工具的操作系统」：更强的层次、更密的控件、数字优先的排版、明确的交互状态。
 
 ---
@@ -157,5 +157,5 @@ npm run shot -- <url> <out.png> [w] [h]
 代码 MIT。字体 Roboto、JetBrains Mono 均为 SIL OFL 1.1（见 `src/fonts/LICENSE-Roboto.txt`
 与 `src/fonts/LICENSE-JetBrainsMono.txt`）。
 
-设计语言参考了 Fuwari 风格站点（[`saicaca/fuwari`](https://github.com/saicaca/fuwari)，MIT）的
-色相驱动思路与卡片气质；Esc UI 的 token 体系、组件库、文档与示例均为本项目自建。
+视觉与色相模型的灵感来自 [`saicaca/fuwari`](https://github.com/saicaca/fuwari)（MIT）：
+色相驱动的调色方式与卡片气质。Esc UI 的 token 体系、组件库、文档与示例均为本项目自建。
