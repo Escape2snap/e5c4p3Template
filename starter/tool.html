@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 1. 工具名 -->
+<title>新工具 · Esc UI</title>
+
+<!-- 2. boot.js 必须在样式表之前：它读取 localStorage 里的主题/色相/密度，
+        在第一帧之前写进 <html>，避免白屏闪烁。 -->
+<script src="../dist/boot.js"></script>
+
+<!-- 3. 设计系统本体（把 dist/esc.css + dist/fonts/ 一起复制到项目里） -->
+<link rel="stylesheet" href="../dist/esc.css">
+</head>
+<body class="esc-app">
+
+<!-- ================================================================
+     顶栏：品牌 + 动作。色相/亮暗开关是每个 Esc UI 工具都该有的两件事。
+     ================================================================ -->
+<header class="esc-navbar">
+  <div class="esc-navbar__inner">
+    <a class="esc-nav__brand" href="#">
+      <span class="esc-nav__logo"><svg class="esc-i esc-i--sm"><use href="#i-logo"></use></svg></span>
+      新工具
+    </a>
+    <div class="esc-navbar__actions">
+      <div class="esc-pop" data-esc-pop>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <div class="esc-pop__panel" id="hue-pop" style="--esc-pop-w:17rem">
+          <div class="esc-hue">
+            <div class="esc-hue__head">
+              <span class="esc-hue__title"><svg class="esc-i"><use href="#i-palette"></use></svg>主题色</span>
+              <span class="esc-hue__readout" data-esc-hue-value>325</span>
+            </div>
+            <div class="esc-slider esc-slider--hue">
+              <input type="range" min="0" max="360" step="1" value="325" data-esc-hue-input aria-label="色相">
+            </div>
+            <div class="esc-hue__foot">
+              <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
+              <div class="esc-theme" role="group" aria-label="亮暗模式">
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+        <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
+        <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
+        <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================================
+     主体：左参数 / 右结果。窄屏自动变上下（.esc-split 的断点）。
+     ================================================================ -->
+<main class="esc-app__main">
+  <div class="esc-split" style="--esc-split-aside: 20rem">
+
+    <aside class="esc-stack">
+      <section class="esc-card">
+        <div class="esc-card__head"><div class="esc-card__title">参数</div></div>
+        <div class="esc-card__body">
+
+          <!-- 字段：label + 控件 + hint -->
+          <div class="esc-field">
+            <div class="esc-field__top">
+              <label class="esc-field__label" for="name">名称</label>
+              <span class="esc-field__hint">必填</span>
+            </div>
+            <input class="esc-input" id="name" value="未命名">
+          </div>
+
+          <!-- 滑块：JS 会自动把 --esc-p 与右侧读数连起来 -->
+          <div class="esc-slider">
+            <div class="esc-slider__head">
+              <span class="esc-slider__label">强度</span>
+              <span class="esc-slider__value" data-esc-value data-esc-unit="%">42</span>
+            </div>
+            <input type="range" min="0" max="100" value="42" aria-label="强度">
+          </div>
+
+          <!-- 开关需要 span 承载轨道；原生 input 仍然在 DOM 里，可被键盘操作 -->
+          <label class="esc-switch">
+            <input type="checkbox" role="switch" checked>
+            <span class="esc-switch__track"></span>
+            自动保存
+          </label>
+
+          <!-- 分段控件：radio + label，纯 CSS -->
+          <div class="esc-field">
+            <span class="esc-field__label">精度</span>
+            <div class="esc-seg" role="group" aria-label="精度">
+              <label class="esc-seg__item"><input type="radio" name="prec" checked>粗</label>
+              <label class="esc-seg__item"><input type="radio" name="prec">中</label>
+              <label class="esc-seg__item"><input type="radio" name="prec">细</label>
+            </div>
+          </div>
+
+        </div>
+        <div class="esc-card__foot">
+          <button class="esc-btn esc-btn--ghost" type="button" id="reset"><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>重置</button>
+          <button class="esc-btn esc-btn--primary" type="button" id="run"><svg class="esc-i esc-i--sm"><use href="#i-play"></use></svg>运行</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="esc-pane esc-pane--fill" style="--esc-pane-h: 26rem">
+      <div class="esc-pane__head">
+        <span class="esc-pane__title"><svg class="esc-i esc-i--sm"><use href="#i-terminal"></use></svg>结果</span>
+        <span class="esc-push"></span>
+        <button class="esc-copy" type="button" data-esc-copy="#out" data-esc-copy-toast="off"><span class="esc-copy__icon esc-copy__copy"><svg class="esc-i esc-i--sm"><use href="#i-copy"></use></svg></span><span class="esc-copy__icon esc-copy__ok"><svg class="esc-i esc-i--sm"><use href="#i-check"></use></svg></span>复制</button>
+      </div>
+      <div class="esc-pane__body">
+        <div class="esc-readout esc-readout--lg esc-readout--accent">
+          <span class="esc-readout__label">输出</span>
+          <span class="esc-readout__value" id="out">—</span>
+        </div>
+        <div class="esc-grid esc-grid--3">
+          <div class="esc-stat"><span class="esc-stat__label">耗时</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="ms">—</span></div>
+          <div class="esc-stat"><span class="esc-stat__label">条目</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="count">—</span></div>
+          <div class="esc-stat"><span class="esc-stat__label">状态</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="state">空闲</span></div>
+        </div>
+        <div class="esc-divider"></div>
+        <div class="esc-empty" id="empty">
+          <span class="esc-empty__icon"><svg class="esc-i esc-i--lg"><use href="#i-play"></use></svg></span>
+          <span class="esc-empty__title">还没有结果</span>
+          <span class="esc-empty__desc">调好左边参数后点「运行」，结果会出现在这里。</span>
+        </div>
+      </div>
+      <div class="esc-pane__foot"><span>Esc UI · 起始模板</span><span class="esc-mono">—</span></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="esc-statusbar">
+  <span class="esc-statusbar__item"><span class="esc-dot esc-dot--ok"></span>就绪</span>
+  <span class="esc-statusbar__item">UTF-8</span>
+  <span class="esc-statusbar__item esc-statusbar__item--push">Esc UI v1.0</span>
+</footer>
+
+<!-- 4. icons.js 注入 SVG sprite（必须在 body 内、能用 <use> 之前执行都可以） -->
+<script src="../dist/icons.js"></script>
+<!-- 5. 运行时：主题/hue/浮层/滑块/复制/toast 全在这里；不写 JS 也能用 -->
+<script type="module" src="../dist/esc.js"></script>
+
+<!-- 6. 你自己的 10 行逻辑 -->
+<script type="module">
+import Esc from "../dist/esc.js";
+
+const $ = (s) => document.querySelector(s);
+const runBtn = $("#run");
+const out = $("#out");
+
+runBtn.addEventListener("click", async () => {
+  const t0 = performance.now();
+  const strength = Number($("input[type=range]").value);
+  runBtn.classList.add("is-busy");
+  // ↓ 这里换成你的真实逻辑
+  await new Promise((r) => setTimeout(r, 550));
+  runBtn.classList.remove("is-busy");
+
+  const value = (strength / 100).toFixed(2);
+  out.textContent = value;
+  $("#ms").textContent = (performance.now() - t0).toFixed(0) + " ms";
+  $("#count").textContent = "1";
+  $("#state").textContent = "完成";
+  $("#empty").hidden = true;
+  Esc.toast({ title: "完成", body: "输出 " + value, kind: "ok", timeout: 1800 });
+});
+
+$("#reset").addEventListener("click", () => {
+  $("#name").value = "未命名";
+  $("input[type=range]").value = "42";
+  $("input[type=range]").dispatchEvent(new Event("input", { bubbles: true }));
+  out.textContent = "—";
+  $("#empty").hidden = false;
+  $("#state").textContent = "空闲";
+  $("#ms").textContent = "—";
+  $("#count").textContent = "—";
+});
+</script>
+</body>
+</html>
