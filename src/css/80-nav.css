@@ -1,0 +1,291 @@
+/* ============================================================================
+   Esc UI · navigation
+   Top bar, nav links, tabs, side nav, breadcrumb, pagination.
+   One hover behaviour everywhere: a wash that grows from 86% to 100% under
+   the pointer (`.esc-nav__link`, `.esc-link`, `.esc-tabs__tab`). It is the
+   cheapest way to make a dense toolbar feel alive without movement.
+   ========================================================================= */
+
+@layer esc.components {
+  /* top bar -------------------------------------------------------------- */
+  .esc-navbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--esc-z-sticky);
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-3);
+    height: 3.25rem;
+    padding-inline: var(--esc-page-pad);
+    background: color-mix(in oklch, var(--esc-bg) 78%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border-block-end: var(--esc-hair) solid var(--esc-line);
+  }
+  .esc-navbar--solid { background: var(--esc-surface); backdrop-filter: none; }
+  .esc-navbar__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-3);
+    width: 100%;
+    max-width: var(--esc-page-max);
+    margin-inline: auto;
+    min-width: 0;
+  }
+  .esc-navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-1);
+    margin-inline-start: auto;
+  }
+  .esc-nav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esc-sp-2);
+    font-weight: var(--esc-fw-bold);
+    font-size: var(--esc-fs-md);
+    color: var(--esc-fg);
+    letter-spacing: var(--esc-ls-tight);
+    padding-inline: var(--esc-sp-1);
+    border-radius: var(--esc-r-sm);
+    flex: none;
+  }
+  .esc-nav__brand:hover { color: var(--esc-accent-fg); }
+  .esc-nav__logo {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    background: var(--esc-accent);
+    color: var(--esc-on-accent);
+    box-shadow: var(--esc-shadow-1);
+  }
+
+  /* nav links ------------------------------------------------------------ */
+  .esc-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .esc-nav::-webkit-scrollbar { display: none; }
+  .esc-nav__link {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    height: var(--esc-h-sm);
+    padding-inline: var(--esc-sp-3);
+    border-radius: var(--esc-r-sm);
+    color: var(--esc-fg-2);
+    font-size: var(--esc-fs-xs);
+    font-weight: var(--esc-fw-medium);
+    white-space: nowrap;
+    transition: color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-nav__link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--esc-surface-2);
+    opacity: 0;
+    transform: scale(0.86);
+    transition: opacity calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      transform calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-nav__link:hover { color: var(--esc-fg); }
+  .esc-nav__link:hover::before { opacity: 1; transform: scale(1); }
+  .esc-nav__link[aria-current="page"],
+  .esc-nav__link.is-current {
+    color: var(--esc-accent-fg);
+    background: var(--esc-accent-soft);
+  }
+  .esc-nav__link[aria-current="page"]::before { opacity: 0; }
+  .esc-nav__link:focus-visible { outline-offset: 0; }
+
+  /* tabs ----------------------------------------------------------------- */
+  .esc-tabs {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .esc-tabs__list {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: var(--esc-sp-1);
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .esc-tabs__list::-webkit-scrollbar { display: none; }
+  /* the baseline lives INSIDE the scroll box, so the accent indicator can
+     cover it (a border on the box itself would clip the indicator) */
+  .esc-tabs__list::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    border-block-end: var(--esc-hair-strong) dashed var(--esc-line);
+    pointer-events: none;
+  }
+  .esc-tabs__list::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: var(--esc-tab-x, 0);
+    width: var(--esc-tab-w, 0);
+    height: 2px;
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-accent);
+    opacity: 0;
+    transition: inset-inline-start calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease),
+      width calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease),
+      opacity calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-tabs__list[data-indicator]::after { opacity: 1; }
+  .esc-tabs__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: var(--esc-sp-2) var(--esc-sp-3) calc(var(--esc-sp-2) + 1px);
+    color: var(--esc-fg-3);
+    font-size: var(--esc-fs-sm);
+    font-weight: var(--esc-fw-medium);
+    white-space: nowrap;
+    border-radius: var(--esc-r-sm) var(--esc-r-sm) 0 0;
+    transition: color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-tabs__tab:hover { color: var(--esc-fg); background: var(--esc-surface-2); }
+  .esc-tabs__tab[aria-selected="true"] {
+    color: var(--esc-accent-fg);
+    box-shadow: inset 0 -2px 0 var(--esc-accent);
+  }
+  .esc-tabs__list[data-indicator] .esc-tabs__tab[aria-selected="true"] { box-shadow: none; }
+  .esc-tabs__tab:focus-visible { outline-offset: -2px; }
+  .esc-tabs__panel { padding-block-start: var(--esc-sp-4); min-width: 0; }
+  .esc-tabs__panel:focus-visible { outline-offset: 4px; }
+
+  /* pill tabs (segmented look, panel below) ------------------------------ */
+  .esc-tabs--pill .esc-tabs__list {
+    border: 0;
+    gap: 2px;
+    background: var(--esc-well);
+    border-radius: var(--esc-r-md);
+    padding: 3px;
+    box-shadow: inset 0 1px 2px var(--esc-sh-a);
+  }
+  .esc-tabs--pill .esc-tabs__tab { border-radius: calc(var(--esc-r-md) - 3px); padding-block: var(--esc-sp-1); }
+  .esc-tabs--pill .esc-tabs__tab[aria-selected="true"] {
+    background: var(--esc-surface);
+    color: var(--esc-fg);
+    box-shadow: var(--esc-shadow-1);
+  }
+  .esc-tabs--pill .esc-tabs__list::after { display: none; }
+
+  /* side nav ------------------------------------------------------------ */
+  .esc-sidenav {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .esc-sidenav__group {
+    padding: var(--esc-sp-3) var(--esc-sp-2) var(--esc-sp-1);
+    font-size: var(--esc-fs-2xs);
+    font-weight: var(--esc-fw-bold);
+    letter-spacing: var(--esc-ls-caps);
+    text-transform: uppercase;
+    color: var(--esc-fg-3);
+  }
+  .esc-sidenav__group:first-child { padding-block-start: var(--esc-sp-1); }
+  .esc-sidenav__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-2);
+    min-height: 1.9rem;
+    padding: 0.2rem var(--esc-sp-2);
+    border-radius: var(--esc-r-sm);
+    color: var(--esc-fg-2);
+    font-size: var(--esc-fs-xs);
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-sidenav__link:hover { background: var(--esc-surface-2); color: var(--esc-fg); }
+  .esc-sidenav__link[aria-current="true"],
+  .esc-sidenav__link[aria-current="page"],
+  .esc-sidenav__link.is-current {
+    background: var(--esc-accent-soft);
+    color: var(--esc-accent-soft-fg);
+    font-weight: var(--esc-fw-medium);
+  }
+  .esc-sidenav__link[aria-current="true"]::before,
+  .esc-sidenav__link.is-current::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    width: 2px;
+    height: 1rem;
+    margin-block-start: -0.5rem;
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-accent);
+  }
+  .esc-sidenav__count {
+    margin-inline-start: auto;
+    font-family: var(--esc-font-mono);
+    font-size: var(--esc-fs-2xs);
+    color: var(--esc-fg-3);
+  }
+
+  /* breadcrumb ---------------------------------------------------------- */
+  .esc-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esc-sp-1);
+    font-size: var(--esc-fs-xs);
+    color: var(--esc-fg-3);
+  }
+  .esc-crumbs__item { color: var(--esc-fg-3); border-radius: var(--esc-r-xs); padding: 0.05em 0.2em; }
+  .esc-crumbs__item:hover { color: var(--esc-accent-fg); background: var(--esc-accent-soft); }
+  .esc-crumbs__item[aria-current="page"] { color: var(--esc-fg); font-weight: var(--esc-fw-medium); }
+  .esc-crumbs__sep { display: grid; place-items: center; color: var(--esc-line-strong); }
+
+  /* pagination ---------------------------------------------------------- */
+  .esc-pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-1);
+    flex-wrap: wrap;
+  }
+  .esc-pagination__item {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding-inline: var(--esc-sp-2);
+    border-radius: var(--esc-r-sm);
+    color: var(--esc-fg-2);
+    font-size: var(--esc-fs-xs);
+    font-variant-numeric: tabular-nums;
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-pagination__item:hover { background: var(--esc-surface-2); color: var(--esc-fg); }
+  .esc-pagination__item[aria-current="page"] {
+    background: var(--esc-accent);
+    color: var(--esc-on-accent);
+    font-weight: var(--esc-fw-medium);
+  }
+  .esc-pagination__item[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+  .esc-pagination__gap { color: var(--esc-fg-3); padding-inline: var(--esc-sp-1); }
+}
