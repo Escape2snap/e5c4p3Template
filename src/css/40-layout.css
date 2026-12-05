@@ -1,0 +1,159 @@
+/* ============================================================================
+   Esc UI · layout
+   Container, section rhythm, and the five layout primitives everything else
+   is composed from: stack (1D vertical), row (1D horizontal), grid (cards),
+   split (controls | workspace) and sidebar (content | aside).
+   Every primitive reads an optional local `--esc-gap` so a single instance can
+   be tightened/loosened without new classes.
+   ========================================================================= */
+
+@layer esc.layout {
+  /* page ------------------------------------------------------------------ */
+  .esc-page {
+    width: 100%;
+    max-width: var(--esc-page-max);
+    margin-inline: auto;
+    padding-inline: var(--esc-page-pad);
+  }
+  .esc-page--narrow { --esc-page-max: 48rem; }
+  .esc-page--wide { --esc-page-max: 88rem; }
+  .esc-page--full { --esc-page-max: 100%; }
+
+  /* vertical rhythm between top-level blocks ------------------------------ */
+  .esc-flow {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esc-flow-gap, var(--esc-sp-8));
+    padding-block: var(--esc-sp-7) var(--esc-sp-10);
+  }
+
+  /* section --------------------------------------------------------------- */
+  .esc-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esc-gap, var(--esc-sp-4));
+  }
+  .esc-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--esc-sp-2) var(--esc-sp-4);
+    padding-bottom: var(--esc-sp-1);
+  }
+  .esc-section__head > .esc-section__meta {
+    color: var(--esc-fg-3);
+    font-size: var(--esc-fs-xs);
+  }
+
+  /* stack ----------------------------------------------------------------- */
+  .esc-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esc-gap, var(--esc-sp-4));
+    min-width: 0;
+  }
+  .esc-stack--tight { --esc-gap: var(--esc-sp-2); }
+  .esc-stack--loose { --esc-gap: var(--esc-sp-6); }
+
+  /* row ------------------------------------------------------------------- */
+  .esc-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esc-gap, var(--esc-sp-3));
+    min-width: 0;
+  }
+  .esc-row--nowrap { flex-wrap: nowrap; }
+  .esc-row--between { justify-content: space-between; }
+  .esc-row--end { justify-content: flex-end; }
+  .esc-row--center { justify-content: center; }
+  .esc-row--start { align-items: flex-start; }
+  .esc-row--baseline { align-items: baseline; }
+  .esc-row--tight { --esc-gap: var(--esc-sp-1); }
+  .esc-row--loose { --esc-gap: var(--esc-sp-5); }
+
+  /* the flexible middle of a row */
+  .esc-push { margin-inline-start: auto; }
+  .esc-grow { flex: 1 1 auto; min-width: 0; }
+  .esc-fill { width: 100%; }
+
+  /* grid ------------------------------------------------------------------ */
+  .esc-grid {
+    display: grid;
+    gap: var(--esc-gap, var(--esc-sp-4));
+    grid-template-columns: repeat(auto-fill, minmax(var(--esc-min, 15rem), 1fr));
+    align-items: start;
+  }
+  .esc-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .esc-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .esc-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .esc-grid--dense { --esc-min: 10rem; --esc-gap: var(--esc-sp-3); }
+  .esc-grid--wide { --esc-min: 22rem; }
+
+  /* split: controls | workspace ------------------------------------------ */
+  .esc-split {
+    display: grid;
+    grid-template-columns: minmax(0, var(--esc-split-aside, 21rem)) minmax(0, 1fr);
+    gap: var(--esc-gap, var(--esc-sp-4));
+    align-items: start;
+  }
+  .esc-split--reverse { grid-template-columns: minmax(0, 1fr) minmax(0, var(--esc-split-aside, 21rem)); }
+  .esc-split--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* sidebar: content | aside --------------------------------------------- */
+  .esc-sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--esc-aside-w, 16rem));
+    gap: var(--esc-gap, var(--esc-sp-6));
+    align-items: start;
+  }
+  .esc-sidebar--start { grid-template-columns: minmax(0, var(--esc-aside-w, 14rem)) minmax(0, 1fr); }
+
+  .esc-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esc-gap, var(--esc-sp-4));
+    position: sticky;
+    top: var(--esc-sticky-top, calc(var(--esc-sp-4) + 3.25rem));
+    max-height: calc(100dvh - var(--esc-sticky-top, 4.25rem) - var(--esc-sp-4));
+    overflow: auto;
+    padding-bottom: var(--esc-sp-2);
+  }
+
+  /* media ---------------------------------------------------------------- */
+  .esc-media { display: block; width: 100%; border-radius: var(--esc-r-md); }
+  .esc-cover {
+    width: 100%;
+    aspect-ratio: var(--esc-ratio, 16 / 9);
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .esc-avatar {
+    width: var(--esc-avatar, 2.25rem);
+    height: var(--esc-avatar, 2.25rem);
+    border-radius: var(--esc-r-pill);
+    object-fit: cover;
+    flex: none;
+    background: var(--esc-surface-2);
+    box-shadow: 0 0 0 var(--esc-hair) var(--esc-line);
+  }
+  .esc-avatar--square { border-radius: var(--esc-r-sm); }
+
+  /* sticky --------------------------------------------------------------- */
+  .esc-sticky { position: sticky; top: var(--esc-sticky-top, var(--esc-sp-4)); z-index: var(--esc-z-sticky); }
+
+  /* width guards --------------------------------------------------------- */
+  .esc-measure { max-width: var(--esc-measure); }
+  .esc-center { margin-inline: auto; }
+
+  @media (max-width: 64rem) {
+    .esc-split, .esc-split--reverse, .esc-split--even { grid-template-columns: minmax(0, 1fr); }
+    .esc-sidebar, .esc-sidebar--start { grid-template-columns: minmax(0, 1fr); }
+    .esc-aside { position: static; max-height: none; }
+  }
+  @media (max-width: 40rem) {
+    .esc-grid--2, .esc-grid--3, .esc-grid--4 { grid-template-columns: minmax(0, 1fr); }
+    .esc-flow { gap: var(--esc-sp-6); }
+  }
+}
