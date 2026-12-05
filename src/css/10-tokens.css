@@ -107,16 +107,18 @@
     --esc-fg-3: light-dark(oklch(0.6 calc(0.015 * var(--esc-chroma)) var(--esc-hue)), oklch(0.6 calc(0.016 * var(--esc-chroma)) var(--esc-hue)));
 
     /* -- 6. accent ---------------------------------------------------------- */
-    --esc-accent: light-dark(oklch(0.58 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue)));
-    --esc-accent-hover: light-dark(oklch(0.63 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.8 calc(0.12 * var(--esc-chroma)) var(--esc-hue)));
-    --esc-accent-active: light-dark(oklch(0.52 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.71 calc(0.13 * var(--esc-chroma)) var(--esc-hue)));
-    --esc-accent-fg: light-dark(oklch(0.5 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.81 calc(0.12 * var(--esc-chroma)) var(--esc-hue)));
+    /* Light-mode accent sits at L .54 so `on-accent` ink keeps >= 4.5:1 at every
+       hue (green is the worst case); hover / active darken instead of lighten. */
+    --esc-accent: light-dark(oklch(0.54 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-hover: light-dark(oklch(0.49 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.8 calc(0.12 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-active: light-dark(oklch(0.45 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.71 calc(0.13 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-accent-fg: light-dark(oklch(0.47 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.81 calc(0.12 * var(--esc-chroma)) var(--esc-hue)));
     --esc-on-accent: light-dark(oklch(0.995 0.005 var(--esc-hue)), oklch(0.19 calc(0.02 * var(--esc-chroma)) var(--esc-hue)));
     --esc-accent-soft: light-dark(oklch(0.94 calc(0.045 * var(--esc-chroma)) var(--esc-hue)), oklch(0.3 calc(0.055 * var(--esc-chroma)) var(--esc-hue)));
     --esc-accent-soft-hover: light-dark(oklch(0.9 calc(0.06 * var(--esc-chroma)) var(--esc-hue)), oklch(0.35 calc(0.07 * var(--esc-chroma)) var(--esc-hue)));
     --esc-accent-soft-fg: light-dark(oklch(0.44 calc(0.13 * var(--esc-chroma)) var(--esc-hue)), oklch(0.88 calc(0.09 * var(--esc-chroma)) var(--esc-hue)));
-    --esc-accent-line: light-dark(oklch(0.58 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.32), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.34));
-    --esc-ring: light-dark(oklch(0.58 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.55), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.6));
+    --esc-accent-line: light-dark(oklch(0.54 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.34), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.34));
+    --esc-ring: light-dark(oklch(0.54 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.6), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.6));
     --esc-select: light-dark(oklch(0.9 calc(0.06 * var(--esc-chroma)) var(--esc-hue)), oklch(0.38 calc(0.08 * var(--esc-chroma)) var(--esc-hue)));
 
     /* inverted surface, for tooltips and other overlays that must pop */
