@@ -6,8 +6,9 @@
 1. `README.md`（整体与色相模型）
 2. `docs/components.md`（有哪些 class、怎么组合）
 3. `docs/patterns.md`（页面骨架、参数区、结果区怎么写）
+4. `docs/sizing.md`（页宽、参数列、结果区高度——尺寸只走 token）
 
-## 十条硬规则
+## 硬规则
 
 1. **不写死颜色**。只用 `--esc-*` token；确需新色则新增 token 并在说明里写用途。
 2. **不写死尺寸**。间距用 `--esc-sp-*`，控件高度用 `--esc-h-*`，圆角用 `--esc-r-*`。
@@ -20,6 +21,9 @@
    aria-current / aria-expanded` 表达，而不是只加一个视觉 class。
 9. **不要靠特异性打架**：新组件写进 `@layer esc.components`，项目覆盖写在 layer 之外。
 10. **不要移除 `outline`、不要用 `!important`**（除非在 `docs/patterns.md` 里记录过原因）。
+11. **不逐页改尺寸**：页宽、参数列、结果区高度全部走 token（见 `docs/sizing.md`）。
+    `.esc-split` 不给 `--esc-split-aside`、`.esc-pane--fill` 不给 `--esc-pane-h`，需要变就改全局 token；
+    状态栏只放状态，且必须单行。
 
 ## 新页面骨架
 
@@ -27,7 +31,7 @@
 <body class="esc-app">
   <header class="esc-navbar">…</header>   <!-- 品牌 + 色相 + 亮暗 -->
   <main class="esc-app__main">
-    <div class="esc-split" style="--esc-split-aside: 20rem">
+    <div class="esc-split">                          <!-- 参数列自动 21rem，不要写 inline 尺寸 -->
       <aside class="esc-stack">…参数卡片…</aside>
       <section class="esc-pane esc-pane--fill">…结果…</section>
     </div>
@@ -45,6 +49,7 @@
 - [ ] 所有数字等宽、右对齐、单位有出处
 - [ ] `grep -rn "#[0-9a-fA-F]\{6\}" src/` 没有新增硬编码颜色
 - [ ] `npm run check` 通过
+- [ ] 和同一系列的另一页并排看，顶栏 / 状态栏 / 参数列宽度一致
 - [ ] 改了 `src/` 就 `npm run build`，并把 `dist/` 一起提交
 
 ## 提交

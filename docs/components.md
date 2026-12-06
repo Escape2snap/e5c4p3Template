@@ -10,6 +10,8 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 [列表与表格](#列表与表格) · [导航](#导航) · [浮层](#浮层) · [反馈](#反馈) · [数据展示](#数据展示) ·
 [JS 属性](#js-属性) · [JS API](#js-api)
 
+页面尺寸（页宽、参数列、结果区高度）见 [sizing.md](sizing.md)。
+
 ---
 
 ## 布局
@@ -21,7 +23,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 | `.esc-stack` | 纵向 flex；`--tight` `--loose`；单点改节奏：`style="--esc-gap:var(--esc-sp-6)"` |
 | `.esc-row` | 横向 flex + wrap；`--nowrap` `--between` `--center` `--end` `--start` `--baseline` |
 | `.esc-grid` | 自适应网格（`--esc-min` 控制最小列宽）；`--2/3/4` 固定列；`--dense` `--wide` |
-| `.esc-split` | 左控件 / 右工作区（`--esc-split-aside`，<64rem 自动竖排）；`--reverse` `--even` |
+| `.esc-split` | 左控件 / 右工作区；aside 默认 `--esc-controls-w`（21rem），<64rem 自动竖排；`--reverse` `--even`。**不要在页面里覆盖宽度** |
 | `.esc-sidebar` | 主内容 + 侧栏（`--start` 反向）；侧栏用 `.esc-aside` 自动 sticky |
 | `.esc-push` / `.esc-grow` / `.esc-fill` | 推右 / 撑满剩余 / 宽 100% |
 
@@ -32,7 +34,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 | `.esc-card` | surface | 内容卡片；`--flush` `--flat` `--well` `--soft` `--accent` `--link` `--clip` |
 | `.esc-card__head` / `__body` / `__foot` | | 头/底用虚线分隔；`__head--plain` 去掉虚线 |
 | `.esc-well` | well | 内凹容器（代码、读数、drop）；`--flush` `--scroll` |
-| `.esc-pane` | surface | 独立滚动的工作区：`__head` `__body` `__foot`，高度 `--esc-pane-h` |
+| `.esc-pane` | surface | 独立滚动的工作区：`__head` `__body` `__foot`；`--fill` 撑满 `--esc-workspace-h`（不要写死高度） |
 | `.esc-scope` | | 主题小岛（`data-theme` + `.esc-scope`） |
 | `.esc-title` | | 带 3px 色相条的小标题；`--sm` `--bare` `--sub` |
 | `.esc-eyebrow` | | 12px 大写微标签（区块上方） |

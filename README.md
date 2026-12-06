@@ -20,6 +20,7 @@
 | 密度 | `data-density`：`comfortable` / `compact` / `roomy`，只改 3 个高度与 3 个间距 |
 | 字体 | 自托管 Roboto + JetBrains Mono（OFL 1.1），中文回落系统字体 |
 | 组件 | 13 组：按钮、字段、滑块、选择控件、卡片、列表、表格、导航、浮层、反馈、数据展示… + 64 枚图标 |
+| 尺寸 | 壳层几何由 token 固定：顶栏 3.25rem / 状态栏 2.25rem / 参数列 21rem / 结果区 `clamp()`，见 [docs/sizing.md](docs/sizing.md) |
 | 无障碍 | 任意色相下正文对比度 ≥ 4.5:1（`npm run check` 全绿），焦点可见、键盘可达、尊重 `prefers-reduced-motion` |
 
 ## 快速开始
@@ -59,6 +60,7 @@ dist/            ← 构建产物，复制这个目录就能用
 showcase/        文档站（总览 / 基础 / 组件 / 三个示例工具）
 starter/         起始模板（复制到新项目）
 docs/            规范文档（基础 / 组件 / 配方）+ 截图
+docs/sizing.md   页面尺寸约定（壳层几何、四条硬规则、自检）
 scripts/         build / serve / shot / check-contrast
 CONTRIBUTING.md  提交信息规范（Conventional Commits）
 ```
