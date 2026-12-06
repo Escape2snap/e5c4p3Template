@@ -28,6 +28,25 @@
 顶栏只放三样东西：**品牌、导航、全局动作**（色相 / 亮暗）。技术栈徽章、构建时间、备案号
 都不该进顶栏或状态栏 —— 那是 `.esc-footer` 的位置。
 
+### 页脚（三层，顺序固定）
+
+```html
+<footer class="esc-footer">
+  <div class="esc-footer__inner">
+    <span class="esc-footer__meta">站点 / 作者<span class="esc-footer__sep">·</span><span class="esc-mono">build 2026-12-06</span></span>
+    <nav class="esc-footer__links">RSS · Sitemap · GitHub（都用 .esc-footer__link）</nav>
+  </div>
+  <div class="esc-footer__legal">备案号 / 许可</div>
+</footer>
+```
+
+1. **meta**：站点名、作者、构建日期（`esc-mono`）、版本；
+2. **links**：RSS / Sitemap / GitHub / 返回顶部 —— 最多 4 条，全部 `esc-footer__link`（虚线下划线，hover 转强调色）；
+3. **legal**：ICP 备案、许可证、版权声明，单独一行居中，最弱的一层。
+
+页脚是**结构边界**，所以上边用实线 hairline；状态栏只放运行状态（就绪 / 格式 / 耗时 / 字节数），
+构建信息、技术栈、备案号不要塞进状态栏。
+
 ## 2. 参数卡
 
 ```html

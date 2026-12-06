@@ -159,6 +159,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 | `.esc-sidenav` | 侧栏导航：`__group` `__link` `__count` |
 | `.esc-crumbs` | 面包屑 |
 | `.esc-pagination` | 分页 |
+| `.esc-footer` | 页脚：`__inner`（左 `__meta` / 右 `__links`）+ `__legal`（备案等，居中）；链接用 `__link`（虚线下划线 → hover 变强调色）；`--center` 单行居中、`--plain` 去掉上分隔线 |
 
 ## 浮层
 
