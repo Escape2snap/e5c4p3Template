@@ -177,6 +177,15 @@
     --esc-page-pad: clamp(1rem, 3vw, 2rem);
     --esc-measure: 42rem;    /* comfortable reading measure                   */
 
+    /* -- shell geometry: ONE set of numbers for every tool page ------------- */
+    /* See docs/sizing.md — a tool must not override these per page. */
+    --esc-bar-h: 3.25rem;        /* 顶栏高度                                     */
+    --esc-statusbar-h: 2.25rem;  /* 状态栏高度（永远单行）                        */
+    --esc-controls-w: 21rem;     /* 参数列宽度（.esc-split 默认 aside）           */
+    /* 24rem ≈ 顶栏 + 状态栏 + 主体内边距 + 标题 + 工具栏的合计开销，
+       所以「标题 + 工具栏 + 结果区」正好占满一屏，次要内容（日志/历史）自然落到折线以下。 */
+    --esc-workspace-h: clamp(22rem, calc(100dvh - 24rem), 40rem);  /* 结果区标准高度 */
+
     /* -- 3. type ----------------------------------------------------------- */
     --esc-font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system,
       "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
@@ -612,11 +621,11 @@
   /* split: controls | workspace ------------------------------------------ */
   .esc-split {
     display: grid;
-    grid-template-columns: minmax(0, var(--esc-split-aside, 21rem)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, var(--esc-split-aside, var(--esc-controls-w, 21rem))) minmax(0, 1fr);
     gap: var(--esc-gap, var(--esc-sp-4));
     align-items: start;
   }
-  .esc-split--reverse { grid-template-columns: minmax(0, 1fr) minmax(0, var(--esc-split-aside, 21rem)); }
+  .esc-split--reverse { grid-template-columns: minmax(0, 1fr) minmax(0, var(--esc-split-aside, var(--esc-controls-w, 21rem))); }
   .esc-split--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* sidebar: content | aside --------------------------------------------- */
@@ -2661,7 +2670,7 @@
     display: flex;
     align-items: center;
     gap: var(--esc-sp-3);
-    height: 3.25rem;
+    height: var(--esc-bar-h, 3.25rem);
     padding-inline: var(--esc-page-pad);
     background: color-mix(in oklch, var(--esc-bg) 78%, transparent);
     backdrop-filter: blur(14px) saturate(1.4);
@@ -3579,6 +3588,8 @@
     margin-inline: auto;
     padding: var(--esc-sp-5) var(--esc-page-pad) var(--esc-sp-8);
     min-width: 0;
+    /* the shell always fills the viewport: bar + main + statusbar = 100dvh */
+    min-height: calc(100dvh - var(--esc-bar-h, 3.25rem) - var(--esc-statusbar-h, 2.25rem));
   }
   .esc-app__main--flush { padding-inline: 0; }
 
@@ -3660,18 +3671,23 @@
     font-size: var(--esc-fs-2xs);
     color: var(--esc-fg-3);
   }
-  .esc-pane--fill { min-height: var(--esc-pane-h, 26rem); }
+  .esc-pane--fill { min-height: var(--esc-pane-h, var(--esc-workspace-h, 26rem)); }
   .esc-pane--plain { background: transparent; border: 0; box-shadow: none; }
 
   /* status bar ----------------------------------------------------------- */
+  /* Contract: the status bar is ONE row of status facts, always. Long text
+     ellipsizes instead of wrapping — a two-row status bar changes the shell
+     height and makes tools disagree about how tall a page is. Copyright /
+     ICP / credits belong in .esc-footer, not here. */
   .esc-statusbar {
     position: sticky;
     inset-block-end: 0;
     z-index: var(--esc-z-sticky);
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: var(--esc-sp-2) var(--esc-sp-4);
+    min-height: var(--esc-statusbar-h, 2.25rem);
     padding: var(--esc-sp-2) var(--esc-page-pad);
     background: color-mix(in oklch, var(--esc-bg) 82%, transparent);
     backdrop-filter: blur(12px);
@@ -3681,7 +3697,15 @@
     color: var(--esc-fg-3);
     font-family: var(--esc-font-mono);
   }
-  .esc-statusbar__item { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+  .esc-statusbar__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .esc-statusbar__item--push { margin-inline-start: auto; }
 
   /* hue picker: the one global control, always in the same place --------- */

@@ -51,6 +51,15 @@
     --esc-page-pad: clamp(1rem, 3vw, 2rem);
     --esc-measure: 42rem;    /* comfortable reading measure                   */
 
+    /* -- shell geometry: ONE set of numbers for every tool page ------------- */
+    /* See docs/sizing.md — a tool must not override these per page. */
+    --esc-bar-h: 3.25rem;        /* 顶栏高度                                     */
+    --esc-statusbar-h: 2.25rem;  /* 状态栏高度（永远单行）                        */
+    --esc-controls-w: 21rem;     /* 参数列宽度（.esc-split 默认 aside）           */
+    /* 24rem ≈ 顶栏 + 状态栏 + 主体内边距 + 标题 + 工具栏的合计开销，
+       所以「标题 + 工具栏 + 结果区」正好占满一屏，次要内容（日志/历史）自然落到折线以下。 */
+    --esc-workspace-h: clamp(22rem, calc(100dvh - 24rem), 40rem);  /* 结果区标准高度 */
+
     /* -- 3. type ----------------------------------------------------------- */
     --esc-font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system,
       "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",

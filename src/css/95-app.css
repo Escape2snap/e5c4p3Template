@@ -18,6 +18,8 @@
     margin-inline: auto;
     padding: var(--esc-sp-5) var(--esc-page-pad) var(--esc-sp-8);
     min-width: 0;
+    /* the shell always fills the viewport: bar + main + statusbar = 100dvh */
+    min-height: calc(100dvh - var(--esc-bar-h, 3.25rem) - var(--esc-statusbar-h, 2.25rem));
   }
   .esc-app__main--flush { padding-inline: 0; }
 
@@ -99,18 +101,23 @@
     font-size: var(--esc-fs-2xs);
     color: var(--esc-fg-3);
   }
-  .esc-pane--fill { min-height: var(--esc-pane-h, 26rem); }
+  .esc-pane--fill { min-height: var(--esc-pane-h, var(--esc-workspace-h, 26rem)); }
   .esc-pane--plain { background: transparent; border: 0; box-shadow: none; }
 
   /* status bar ----------------------------------------------------------- */
+  /* Contract: the status bar is ONE row of status facts, always. Long text
+     ellipsizes instead of wrapping — a two-row status bar changes the shell
+     height and makes tools disagree about how tall a page is. Copyright /
+     ICP / credits belong in .esc-footer, not here. */
   .esc-statusbar {
     position: sticky;
     inset-block-end: 0;
     z-index: var(--esc-z-sticky);
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: var(--esc-sp-2) var(--esc-sp-4);
+    min-height: var(--esc-statusbar-h, 2.25rem);
     padding: var(--esc-sp-2) var(--esc-page-pad);
     background: color-mix(in oklch, var(--esc-bg) 82%, transparent);
     backdrop-filter: blur(12px);
@@ -120,7 +127,15 @@
     color: var(--esc-fg-3);
     font-family: var(--esc-font-mono);
   }
-  .esc-statusbar__item { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+  .esc-statusbar__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .esc-statusbar__item--push { margin-inline-start: auto; }
 
   /* hue picker: the one global control, always in the same place --------- */

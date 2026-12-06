@@ -15,7 +15,7 @@
     display: flex;
     align-items: center;
     gap: var(--esc-sp-3);
-    height: 3.25rem;
+    height: var(--esc-bar-h, 3.25rem);
     padding-inline: var(--esc-page-pad);
     background: color-mix(in oklch, var(--esc-bg) 78%, transparent);
     backdrop-filter: blur(14px) saturate(1.4);

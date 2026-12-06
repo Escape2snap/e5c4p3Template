@@ -94,11 +94,11 @@
   /* split: controls | workspace ------------------------------------------ */
   .esc-split {
     display: grid;
-    grid-template-columns: minmax(0, var(--esc-split-aside, 21rem)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, var(--esc-split-aside, var(--esc-controls-w, 21rem))) minmax(0, 1fr);
     gap: var(--esc-gap, var(--esc-sp-4));
     align-items: start;
   }
-  .esc-split--reverse { grid-template-columns: minmax(0, 1fr) minmax(0, var(--esc-split-aside, 21rem)); }
+  .esc-split--reverse { grid-template-columns: minmax(0, 1fr) minmax(0, var(--esc-split-aside, var(--esc-controls-w, 21rem))); }
   .esc-split--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* sidebar: content | aside --------------------------------------------- */
