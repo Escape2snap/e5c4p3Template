@@ -186,6 +186,15 @@
        所以「标题 + 工具栏 + 结果区」正好占满一屏，次要内容（日志/历史）自然落到折线以下。 */
     --esc-workspace-h: clamp(22rem, calc(100dvh - 24rem), 40rem);  /* 结果区标准高度 */
 
+    /* -- textures: two patterns, one job each -------------------------------- */
+    /* dots  = an empty canvas waiting for content (.esc-stage)                */
+    /* hatch = an empty-state card that needs copy/actions (.esc-empty)       */
+    --esc-texture-gap: 16px;     /* 点阵间距（同时是网格纹理的格距）              */
+    --esc-texture-dot: 1px;      /* 点的半径                                      */
+    --esc-texture-line: 1px;     /* 网格线宽 / 斜纹线宽                           */
+    --esc-hatch-gap: 8px;        /* 斜纹周期                                      */
+    --esc-texture-ink: color-mix(in oklch, var(--esc-fg) 10%, transparent);
+
     /* -- 3. type ----------------------------------------------------------- */
     --esc-font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system,
       "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
@@ -874,15 +883,60 @@
     border-top: var(--esc-hair-strong) dashed var(--esc-line);
   }
 
-  /* hatch: used behind empty zones and drop targets --------------------- */
-  .esc-hatch {
+  /* textures ------------------------------------------------------------ */
+  /* Exactly two patterns, each with one job — never stacked:
+       dots  → an empty canvas that will receive content
+       hatch → an empty-state card that needs text and actions
+     Geometry and ink all come from --esc-texture-* so no page invents its
+     own spacing (18px here, 7px there) again. */
+  .esc-texture--dots,
+  .esc-stage--dots {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      var(--esc-texture-ink) var(--esc-texture-dot),
+      transparent 0
+    );
+    background-size: var(--esc-texture-gap) var(--esc-texture-gap);
+    background-position: 0 0;
+  }
+  .esc-texture--hatch,
+  .esc-hatch,
+  .esc-empty {
     background-image: repeating-linear-gradient(
       -45deg,
-      transparent 0 7px,
-      var(--esc-line) 7px 8px
+      transparent 0 calc(var(--esc-hatch-gap) - var(--esc-texture-line)),
+      var(--esc-texture-ink) calc(var(--esc-hatch-gap) - var(--esc-texture-line)) var(--esc-hatch-gap)
     );
-    border-radius: var(--esc-r-md);
   }
+  .esc-texture--hatch,
+  .esc-hatch,
+  .esc-texture--grid,
+  .esc-texture--dots { border-radius: var(--esc-r-md); }
+  .esc-texture--grid {
+    background-image:
+      linear-gradient(to right, var(--esc-texture-ink) var(--esc-texture-line), transparent var(--esc-texture-line)),
+      linear-gradient(to bottom, var(--esc-texture-ink) var(--esc-texture-line), transparent var(--esc-texture-line));
+    background-size: var(--esc-texture-gap) var(--esc-texture-gap);
+  }
+  .esc-empty--plain { background-image: none; }
+
+  /* stage: the canvas a tool owns --------------------------------------- */
+  .esc-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-height: var(--esc-stage-h, 17rem);
+    padding: var(--esc-sp-3);
+    background-color: var(--esc-well);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    box-shadow: inset 0 1px 2px var(--esc-sh-a);
+    overflow: hidden;
+  }
+  .esc-stage--plain { background-image: none; }
 
   /* disclosure: details/summary, used for code snippets and advanced opts -- */
   .esc-acc {
@@ -2300,7 +2354,6 @@
     padding: var(--esc-sp-8) var(--esc-sp-4);
     border: var(--esc-hair-strong) dashed var(--esc-line-strong);
     border-radius: var(--esc-r-md);
-    background-image: repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in oklch, var(--esc-line) 55%, transparent) 7px 8px);
   }
   .esc-empty__icon {
     display: grid;
@@ -3253,6 +3306,13 @@
   }
   .esc-stat--ok .esc-stat__value { color: var(--esc-ok-fg); }
   .esc-stat--danger .esc-stat__value { color: var(--esc-danger-fg); }
+  /* inline variant: a compact metrics strip for a page header */
+  .esc-stat--inline {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--esc-sp-2);
+  }
+  .esc-stat--inline .esc-stat__value { font-size: var(--esc-fs-lg); }
 
   /* readout: the result of the tool ------------------------------------- */
   .esc-readout {

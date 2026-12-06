@@ -241,7 +241,6 @@
     padding: var(--esc-sp-8) var(--esc-sp-4);
     border: var(--esc-hair-strong) dashed var(--esc-line-strong);
     border-radius: var(--esc-r-md);
-    background-image: repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in oklch, var(--esc-line) 55%, transparent) 7px 8px);
   }
   .esc-empty__icon {
     display: grid;

@@ -186,15 +186,60 @@
     border-top: var(--esc-hair-strong) dashed var(--esc-line);
   }
 
-  /* hatch: used behind empty zones and drop targets --------------------- */
-  .esc-hatch {
+  /* textures ------------------------------------------------------------ */
+  /* Exactly two patterns, each with one job — never stacked:
+       dots  → an empty canvas that will receive content
+       hatch → an empty-state card that needs text and actions
+     Geometry and ink all come from --esc-texture-* so no page invents its
+     own spacing (18px here, 7px there) again. */
+  .esc-texture--dots,
+  .esc-stage--dots {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      var(--esc-texture-ink) var(--esc-texture-dot),
+      transparent 0
+    );
+    background-size: var(--esc-texture-gap) var(--esc-texture-gap);
+    background-position: 0 0;
+  }
+  .esc-texture--hatch,
+  .esc-hatch,
+  .esc-empty {
     background-image: repeating-linear-gradient(
       -45deg,
-      transparent 0 7px,
-      var(--esc-line) 7px 8px
+      transparent 0 calc(var(--esc-hatch-gap) - var(--esc-texture-line)),
+      var(--esc-texture-ink) calc(var(--esc-hatch-gap) - var(--esc-texture-line)) var(--esc-hatch-gap)
     );
-    border-radius: var(--esc-r-md);
   }
+  .esc-texture--hatch,
+  .esc-hatch,
+  .esc-texture--grid,
+  .esc-texture--dots { border-radius: var(--esc-r-md); }
+  .esc-texture--grid {
+    background-image:
+      linear-gradient(to right, var(--esc-texture-ink) var(--esc-texture-line), transparent var(--esc-texture-line)),
+      linear-gradient(to bottom, var(--esc-texture-ink) var(--esc-texture-line), transparent var(--esc-texture-line));
+    background-size: var(--esc-texture-gap) var(--esc-texture-gap);
+  }
+  .esc-empty--plain { background-image: none; }
+
+  /* stage: the canvas a tool owns --------------------------------------- */
+  .esc-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-height: var(--esc-stage-h, 17rem);
+    padding: var(--esc-sp-3);
+    background-color: var(--esc-well);
+    border: var(--esc-hair) solid var(--esc-line);
+    border-radius: var(--esc-r-md);
+    box-shadow: inset 0 1px 2px var(--esc-sh-a);
+    overflow: hidden;
+  }
+  .esc-stage--plain { background-image: none; }
 
   /* disclosure: details/summary, used for code snippets and advanced opts -- */
   .esc-acc {

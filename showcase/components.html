@@ -201,6 +201,23 @@
       <div class="esc-field"><label class="esc-field__label">数值输入</label><input class="esc-input esc-input--mono" type="number" value="1080" step="10"></div>
     </div>
 </div>
+<div class="demo ">
+  <span class="demo__label">画布与纹理（点阵 = 空画布，斜纹 = 空态卡，别叠）</span>
+    <div class="esc-stage esc-stage--dots" style="--esc-stage-h:11rem; width:16rem">
+      <span class="esc-empty__title">拖入图片</span>
+      <span class="esc-empty__desc">点阵表示这里将出现内容</span>
+    </div>
+    <div class="esc-empty" style="height:11rem; width:15rem">
+      <span class="esc-empty__title">还没有文件</span>
+      <span class="esc-empty__desc">斜纹只给需要文案/动作的空态</span>
+    </div>
+    <div class="esc-stack" style="width:15rem">
+      <div class="esc-texture--grid" style="height:4rem; background-color:var(--esc-well); border:var(--esc-hair) solid var(--esc-line)"></div>
+      <div class="esc-stage esc-stage--plain" style="--esc-stage-h:5rem; padding:0">
+        <div class="esc-empty esc-empty--plain" style="flex:1; border:0"><span class="esc-empty__title">空</span></div>
+      </div>
+    </div>
+</div>
 <details class="esc-acc">
   <summary>查看代码</summary>
   <div class="esc-acc__body">

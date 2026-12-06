@@ -44,6 +44,13 @@
   }
   .esc-stat--ok .esc-stat__value { color: var(--esc-ok-fg); }
   .esc-stat--danger .esc-stat__value { color: var(--esc-danger-fg); }
+  /* inline variant: a compact metrics strip for a page header */
+  .esc-stat--inline {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--esc-sp-2);
+  }
+  .esc-stat--inline .esc-stat__value { font-size: var(--esc-fs-lg); }
 
   /* readout: the result of the tool ------------------------------------- */
   .esc-readout {

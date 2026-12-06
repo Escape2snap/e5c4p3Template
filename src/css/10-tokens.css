@@ -60,6 +60,15 @@
        所以「标题 + 工具栏 + 结果区」正好占满一屏，次要内容（日志/历史）自然落到折线以下。 */
     --esc-workspace-h: clamp(22rem, calc(100dvh - 24rem), 40rem);  /* 结果区标准高度 */
 
+    /* -- textures: two patterns, one job each -------------------------------- */
+    /* dots  = an empty canvas waiting for content (.esc-stage)                */
+    /* hatch = an empty-state card that needs copy/actions (.esc-empty)       */
+    --esc-texture-gap: 16px;     /* 点阵间距（同时是网格纹理的格距）              */
+    --esc-texture-dot: 1px;      /* 点的半径                                      */
+    --esc-texture-line: 1px;     /* 网格线宽 / 斜纹线宽                           */
+    --esc-hatch-gap: 8px;        /* 斜纹周期                                      */
+    --esc-texture-ink: color-mix(in oklch, var(--esc-fg) 10%, transparent);
+
     /* -- 3. type ----------------------------------------------------------- */
     --esc-font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system,
       "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
