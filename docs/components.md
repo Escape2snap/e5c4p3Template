@@ -171,7 +171,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 |---|---|
 | `.esc-badge` | 徽章：`--accent/--ok/--warn/--danger/--info/--outline/--mono`，`--pill` |
 | `.esc-dot` | 状态点：`--ok/--warn/--danger/--info/--accent`，`--pulse` `--lg` |
-| `.esc-alert` | 提示条：默认强调色；`--ok/--warn/--danger/--info/--neutral`；`__icon` `__text` `__title` `__body` `__close` |
+| `.esc-alert` | 提示条：默认强调色；`--ok/--warn/--danger/--info/--neutral`；`__icon` `__text` `__title` `__body` `__close`。左侧色条是真实的 `border-inline-start`，会跟随圆角 |
 | `.esc-progress` | 进度条：内部 `.esc-progress__fill`，值由 `--esc-p` 或 `data-esc-progress` 给；`--indeterminate` `--ok/--warn/--danger` |
 | `.esc-meter` | 分段电量条；`__seg` + `.is-on/.is-warn/.is-danger` |
 | `.esc-spinner` / `.esc-dots` | 加载指示 |

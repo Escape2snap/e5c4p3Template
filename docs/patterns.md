@@ -152,8 +152,10 @@ import "../dist/esc.css";
 - `body` 上的 `radial-gradient(...) + no-repeat`：渐变**图块**有边界，会在页面约 20% 处留下一条
   硬的水平直线（看着像一条颜色不对的横带）。→ 光晕要放进**自身会淡出**的盒子里（`.esc-glow` 正是这样）。
 - `3px 高` 的伪元素 + `border-radius: 16px`：圆角比高度还大，色块会变成一枚**悬浮的透镜**，
-  浏览器放大后尤其明显（`.esc-card--accent` 原来就是这么坏的）。→ 需要贴合卡片边缘的线，
-  用**真边框**（`border-block-start: 2px solid var(--esc-accent)`），它天然跟随圆角且任何缩放都不变形。
+  浏览器放大后尤其明显。`.esc-card--accent`、`.esc-alert`、`.esc-toast` 的强调色条原来都是这么
+  坏的：放大后能看见一条与边框对不上的「第二条边」。→ 需要贴合边缘的线就用**真边框**：卡片用
+  `border-block-start: 2px solid var(--esc-accent)`，提示条 / 通知用 `border-inline-start: 3px solid …`；
+  边框由浏览器作为盒子的一部分绘制，天然跟随圆角，任何缩放都不变形（代价只是内边距要补 2px）。
 
 **② 数字不要手写宽度。**
 `width: 3.2rem` 在数字变长（1 → 1,234.56）时会跳动。用 `font-variant-numeric: tabular-nums` + `min-width` + 右对齐。

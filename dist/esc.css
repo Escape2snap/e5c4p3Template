@@ -2115,23 +2115,20 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: start;
     gap: var(--esc-sp-3);
-    padding: var(--esc-sp-3) var(--esc-sp-4);
+    /* The rail is a REAL left border, not a pseudo-element: a 3px-wide element
+       with a 12px radius bends into a lens and reads as a second border inside
+       the first. A border is drawn by the browser as part of the box, so it
+       follows the corner exactly at any zoom; padding is compensated so the
+       content keeps its optical inset. */
+    padding-block: var(--esc-sp-3);
+    padding-inline: calc(var(--esc-sp-4) - (var(--esc-accent-bar) - var(--esc-hair))) var(--esc-sp-4);
     background: var(--_bg);
     border-radius: var(--esc-r-md);
     border: var(--esc-hair) solid color-mix(in oklch, var(--_accent) 22%, transparent);
+    border-inline-start: var(--esc-accent-bar) solid var(--_accent);
     color: var(--esc-fg);
     font-size: var(--esc-fs-sm);
     line-height: var(--esc-lh-snug);
-  }
-  .esc-alert::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: var(--esc-accent-bar);
-    background: var(--_accent);
-    border-start-start-radius: var(--esc-r-md);
-    border-end-start-radius: var(--esc-r-md);
   }
   .esc-alert__icon {
     display: grid;
@@ -3103,9 +3100,11 @@
     align-items: start;
     gap: var(--esc-sp-2);
     width: 100%;
-    padding: var(--esc-sp-3) var(--esc-sp-3) var(--esc-sp-3) var(--esc-sp-4);
+    padding-block: var(--esc-sp-3);
+    padding-inline: calc(var(--esc-sp-4) - (var(--esc-accent-bar) - var(--esc-hair))) var(--esc-sp-3);
     background: var(--esc-float);
     border: var(--esc-hair) solid var(--esc-line);
+    border-inline-start: var(--esc-accent-bar) solid var(--_accent);
     border-radius: var(--esc-r-md);
     box-shadow: var(--esc-shadow-3);
     font-size: var(--esc-fs-sm);
@@ -3113,14 +3112,6 @@
     position: relative;
     overflow: hidden;
     animation: esc-toast-in calc(var(--esc-t-slow) * max(var(--esc-speed), 0.2)) var(--esc-ease-spring) both;
-  }
-  .esc-toast::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: var(--esc-accent-bar);
-    background: var(--_accent);
   }
   .esc-toast.is-leaving { animation: esc-toast-out calc(var(--esc-t) * max(var(--esc-speed), 0.2)) var(--esc-ease) both; }
   .esc-toast__icon { color: var(--_accent); display: grid; place-items: center; margin-block-start: 0.1rem; }

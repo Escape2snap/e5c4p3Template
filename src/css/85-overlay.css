@@ -161,9 +161,11 @@
     align-items: start;
     gap: var(--esc-sp-2);
     width: 100%;
-    padding: var(--esc-sp-3) var(--esc-sp-3) var(--esc-sp-3) var(--esc-sp-4);
+    padding-block: var(--esc-sp-3);
+    padding-inline: calc(var(--esc-sp-4) - (var(--esc-accent-bar) - var(--esc-hair))) var(--esc-sp-3);
     background: var(--esc-float);
     border: var(--esc-hair) solid var(--esc-line);
+    border-inline-start: var(--esc-accent-bar) solid var(--_accent);
     border-radius: var(--esc-r-md);
     box-shadow: var(--esc-shadow-3);
     font-size: var(--esc-fs-sm);
@@ -171,14 +173,6 @@
     position: relative;
     overflow: hidden;
     animation: esc-toast-in calc(var(--esc-t-slow) * max(var(--esc-speed), 0.2)) var(--esc-ease-spring) both;
-  }
-  .esc-toast::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: var(--esc-accent-bar);
-    background: var(--_accent);
   }
   .esc-toast.is-leaving { animation: esc-toast-out calc(var(--esc-t) * max(var(--esc-speed), 0.2)) var(--esc-ease) both; }
   .esc-toast__icon { color: var(--_accent); display: grid; place-items: center; margin-block-start: 0.1rem; }
