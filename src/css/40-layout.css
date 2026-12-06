@@ -28,6 +28,66 @@
   }
 
   /* section --------------------------------------------------------------- */
+  /* page head: the one header every tool page starts with ---------------- */
+  /* eyebrow (可选) / title / lede / aside（按钮 或 KPI 条）—— 四个槽位固定，
+     尺寸固定，页面不再各自发明 hero。 */
+  .esc-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--esc-sp-3) var(--esc-sp-5);
+    padding-block-end: var(--esc-sp-1);
+  }
+  .esc-page-head__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esc-sp-2);
+    min-width: 0;
+    max-width: 46rem;
+  }
+  .esc-page-head__title {
+    display: flex;
+    align-items: center;
+    gap: var(--esc-sp-2);
+    font-size: var(--esc-fs-3xl);
+    font-weight: var(--esc-fw-bold);
+    line-height: var(--esc-lh-tight);
+    letter-spacing: var(--esc-ls-tight);
+    color: var(--esc-fg);
+  }
+  .esc-page-head__title::before {
+    content: "";
+    flex: none;
+    width: var(--esc-accent-bar);
+    height: 1.05em;
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-accent);
+  }
+  .esc-page-head__lede {
+    font-size: var(--esc-fs-md);
+    line-height: var(--esc-lh-loose);
+    color: var(--esc-fg-2);
+    text-wrap: pretty;
+  }
+  .esc-page-head__aside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esc-sp-2);
+  }
+  .esc-page-head__kpi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esc-sp-2) var(--esc-sp-5);
+  }
+  .esc-page-head__sep {
+    flex: none;
+    width: 0;
+    height: 1.9rem;
+    border-inline-start: var(--esc-hair) solid var(--esc-line);
+  }
   .esc-section {
     display: flex;
     flex-direction: column;

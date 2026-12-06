@@ -56,15 +56,15 @@
   </div>
 </header>
 <main class="esc-app__main">
-  <div class="esc-stack" style="gap: var(--esc-sp-4)">
-    <div class="esc-row esc-row--between">
-      <div class="esc-stack esc-stack--tight">
+  <div class="esc-stack">
+    <header class="esc-page-head">
+      <div class="esc-page-head__main">
         <span class="esc-eyebrow">Example 02 · 计算器</span>
-        <h1 class="esc-title">图片尺寸换算</h1>
-        <p class="esc-t-xs esc-dim">给定原始尺寸与目标比例，算出裁切后的输出尺寸、像素量与预估体积。</p>
+        <h1 class="esc-page-head__title">图片尺寸换算</h1>
+        <p class="esc-page-head__lede">给定原始尺寸与目标比例，算出裁切后的输出尺寸、像素量与预估体积。</p>
       </div>
-      <span class="esc-badge esc-badge--mono esc-badge--outline">本地计算</span>
-    </div>
+      <div class="esc-page-head__aside"><span class="esc-badge esc-badge--mono esc-badge--outline">本地计算</span></div>
+    </header>
 
     <div class="esc-split">
       <div class="esc-stack">
@@ -117,7 +117,7 @@
           <div class="esc-card__body">
             <div class="esc-readout esc-readout--lg esc-readout--accent">
               <span class="esc-readout__label">输出尺寸</span>
-              <span class="esc-readout__value"><span id="out-w">1,920</span> × <span id="out-h">1,080</span></span>
+              <span class="esc-readout__value"><span id="out-w">1,920</span>×<span id="out-h">1,080</span></span>
             </div>
             <div class="esc-grid esc-grid--3" style="--esc-gap: var(--esc-sp-3)">
               <div class="esc-stat"><span class="esc-stat__label">像素</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="out-px">2.07 MP</span></div>
@@ -182,7 +182,7 @@ function compute() {
   $("#out-size").textContent = estimate(px, quality, fmt);
   $("#out-ratio").textContent = (ow / oh).toFixed(2) + ":1";
   $("#crop").textContent = ow < state.w || oh < state.h
-    ? "裁掉 " + format(state.w - ow) + " × " + format(state.h - oh) + " px"
+    ? "裁掉 " + format(state.w - ow) + "×" + format(state.h - oh) + " px"
     : "无需裁切";
   $("#q-val").textContent = quality + "%";
   $("#fmt-val").textContent = fmt.toUpperCase();
@@ -228,7 +228,7 @@ $("#up").addEventListener("change", () => { compute(); pushHistory(); });
 $("#q").addEventListener("input", compute);
 $("#fmt").addEventListener("change", compute);
 $("#copy").addEventListener("click", async () => {
-  await Esc.copy($("#out-w").textContent + " × " + $("#out-h").textContent + " px · " + $("#out-size").textContent);
+  await Esc.copy($("#out-w").textContent + "×" + $("#out-h").textContent + " px · " + $("#out-size").textContent);
   Esc.toast({ title: "已复制输出尺寸", kind: "ok", timeout: 1500 });
 });
 
@@ -242,7 +242,7 @@ drop.addEventListener("esc:files", async (e) => {
     const bmp = await createImageBitmap(file);
     setSize(bmp.width, bmp.height, true);
     compute(); pushHistory();
-    Esc.toast({ title: "已读取尺寸", body: bmp.width + " × " + bmp.height, kind: "ok" });
+    Esc.toast({ title: "已读取尺寸", body: bmp.width + "×" + bmp.height, kind: "ok" });
   } catch {
     Esc.toast({ title: "无法读取该图片", kind: "danger" });
   }
