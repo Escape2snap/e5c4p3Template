@@ -61,6 +61,7 @@ showcase/        文档站（总览 / 基础 / 组件 / 三个示例工具）
 starter/         起始模板（复制到新项目）
 docs/            规范文档（基础 / 组件 / 配方）+ 截图
 docs/sizing.md   页面尺寸约定（壳层几何、四条硬规则、自检）
+docs/content.md  文案与数字约定（单位、状态、按钮层级、图标语义）
 scripts/         build / serve / shot / check-contrast
 CONTRIBUTING.md  提交信息规范（Conventional Commits）
 ```

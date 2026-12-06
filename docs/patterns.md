@@ -13,9 +13,12 @@
     </div>
   </header>
   <main class="esc-app__main">
-    <div class="esc-split">                 <!-- 参数列默认 21rem；宽度/高度见 sizing.md -->
-      <aside class="esc-stack">…参数卡…</aside>
-      <section class="esc-pane esc-pane--fill">…结果…</section>
+    <div class="esc-stack">                          <!-- 默认 16px 节奏，不要写 inline gap -->
+      <header class="esc-page-head">…eyebrow / 标题 / lede / aside…</header>
+      <div class="esc-split">                        <!-- 参数列默认 21rem，见 sizing.md -->
+        <aside class="esc-stack">…参数卡…</aside>
+        <section class="esc-pane esc-pane--fill">…结果…</section>
+      </div>
     </div>
   </main>
   <footer class="esc-statusbar">…状态…</footer>

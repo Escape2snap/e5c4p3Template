@@ -19,6 +19,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 | class | 说明 |
 |---|---|
 | `.esc-page` | 限宽容器（`--esc-page-max`，变体 `--narrow` `--wide` `--full`） |
+| `.esc-page-head` | 工具页头：`__main`（`__title` + `__lede`）/ `__aside`（按钮组 或 `__kpi`，KPI 之间用 `__sep`） |
 | `.esc-flow` | 顶层区块的垂直节奏（默认 `--esc-sp-8`） |
 | `.esc-stack` | 纵向 flex；`--tight` `--loose`；单点改节奏：`style="--esc-gap:var(--esc-sp-6)"` |
 | `.esc-row` | 横向 flex + wrap；`--nowrap` `--between` `--center` `--end` `--start` `--baseline` |
