@@ -609,6 +609,19 @@
       </nav>
     </div>
 </div>
+<div class="demo demo--stack">
+  <span class="demo__label">页脚 · 三层（meta + links + legal）／ 居中单行</span>
+  <footer class="esc-footer" style="margin-block-start:0; border-radius:var(--esc-r-md); border:var(--esc-hair) solid var(--esc-line); width:100%">
+    <div class="esc-footer__inner">
+      <span class="esc-footer__meta"><span>PDF 工坊 · 按页渲染</span><span class="esc-footer__sep">·</span><span class="esc-mono">build 2026-12-06</span></span>
+      <nav class="esc-footer__links" aria-label="页脚链接"><a class="esc-footer__link" href="#s-07">RSS</a><a class="esc-footer__link" href="#s-07">Sitemap</a><a class="esc-footer__link" href="#s-07">GitHub</a></nav>
+    </div>
+    <div class="esc-footer__legal"><a class="esc-footer__link" href="#s-07">苏ICP备0000000号</a></div>
+  </footer>
+  <footer class="esc-footer esc-footer--center" style="margin-block-start:0; border-radius:var(--esc-r-md); border:var(--esc-hair) solid var(--esc-line); width:100%">
+    <div class="esc-footer__inner"><span class="esc-footer__meta"><span>纯前端 · 无上传 · 数据不出本机</span></span></div>
+  </footer>
+</div>
 </section>
 <section class="doc-section doc-anchor" id="s-08">
   <div class="esc-section__head">
@@ -1050,8 +1063,22 @@
 </main>
 <footer class="esc-footer">
   <div class="esc-footer__inner">
-    <span>Esc UI · 一套给小工具的设计语言 · <span class="esc-mono">--esc-hue</span> 是唯一的调色旋钮</span>
-    <span class="esc-mono esc-t-2xs">v1.0.0 · MIT · <span data-token="--esc-hue">325</span></span>
+    <span class="esc-footer__meta">
+      <span>Esc UI · 一套给小工具的设计语言</span>
+      <span class="esc-footer__sep">·</span>
+      <span class="esc-mono">--esc-hue <span data-token="--esc-hue">325</span></span>
+    </span>
+    <nav class="esc-footer__links" aria-label="页脚链接">
+      <a class="esc-footer__link" href="./components.html">组件</a>
+      <a class="esc-footer__link" href="./examples/json-tool.html">示例</a>
+      <a class="esc-footer__link" href="../CONTRIBUTING.md">提交规范</a>
+      <a class="esc-footer__link" href="../docs/sizing.md">尺寸约定</a>
+    </nav>
+  </div>
+  <div class="esc-footer__legal">
+    <span>© 2026 Esc UI contributors</span>
+    <span class="esc-footer__sep">·</span>
+    <span>MIT</span>
   </div>
 </footer>
 <script src="../dist/icons.js"></script>

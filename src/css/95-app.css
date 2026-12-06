@@ -234,20 +234,63 @@
   [data-esc-theme-cycle]:not([data-theme-state]) [data-icon-for="auto"] { display: block; }
 
   /* footer ---------------------------------------------------------------- */
+  /* Footer = the quiet end of the page. Three tiers, in this order:
+       __inner  → __meta (site · author · build)   +   __links (RSS / Sitemap / GitHub)
+       __legal  → filing numbers, legal text (centered, faintest)
+     Solid hairline on top (structure, not content); every link is a dashed
+     underline that turns into the accent on hover/focus. */
   .esc-footer {
     margin-block-start: auto;
-    border-block-start: var(--esc-hair-strong) dashed var(--esc-line);
-    padding: var(--esc-sp-6) var(--esc-page-pad);
+    border-block-start: var(--esc-hair) solid var(--esc-line);
+    padding: var(--esc-sp-4) var(--esc-page-pad) var(--esc-sp-6);
     color: var(--esc-fg-3);
-    font-size: var(--esc-fs-xs);
+    font-size: var(--esc-fs-2xs);
   }
   .esc-footer__inner {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--esc-sp-3);
+    gap: var(--esc-sp-2) var(--esc-sp-4);
     align-items: center;
     justify-content: space-between;
     max-width: var(--esc-page-max);
     margin-inline: auto;
   }
+  .esc-footer__meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esc-sp-1) var(--esc-sp-2);
+    min-width: 0;
+  }
+  .esc-footer__links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esc-sp-1) var(--esc-sp-3);
+  }
+  .esc-footer__sep { color: var(--esc-line-strong); }
+  .esc-footer__link {
+    color: var(--esc-fg-3);
+    text-decoration: none;
+    border-block-end: var(--esc-hair) dashed var(--esc-line-strong);
+    transition: color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      border-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-footer__link:hover,
+  .esc-footer__link:focus-visible {
+    color: var(--esc-accent-fg);
+    border-color: var(--esc-accent-line);
+  }
+  .esc-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esc-sp-1) var(--esc-sp-3);
+    max-width: var(--esc-page-max);
+    margin: var(--esc-sp-4) auto 0;
+    color: var(--esc-fg-3);
+  }
+  .esc-footer--center .esc-footer__inner { justify-content: center; }
+  .esc-footer--plain { border-block-start: 0; }
 }

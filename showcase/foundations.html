@@ -96,7 +96,7 @@
         <div class="esc-alert esc-alert--neutral">
           <span class="esc-alert__icon"><svg class="esc-i"><use href="#i-info"></use></svg></span>
           <div class="esc-alert__text"><span class="esc-alert__title">为什么强调色文字比强调色暗？</span>
-          <span class="esc-alert__body">实心色块可以用 L 0.58，但同样的值当文字就会不达标。因此 <code>--esc-accent</code>（面）与 <code>--esc-accent-fg</code>（字）是两个 token，后者固定 L 0.50 / 0.81，保证任意色相下对比度 ≥ 4.5:1。</span></div>
+          <span class="esc-alert__body">色块可以更亮，同样的值当文字就会不达标 —— 绿色色相下白字压 L 0.58 只有 3.96:1。因此 <code>--esc-accent</code>（面，L 0.54）与 <code>--esc-accent-fg</code>（字，L 0.47 / 0.81）是两个 token，保证任意色相下对比度 ≥ 4.5:1。</span></div>
         </div>
       </section>
 
@@ -679,8 +679,22 @@
 </main>
 <footer class="esc-footer">
   <div class="esc-footer__inner">
-    <span>Esc UI · 一套给小工具的设计语言 · <span class="esc-mono">--esc-hue</span> 是唯一的调色旋钮</span>
-    <span class="esc-mono esc-t-2xs">v1.0.0 · MIT · <span data-token="--esc-hue">325</span></span>
+    <span class="esc-footer__meta">
+      <span>Esc UI · 一套给小工具的设计语言</span>
+      <span class="esc-footer__sep">·</span>
+      <span class="esc-mono">--esc-hue <span data-token="--esc-hue">325</span></span>
+    </span>
+    <nav class="esc-footer__links" aria-label="页脚链接">
+      <a class="esc-footer__link" href="./components.html">组件</a>
+      <a class="esc-footer__link" href="./examples/json-tool.html">示例</a>
+      <a class="esc-footer__link" href="../CONTRIBUTING.md">提交规范</a>
+      <a class="esc-footer__link" href="../docs/sizing.md">尺寸约定</a>
+    </nav>
+  </div>
+  <div class="esc-footer__legal">
+    <span>© 2026 Esc UI contributors</span>
+    <span class="esc-footer__sep">·</span>
+    <span>MIT</span>
   </div>
 </footer>
 <script src="../dist/icons.js"></script>
