@@ -60,7 +60,8 @@
      主体：左参数 / 右结果。窄屏自动变上下（.esc-split 的断点）。
      ================================================================ -->
 <main class="esc-app__main">
-  <div class="esc-split" style="--esc-split-aside: 20rem">
+  <!-- 尺寸全部走 token：参数列 21rem、结果区高度跟视口，不要写 inline 尺寸（见 docs/sizing.md） -->
+  <div class="esc-split">
 
     <aside class="esc-stack">
       <section class="esc-card">
@@ -110,7 +111,7 @@
       </section>
     </aside>
 
-    <section class="esc-pane esc-pane--fill" style="--esc-pane-h: 26rem">
+    <section class="esc-pane esc-pane--fill">
       <div class="esc-pane__head">
         <span class="esc-pane__title"><svg class="esc-i esc-i--sm"><use href="#i-terminal"></use></svg>结果</span>
         <span class="esc-push"></span>
