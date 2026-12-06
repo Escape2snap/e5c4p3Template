@@ -35,12 +35,14 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 | `.esc-card__head` / `__body` / `__foot` | | 头/底用虚线分隔；`__head--plain` 去掉虚线 |
 | `.esc-well` | well | 内凹容器（代码、读数、drop）；`--flush` `--scroll` |
 | `.esc-pane` | surface | 独立滚动的工作区：`__head` `__body` `__foot`；`--fill` 撑满 `--esc-workspace-h`（不要写死高度） |
+| `.esc-stage` | well | 画布（canvas / img 的容器）：`--dots` 空画布点阵、`--plain` 无纹理；默认 `flex:1` 撑满父级，独立使用时才设 `--esc-stage-h`（默认 17rem） |
+| `.esc-texture--dots` / `--hatch` / `--grid` | | 纯纹理工具类：空画布 / 空态 / 对齐参考（见 foundations） |
 | `.esc-scope` | | 主题小岛（`data-theme` + `.esc-scope`） |
 | `.esc-title` | | 带 3px 色相条的小标题；`--sm` `--bare` `--sub` |
 | `.esc-eyebrow` | | 12px 大写微标签（区块上方） |
 | `.esc-divider` | | 虚线分隔；`--solid` `--accent` `--vertical` |
 | `.esc-sep` | | 「—— 标签 ——」式分隔 |
-| `.esc-empty` | | 空状态：`__icon` `__title` `__desc` |
+| `.esc-empty` | | 空状态：`__icon` `__title` `__desc`；自带斜纹，`--plain` 去掉（放进画布时用） |
 | `.esc-acc` | | `<details>` 折叠块：`summary` + `.esc-acc__body` |
 
 ## 按钮
@@ -183,7 +185,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 
 | 组件 | 说明 |
 |---|---|
-| `.esc-stat` | 标签 / 大数字 / 脚注；`__label` `__value` `__unit` `__foot` |
+| `.esc-stat` | 标签 / 大数字 / 脚注；`__label` `__value` `__unit` `__foot`；`--inline` 紧凑页头指标条 |
 | `.esc-readout` | 结果的等宽大读数；`--lg` `--sm` `--accent` |
 | `.esc-code` | 代码块：`__head`（文件名 + 复制）+ `__pre` |
 | `.esc-copy` | 复制按钮（`.is-done` 切 √），配 `data-esc-copy` |

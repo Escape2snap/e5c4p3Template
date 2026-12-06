@@ -24,6 +24,8 @@
 11. **不逐页改尺寸**：页宽、参数列、结果区高度全部走 token（见 `docs/sizing.md`）。
     `.esc-split` 不给 `--esc-split-aside`、`.esc-pane--fill` 不给 `--esc-pane-h`，需要变就改全局 token；
     状态栏只放状态，且必须单行。
+12. **纹理只有两种**：空画布用 `.esc-stage--dots`（点阵），空态卡用 `.esc-empty`（自带斜纹），
+    间距与浓度走 `--esc-texture-*`。不要自己写 18px / 7px 的渐变，也不要把两种纹理叠在同一区域。
 
 ## 新页面骨架
 

@@ -25,6 +25,9 @@
 三个约定：**参数永远在左**、**结果永远在右且可复制**、**状态栏永远在底部**。
 窄屏（<64rem）`.esc-split` 自动变上下。
 
+顶栏只放三样东西：**品牌、导航、全局动作**（色相 / 亮暗）。技术栈徽章、构建时间、备案号
+都不该进顶栏或状态栏 —— 那是 `.esc-footer` 的位置。
+
 ## 2. 参数卡
 
 ```html
@@ -67,6 +70,7 @@
 | 状态 | 用什么 |
 |---|---|
 | 空 | `.esc-empty`（图标 + 一句话 + 一个动作） |
+| 空画布 | `.esc-stage--dots`（点阵）；内容来了换成 `.esc-stage--plain` |
 | 错 | `.esc-alert--danger` + 具体行号/字段；表单错误用 `.esc-field.is-invalid` |
 | 忙 | 按钮 `.is-busy`、`.esc-spinner`、`.esc-progress--indeterminate`、`.esc-skeleton` |
 | 成 | `Esc.toast({kind:"ok"})` + 状态栏 `.esc-dot--ok` |

@@ -65,6 +65,30 @@
 `--esc-shadow-1`（卡片）/ `--esc-shadow-2`（hover 上浮）/ `--esc-shadow-3`（浮层）。
 阴影颜色也由色相着色：`--esc-sh-a` / `--esc-sh-b`。**只有浮层用 shadow-3**。
 
+### 纹理
+
+只有两种纹理，各有一个职责，**不能叠在同一个区域**：
+
+| 纹理 | class | 用在哪 |
+|---|---|---|
+| 点阵 | `.esc-texture--dots`（`.esc-stage--dots` 内置） | **空画布**：内容即将出现在这里 |
+| 斜纹 | `.esc-texture--hatch`（`.esc-empty` 内置） | **空态卡**：需要一句话和一个动作 |
+| 网格 | `.esc-texture--grid` | 对齐参考 / 标尺，少用 |
+
+| token | 值 | 说明 |
+|---|---|---|
+| `--esc-texture-gap` | 16px | 点阵间距、网格格距 |
+| `--esc-texture-dot` | 1px | 点的半径 |
+| `--esc-texture-line` | 1px | 网格线宽、斜纹线宽 |
+| `--esc-hatch-gap` | 8px | 斜纹周期 |
+| `--esc-texture-ink` | `fg 10%` | 纹理浓度（明暗自动跟随） |
+
+规则：
+
+1. 纹理只表示「**这里还没有内容**」，内容出现后必须消失（`.esc-stage--plain`，或让 canvas / img 铺满）。
+2. **空画布 ≠ 空态卡**：点阵是「会来东西」，斜纹是「需要你操作」。
+3. 不要自己写 `background-size: 18px`、`repeating-linear-gradient(… 7px 8px)` 这类数值 —— 间距走 token。
+
 ## 2. 字体
 
 | token | 值 |
