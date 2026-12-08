@@ -8,6 +8,7 @@
 3. `docs/patterns.md`（页面骨架、参数区、结果区怎么写）
 4. `docs/sizing.md`（页宽、参数列、结果区高度——尺寸只走 token）
 5. `docs/content.md`（单位、数字格式、状态文案、图标语义）
+6. `docs/notifications.md`（toast / 通知中心 / alert / 对话框怎么选）
 
 ## 硬规则
 
@@ -29,8 +30,10 @@
 12. **纹理只有两种**：空画布用 `.esc-stage--dots`（点阵），空态卡用 `.esc-empty`（自带斜纹），
     间距与浓度走 `--esc-texture-*`。不要自己写 18px / 7px 的渐变，也不要把两种纹理叠在同一区域。
 13. **数字与状态照 `docs/content.md` 写**：体积只用 KB/MB（不用 MiB）、时长 `< 1s` 用 ms 否则 s、
-     范围用 `–`、千分位；状态四态固定（就绪 / 处理中 / 完成 / 失败），换状态必须换文案；
-     一屏只允许一个 `.esc-btn--primary`，主操作带 `<kbd>⌘↵</kbd>`。
+    范围用 `–`、千分位；状态四态固定（就绪 / 处理中 / 完成 / 失败），换状态必须换文案；
+    一屏只允许一个 `.esc-btn--primary`，主操作带 `<kbd>⌘↵</kbd>`。
+14. **一件事只走一个通知通道**：成功用 `Esc.toast`（自动消失）、后台结果用 `Esc.notify`、
+     需要解释用 `.esc-alert`、需要决定用 `.esc-dialog`；失败时状态栏给一句原因即可，不要三连。
 
 ## 新页面骨架
 
@@ -61,6 +64,7 @@
 - [ ] `npm run check` 通过
 - [ ] 和同一系列的另一页并排看，顶栏 / 状态栏 / 参数列宽度一致
 - [ ] 数字单位 / 时长 / 千分位符合 `docs/content.md`，一屏只有一个 primary
+- [ ] 同一件事没有同时出现在 toast 与 alert/状态栏
 - [ ] 改了 `src/` 就 `npm run build`，并把 `dist/` 一起提交
 
 ## 提交

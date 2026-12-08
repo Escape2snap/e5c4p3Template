@@ -169,6 +169,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 | `.esc-pop` + `[data-esc-pop-trigger]` + `.esc-pop__panel` | 弹层；点外部 / Esc 关闭；`--start` `--up` `--center` 定方向；`--esc-pop-w` 控宽 |
 | `dialog.esc-dialog` | 原生对话框；`__head` `__body` `__foot`；`--sm` `--lg` `--sheet`；点遮罩关闭 |
 | `.esc-toasts` | toast 容器（由 `Esc.toast()` 自动创建） |
+| `.esc-notify` | 通知中心：铃铛 + `__badge` 未读数 + `__panel`（`__head` / `__list` / `__item`（`is-unread`）/ `__empty`）；`Esc.notify()` 写入 |
 | `[data-tip="…"]` | 纯 CSS tooltip；`data-tip-pos="bottom\|start"` |
 
 ## 反馈
@@ -228,6 +229,7 @@ Esc.setHue(180);  Esc.getHue();  Esc.resetHue();
 Esc.setTheme("dark");  Esc.toggleTheme();  Esc.cycleTheme();  Esc.resolvedTheme();
 Esc.setDensity("compact");
 Esc.toast({ title: "已保存", body: "3 个文件", kind: "ok", timeout: 2000 });
+Esc.notify({ title: "12 页已导出", body: "output/banner-*.png" });   // 无通知中心时退化为 toast
 await Esc.copy("文本");
 Esc.openDialog("#confirm");  Esc.closeDialog();
 Esc.init(document);            // 给动态插入的 DOM 补初始化
