@@ -723,6 +723,29 @@
     <button class="esc-btn esc-btn--danger" type="button" data-esc-dialog-close onclick="window.Esc.toast({title:'队列已清空', kind:'info'})">清空</button>
   </div>
 </dialog>
+<div class="demo demo--stack">
+  <span class="demo__label">通知：toast（右下角，最多 3 条，重复合并 ×N）／ 通知中心（未读数字 + 圆点）</span>
+  <div class="esc-row" style="gap:var(--esc-sp-3); flex-wrap:wrap">
+    <button class="esc-btn esc-btn--sm" type="button" onclick="window.Esc.toast({title:'已复制', body:'#8B5CC7', kind:'ok'})">成功 · 1.8s</button>
+    <button class="esc-btn esc-btn--sm" type="button" onclick="window.Esc.toast({title:'已保存到本地', body:'3 个文件 · 248 KB', kind:'info'})">一般 · 4.2s</button>
+    <button class="esc-btn esc-btn--sm" type="button" onclick="window.Esc.toast({title:'体积偏大', body:'banner.png 2.4 MB', kind:'warn'})">警告 · 5s</button>
+    <button class="esc-btn esc-btn--sm" type="button" onclick="window.Esc.toast({title:'渲染失败', body:'加密 PDF，无法解析', kind:'danger'})">错误 · 6.5s</button>
+    <button class="esc-btn esc-btn--sm" type="button" onclick="window.Esc.toast({title:'已删除 3 页', body:'output/scan.pdf', kind:'accent', timeout:8000, action:{label:'撤销', onClick:function(){window.Esc.toast({title:'已撤销', kind:'ok'})}}})">带动作</button>
+  </div>
+  <div class="esc-pop esc-notify" data-esc-pop style="display:inline-flex">
+    <button class="esc-btn esc-btn--soft esc-btn--sm esc-notify__trigger" type="button" data-esc-pop-trigger aria-expanded="false" aria-label="通知">
+      <svg class="esc-i esc-i--sm"><use href="#i-bell"></use></svg>通知<span class="esc-notify__badge" data-esc-notify-badge>1</span>
+    </button>
+    <div class="esc-pop__panel esc-notify__panel">
+      <div class="esc-notify__head">通知 <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-notify-read-all>全部已读</button></div>
+      <ul class="esc-list esc-notify__list" data-esc-notify-list>
+        <li class="esc-notify__item is-unread" tabindex="0"><span class="esc-notify__dot"></span><span class="esc-notify__text"><span class="esc-notify__title">12 页已导出</span><span class="esc-notify__body">output/banner-001…012.png · 4.2 MB</span></span><span class="esc-notify__time">15:42</span></li>
+        <li class="esc-notify__item" tabindex="0"><span class="esc-notify__dot"></span><span class="esc-notify__text"><span class="esc-notify__title">已切换到 300 DPI</span></span><span class="esc-notify__time">15:38</span></li>
+      </ul>
+      <div class="esc-empty esc-notify__empty" data-esc-notify-empty hidden><span class="esc-empty__title">还没有通知</span></div>
+    </div>
+  </div>
+</div>
 </section>
 <section class="doc-section doc-anchor" id="s-09">
   <div class="esc-section__head">

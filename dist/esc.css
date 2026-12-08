@@ -3251,6 +3251,59 @@
     margin-inline-end: -0.15rem;
   }
   .esc-toast__close:hover { background: var(--esc-surface-2); color: var(--esc-fg); }
+  /* merge counter: the 3rd identical toast bumps this instead of stacking */
+  .esc-toast__count {
+    display: inline-block;
+    margin-inline-start: 0.4em;
+    vertical-align: 0.05em;
+    padding: 0 0.35em;
+    border-radius: var(--esc-r-xs);
+    background: var(--esc-surface-2);
+    color: var(--esc-fg-2);
+    font-family: var(--esc-font-mono);
+    font-size: var(--esc-fs-2xs);
+    line-height: 1.6;
+  }
+  /* one optional action, always the last thing before the close button */
+  .esc-toast__action {
+    grid-column: 2 / -1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    margin-block-start: var(--esc-sp-1);
+    padding: 0.15em 0.55em;
+    border: var(--esc-hair) solid var(--esc-line-strong);
+    border-radius: var(--esc-r-sm);
+    color: var(--esc-fg);
+    font-size: var(--esc-fs-2xs);
+    font-weight: var(--esc-fw-medium);
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease),
+      border-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-toast__action:hover { background: var(--esc-surface-2); border-color: var(--esc-fg-3); }
+  /* time-until-dismiss, drawn from --esc-toast-ttl set by Esc.toast() */
+  .esc-toast__bar {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--_accent);
+    opacity: 0.5;
+    transform-origin: 0 50%;
+    animation: esc-toast-bar linear forwards;
+    animation-duration: var(--esc-toast-ttl, 4200ms);
+  }
+  .esc-toast:hover .esc-toast__bar { animation-play-state: paused; }
+  @keyframes esc-toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  /* a merged repeat flashes once so the user notices it was counted */
+  .esc-toast.is-updated { animation: esc-toast-flash calc(520ms * max(var(--esc-speed), 0.2)) var(--esc-ease) 1; }
+  @keyframes esc-toast-flash {
+    0% { box-shadow: var(--esc-shadow-3), 0 0 0 0 var(--esc-ring); }
+    40% { box-shadow: var(--esc-shadow-3), 0 0 0 4px var(--esc-ring); }
+    100% { box-shadow: var(--esc-shadow-3), 0 0 0 0 transparent; }
+  }
   .esc-toast--ok { --_accent: var(--esc-ok); }
   .esc-toast--warn { --_accent: var(--esc-warn); }
   .esc-toast--danger { --_accent: var(--esc-danger); }
@@ -3273,6 +3326,76 @@
   }
 
   /* tooltip: attribute driven, zero markup ------------------------------ */
+  /* notification center -------------------------------------------------- */
+  /* A bell with an unread count in the navbar, a panel of persistent items.
+     Toast is for “it happened, nothing to do”; this is for “here is the
+     history, come back later”. */
+  .esc-notify { position: relative; display: inline-flex; }
+  .esc-notify__trigger { position: relative; }
+  .esc-notify__badge {
+    position: absolute;
+    inset-block-start: -2px;
+    inset-inline-start: calc(100% - 0.85rem);
+    min-width: 1.05rem;
+    height: 1.05rem;
+    padding-inline: 0.25em;
+    display: grid;
+    place-items: center;
+    border-radius: var(--esc-r-pill);
+    background: var(--esc-accent);
+    color: var(--esc-on-accent);
+    font-family: var(--esc-font-mono);
+    font-size: var(--esc-fs-2xs);
+    line-height: 1;
+    box-shadow: 0 0 0 2px var(--esc-surface);
+    pointer-events: none;
+  }
+  .esc-notify__panel { --esc-pop-w: 22rem; padding: 0; }
+  .esc-notify__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esc-sp-2);
+    padding: var(--esc-sp-2) var(--esc-sp-2) var(--esc-sp-2) var(--esc-sp-3);
+    border-block-end: var(--esc-hair-strong) dashed var(--esc-line);
+    font-size: var(--esc-fs-2xs);
+    font-weight: var(--esc-fw-bold);
+    letter-spacing: var(--esc-ls-caps);
+    text-transform: uppercase;
+    color: var(--esc-fg-3);
+  }
+  .esc-notify__list {
+    max-height: 20rem;
+    overflow: auto;
+    padding: var(--esc-sp-1);
+    gap: 2px;
+  }
+  .esc-notify__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--esc-sp-2);
+    padding: var(--esc-sp-2);
+    border-radius: var(--esc-r-sm);
+    cursor: pointer;
+    transition: background-color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
+  }
+  .esc-notify__item:hover { background: var(--esc-surface-2); }
+  .esc-notify__item.is-unread { background: var(--esc-accent-soft); }
+  .esc-notify__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-block-start: 0.42rem;
+    border-radius: 50%;
+    background: var(--esc-line-strong);
+  }
+  .esc-notify__item.is-unread .esc-notify__dot { background: var(--esc-accent); }
+  .esc-notify__text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+  .esc-notify__title { font-size: var(--esc-fs-sm); font-weight: var(--esc-fw-medium); color: var(--esc-fg); }
+  .esc-notify__body { font-size: var(--esc-fs-xs); color: var(--esc-fg-3); line-height: var(--esc-lh-snug); }
+  .esc-notify__time { font-family: var(--esc-font-mono); font-size: var(--esc-fs-2xs); color: var(--esc-fg-3); white-space: nowrap; }
+  .esc-notify__empty { border: 0; padding: var(--esc-sp-6) var(--esc-sp-3); background-image: none; }
   [data-tip] { position: relative; }
   [data-tip]::after {
     content: attr(data-tip);

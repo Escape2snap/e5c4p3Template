@@ -172,6 +172,9 @@ export function closeDialog(target) {
 
 /* -- toast --------------------------------------------------------------- */
 const TOAST_ICON = { ok: "check-circle", warn: "alert", danger: "x-circle", info: "info", accent: "info" };
+/* 时长五档：成功最短（不需要读），致命错误最长（需要读完） */
+const TOAST_TTL = { ok: 1800, info: 4200, accent: 4200, warn: 5000, danger: 6500 };
+const TOAST_MAX = 3;
 function toastStack() {
   let el = document.querySelector(".esc-toasts");
   if (!el) {
@@ -184,30 +187,120 @@ function toastStack() {
   }
   return el;
 }
+function dismissToast(el) {
+  if (!el.isConnected || el.classList.contains("is-leaving")) return;
+  window.clearTimeout(el._escToastTimer);
+  el.classList.add("is-leaving");
+  el.addEventListener("animationend", () => el.remove(), { once: true });
+  window.setTimeout(() => el.remove(), 600);
+}
+function armToast(el) {
+  const ttl = Number(el.dataset.escToastTtl || 0);
+  window.clearTimeout(el._escToastTimer);
+  if (ttl > 0) el._escToastTimer = window.setTimeout(() => dismissToast(el), ttl);
+}
+function restartToastBar(el) {
+  const bar = el.querySelector(".esc-toast__bar");
+  if (!bar) return;
+  bar.style.animation = "none";
+  void bar.offsetWidth;
+  bar.style.animation = "";
+}
 export function toast(options = {}) {
   const opts = typeof options === "string" ? { title: options } : options;
-  const { title = "", body = "", kind = "accent", timeout = 4200 } = opts;
+  const { title = "", body = "", kind = "accent", key, action } = opts;
+  const ttl = opts.timeout ?? TOAST_TTL[kind] ?? 4200;
+  const stack = toastStack();
+
+  /* 同一条通知重复触发时合并成 ×N，而不是刷屏 */
+  const dedupe = key ?? `${kind}|${title}|${body}`;
+  const existing = [...stack.children].find(
+    (el) => el.dataset.escToastKey === dedupe && !el.classList.contains("is-leaving"),
+  );
+  if (existing) {
+    const n = Number(existing.dataset.escToastCount || "1") + 1;
+    existing.dataset.escToastCount = String(n);
+    let counter = existing.querySelector(".esc-toast__count");
+    if (!counter) {
+      counter = document.createElement("span");
+      counter.className = "esc-toast__count";
+      existing.querySelector(".esc-toast__title")?.append(counter);
+    }
+    counter.textContent = `×${n}`;
+    restartToastBar(existing);
+    armToast(existing);
+    existing.classList.remove("is-updated");
+    void existing.offsetWidth;
+    existing.classList.add("is-updated");
+    return existing;
+  }
+
+  /* 最多 3 条，超出先淘汰最旧的一条 */
+  const live = [...stack.children].filter((el) => !el.classList.contains("is-leaving"));
+  if (live.length >= TOAST_MAX) dismissToast(live[0]);
+
   const el = document.createElement("div");
   el.className = `esc-toast${kind && kind !== "accent" ? ` esc-toast--${kind}` : ""}`;
-  el.setAttribute("role", "status");
+  el.dataset.escToastKey = dedupe;
+  el.dataset.escToastTtl = String(ttl);
+  el.setAttribute("role", kind === "danger" ? "alert" : "status");
+  if (ttl > 0) el.style.setProperty("--esc-toast-ttl", `${ttl}ms`);
   el.innerHTML = `<span class="esc-toast__icon"><svg class="esc-i"><use href="#i-${TOAST_ICON[kind] || "info"}"></use></svg></span>`
     + `<span class="esc-toast__text">${title ? `<span class="esc-toast__title">${title}</span>` : ""}${body ? `<span class="esc-toast__body">${body}</span>` : ""}</span>`
-    + `<button class="esc-toast__close" type="button" aria-label="关闭"><svg class="esc-i esc-i--sm"><use href="#i-x"></use></svg></button>`;
-  const stack = toastStack();
+    + `<button class="esc-toast__close" type="button" aria-label="关闭"><svg class="esc-i esc-i--sm"><use href="#i-x"></use></svg></button>`
+    + (action ? `<button class="esc-toast__action" type="button"></button>` : "")
+    + (ttl > 0 ? `<span class="esc-toast__bar" aria-hidden="true"></span>` : "");
+  if (action) {
+    const btn = el.querySelector(".esc-toast__action");
+    btn.textContent = action.label || "查看";
+    btn.addEventListener("click", () => {
+      action.onClick?.();
+      dismissToast(el);
+    });
+  }
   stack.append(el);
-  let timer = 0;
-  const dismiss = () => {
-    if (!el.isConnected || el.classList.contains("is-leaving")) return;
-    el.classList.add("is-leaving");
-    el.addEventListener("animationend", () => el.remove(), { once: true });
-    window.setTimeout(() => el.remove(), 600);
-  };
-  const arm = () => { if (timeout > 0) timer = window.setTimeout(dismiss, timeout); };
-  el.querySelector(".esc-toast__close")?.addEventListener("click", dismiss);
-  el.addEventListener("mouseenter", () => window.clearTimeout(timer));
-  el.addEventListener("mouseleave", arm);
-  arm();
+  el.querySelector(".esc-toast__close")?.addEventListener("click", () => dismissToast(el));
+  el.addEventListener("mouseenter", () => window.clearTimeout(el._escToastTimer));
+  el.addEventListener("mouseleave", () => armToast(el));
+  armToast(el);
   return el;
+}
+
+/* -- notification center ------------------------------------------------- */
+function syncNotifyBadge() {
+  const list = document.querySelector("[data-esc-notify-list]");
+  const badge = document.querySelector("[data-esc-notify-badge]");
+  if (!list) return;
+  const unread = list.querySelectorAll(".esc-notify__item.is-unread").length;
+  if (badge) {
+    badge.textContent = unread > 9 ? "9+" : String(unread);
+    badge.hidden = unread === 0;
+  }
+  document.querySelectorAll("[data-esc-notify-empty]").forEach((el) => {
+    el.hidden = list.children.length > 0;
+  });
+}
+/* 持久通知：进通知中心；没有通知中心时退化为 toast */
+export function notify(options = {}) {
+  const opts = typeof options === "string" ? { title: options } : options;
+  const { title = "", body = "", kind = "info", time } = opts;
+  const list = document.querySelector("[data-esc-notify-list]");
+  if (!list) return toast({ title, body, kind });
+  const li = document.createElement("li");
+  li.className = "esc-notify__item is-unread";
+  li.tabIndex = 0;
+  li.innerHTML = `<span class="esc-notify__dot"></span>`
+    + `<span class="esc-notify__text"><span class="esc-notify__title"></span>${body ? '<span class="esc-notify__body"></span>' : ""}</span>`
+    + `<span class="esc-notify__time"></span>`;
+  li.querySelector(".esc-notify__title").textContent = title;
+  if (body) li.querySelector(".esc-notify__body").textContent = body;
+  li.querySelector(".esc-notify__time").textContent = time
+    || new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false });
+  list.prepend(li);
+  while (list.children.length > 20) list.lastElementChild.remove();
+  syncNotifyBadge();
+  emit("esc:notify", { el: li, title, body, kind });
+  return li;
 }
 
 /* -- clipboard ----------------------------------------------------------- */
@@ -309,6 +402,19 @@ document.addEventListener("click", (event) => {
     const targetSel = dismissBtn.dataset.escDismiss;
     const target = targetSel ? document.querySelector(targetSel) : dismissBtn.closest(".esc-alert, .esc-toast, [data-dismissible]");
     target?.remove();
+    return;
+  }
+
+  const readAll = t.closest("[data-esc-notify-read-all]");
+  if (readAll) {
+    document.querySelectorAll(".esc-notify__item.is-unread").forEach((el) => el.classList.remove("is-unread"));
+    syncNotifyBadge();
+    return;
+  }
+  const notifyItem = t.closest(".esc-notify__item");
+  if (notifyItem) {
+    notifyItem.classList.remove("is-unread");
+    syncNotifyBadge();
     return;
   }
 
@@ -433,6 +539,7 @@ function paintAllRanges(scope = document) {
 export function init(scope = document) {
   syncThemeUI();
   syncHueUI();
+  syncNotifyBadge();
   paintAllRanges(scope);
   scope.querySelectorAll("[data-esc-rise-group]").forEach((group) => {
     [...group.children].forEach((child, i) => {
@@ -482,7 +589,7 @@ export const Esc = {
   getTheme, setTheme, toggleTheme, cycleTheme, resolvedTheme,
   getHue, setHue, resetHue,
   getDensity, setDensity,
-  toast, copy, openDialog, closeDialog, init,
+  toast, notify, copy, openDialog, closeDialog, init,
   version: "1.0.0",
 };
 
