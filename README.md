@@ -63,6 +63,7 @@ docs/            规范文档（基础 / 组件 / 配方）+ 截图
 docs/sizing.md   页面尺寸约定（壳层几何、四条硬规则、自检）
 docs/content.md  文案与数字约定（单位、状态、按钮层级、图标语义）
 docs/notifications.md  通知约定（通道选择、toast 时长与去重、通知中心）
+docs/commits.md  分支命名、签名提交、提交后检查与 PR 合并
 scripts/         build / serve / shot / check-contrast
 CONTRIBUTING.md  提交信息规范（Conventional Commits）
 ```
@@ -146,8 +147,8 @@ npm run serve      # http://localhost:4173/showcase/
 npm run shot -- <url> <out.png> [w] [h]
 ```
 
-提交信息遵循 [CONTRIBUTING.md](CONTRIBUTING.md) 里的 Conventional Commits 约定
-（`feat` / `fix` / `docs` / `chore` / `test` …），改了 `src/` 记得一起提交重新生成的 `dist/`。
+提交前请阅读[提交与 PR 合并规范](docs/commits.md)和[提交信息规范](CONTRIBUTING.md)。
+每次提交都要签名并验签，PR 只用 **Create a merge commit**。改了 `src/` 记得一起提交重新生成的 `dist/`。
 
 ## 无障碍
 

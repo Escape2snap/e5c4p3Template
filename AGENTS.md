@@ -69,8 +69,12 @@
 
 ## 提交
 
-信息格式见 [`CONTRIBUTING.md`](CONTRIBUTING.md)（Conventional Commits：`feat` / `fix` / `docs` / `chore` / `test` …）。
-一条提交只做一件事；修 bug 的标题写「修了什么」，body 写**为什么**（可复现的现象 + 原因）。
+提交或合并前先读 [提交与 PR 合并规范](docs/commits.md) 和 [提交信息规范](CONTRIBUTING.md)。
+
+- 从 `main` 创建 `feat/`、`fix/`、`docs/` 等独立分支，不直接向 `main` 推送。
+- 一条提交只做一件事，标题用 `feat:`、`fix:`、`feat(slider):` 等前缀；修复类正文写明现象、原因和改法。
+- 每次用 `git commit -S` 签名，立即执行 `git verify-commit HEAD`、`git show --stat --oneline HEAD`、`git show --check HEAD` 和 `git status --short --branch`。异常时停止推送。
+- PR 只允许 **Create a merge commit**（`gh pr merge --merge`），禁止 Squash 和 Rebase 合并。
 
 ## 已经踩过的坑（别再踩）
 
