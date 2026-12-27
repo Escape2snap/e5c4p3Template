@@ -368,9 +368,16 @@
   [data-tip-pos="bottom"]::after {
     inset-block-end: auto;
     inset-block-start: calc(100% + 0.45rem);
-    translate: -50% -0.25rem;
+    translate: var(--_tip-x, -50%) calc(-1 * var(--esc-sp-1));
   }
-  [data-tip-pos="bottom"]:hover::after, [data-tip-pos="bottom"]:focus-visible::after { translate: -50% 0; }
+  [data-tip-pos="bottom"]:hover::after, [data-tip-pos="bottom"]:focus-visible::after {
+    translate: var(--_tip-x, -50%) 0;
+  }
+  /* Keep the last action’s tooltip inside the navbar, even when transparent. */
+  .esc-navbar__actions > [data-tip-pos="bottom"]:last-child::after {
+    inset-inline: auto 0;
+    --_tip-x: 0%;
+  }
   [data-tip-pos="start"]::after {
     inset-block-end: auto;
     inset-block-start: 50%;

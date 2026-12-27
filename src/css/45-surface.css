@@ -283,12 +283,13 @@
   .esc-glow::before {
     content: "";
     position: absolute;
-    inset: -30% -10% auto -10%;
+    /* Widen the gradient, not the box: the transparent edges still affect scroll width. */
+    inset: -30% 0 auto;
     height: 24rem;
     z-index: -1;
     pointer-events: none;
     background: radial-gradient(
-      60% 100% at 50% 0%,
+      70% 100% at 50% 0%,
       var(--esc-accent-line),
       transparent 70%
     );
