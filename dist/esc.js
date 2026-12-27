@@ -46,9 +46,8 @@ export function cycleTheme() {
 /* -- hue ----------------------------------------------------------------- */
 export function getHue() {
   const inline = root.style.getPropertyValue("--esc-hue").trim();
-  if (inline) return Number.parseInt(inline, 10) || DEFAULT_HUE;
-  const computed = getComputedStyle(root).getPropertyValue("--esc-hue").trim();
-  return Number.parseInt(computed, 10) || DEFAULT_HUE;
+  const hue = Number.parseInt(inline || getComputedStyle(root).getPropertyValue("--esc-hue"), 10);
+  return Number.isFinite(hue) ? hue : DEFAULT_HUE;
 }
 export function setHue(v, { persist = true } = {}) {
   const h = ((Math.round(Number(v)) % 360) + 360) % 360;
@@ -558,12 +557,14 @@ export function init(scope = document) {
 
 /* restore --------------------------------------------------------------- */
 function restore() {
-  const storedTheme = read(KEY.theme);
-  if (storedTheme && THEMES.includes(storedTheme)) root.dataset.theme = storedTheme;
-  const storedHue = read(KEY.hue);
-  if (storedHue) root.style.setProperty("--esc-hue", storedHue);
-  const storedDensity = read(KEY.density);
-  if (storedDensity) root.dataset.density = storedDensity;
+  // Match boot.js even when this module is loaded on its own. Never persist URL overrides.
+  const q = new URLSearchParams(location.search);
+  const theme = q.get("theme") || read(KEY.theme);
+  const hue = Number.parseInt(q.get("hue") || read(KEY.hue), 10);
+  const density = q.get("density") || read(KEY.density);
+  if (THEMES.includes(theme)) root.dataset.theme = theme;
+  if (Number.isFinite(hue)) root.style.setProperty("--esc-hue", String(hue));
+  if (density) root.dataset.density = density;
 }
 
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {

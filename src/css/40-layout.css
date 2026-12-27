@@ -142,7 +142,7 @@
   .esc-grid {
     display: grid;
     gap: var(--esc-gap, var(--esc-sp-4));
-    grid-template-columns: repeat(auto-fill, minmax(var(--esc-min, 15rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--esc-min, 15rem)), 1fr));
     align-items: start;
   }
   .esc-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

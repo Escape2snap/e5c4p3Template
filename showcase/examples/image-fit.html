@@ -100,11 +100,11 @@
               </div>
             </div>
             <div class="esc-slider"><div class="esc-slider__head"><span class="esc-slider__label">质量</span><span class="esc-slider__value" id="q-val" data-esc-value>82%</span></div>
-              <input type="range" id="q" min="40" max="100" value="82" aria-label="质量"></div>
+              <input type="range" id="q" min="40" max="100" value="82" data-esc-unit="%" aria-label="质量"></div>
             <div class="esc-field"><label class="esc-field__label" for="fmt">导出格式</label>
               <div class="esc-select"><select id="fmt"><option value="webp" selected>WebP</option><option value="avif">AVIF</option><option value="jpg">JPEG</option><option value="png">PNG</option></select></div>
             </div>
-            <label class="esc-switch"><input type="checkbox" id="up" role="switch"><span class="esc-switch__track"></span>允许放大到 1600px</label>
+            <label class="esc-switch"><input type="checkbox" id="up" role="switch"><span class="esc-switch__track"></span>允许放大到 <span class="esc-mono">1,600 px</span></label>
           </div>
         </section>
       </div>
@@ -145,8 +145,7 @@
 </main>
 <footer class="esc-statusbar">
   <span class="esc-statusbar__item"><span class="esc-dot esc-dot--accent"></span>实时计算</span>
-  <span class="esc-statusbar__item">webp · avif · jpg · png</span>
-  <span class="esc-statusbar__item esc-statusbar__item--push">Esc UI v1.0</span>
+  <span class="esc-statusbar__item esc-statusbar__item--push">webp · avif · jpg · png</span>
 </footer>
 
 <script type="module">
@@ -160,7 +159,7 @@ function format(n) { return n.toLocaleString("en-US"); }
 function estimate(px, quality, format) {
   const bpp = format === "avif" ? 0.09 : format === "webp" ? 0.13 : format === "png" ? 0.6 : 0.22;
   const bytes = px * bpp * (0.35 + quality / 145);
-  return bytes < 1048576 ? (bytes / 1024).toFixed(0) + " KB" : (bytes / 1048576).toFixed(2) + " MB";
+  return bytes < 1_000_000 ? (bytes / 1000).toFixed(0) + " KB" : (bytes / 1_000_000).toFixed(2) + " MB";
 }
 
 function compute() {
@@ -184,7 +183,6 @@ function compute() {
   $("#crop").textContent = ow < state.w || oh < state.h
     ? "裁掉 " + format(state.w - ow) + "×" + format(state.h - oh) + " px"
     : "无需裁切";
-  $("#q-val").textContent = quality + "%";
   $("#fmt-val").textContent = fmt.toUpperCase();
 }
 
@@ -237,7 +235,7 @@ drop.addEventListener("esc:files", async (e) => {
   const file = e.detail.files[0];
   if (!file) return;
   const name = drop.querySelector("[data-esc-drop-name]");
-  name.textContent = file.name + " · " + (file.size / 1024).toFixed(0) + " KB";
+  name.textContent = file.name + " · " + format(Math.round(file.size / 1000)) + " KB";
   try {
     const bmp = await createImageBitmap(file);
     setSize(bmp.width, bmp.height, true);
