@@ -26,7 +26,7 @@
     </a>
     <div class="esc-navbar__actions">
       <div class="esc-pop" data-esc-pop>
-        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-label="主题色" aria-expanded="false" aria-controls="hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
         <div class="esc-pop__panel" id="hue-pop" style="--esc-pop-w:17rem">
           <div class="esc-hue">
             <div class="esc-hue__head">
@@ -38,11 +38,11 @@
             </div>
             <div class="esc-hue__foot">
               <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
-              <div class="esc-theme" role="group" aria-label="亮暗模式">
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
-              </div>
+                <div class="esc-theme" role="group" aria-label="亮暗模式">
+                  <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-label="浅色" aria-pressed="false"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                  <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-label="深色" aria-pressed="false"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                  <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-label="跟随系统" aria-pressed="false"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+                </div>
             </div>
           </div>
         </div>
@@ -64,7 +64,7 @@
   <div class="esc-split">
 
     <aside class="esc-stack">
-      <section class="esc-card">
+      <form class="esc-card" id="params">
         <div class="esc-card__head"><div class="esc-card__title">参数</div></div>
         <div class="esc-card__body">
 
@@ -83,7 +83,7 @@
               <span class="esc-slider__label">强度</span>
               <span class="esc-slider__value" data-esc-value data-esc-unit="%">42</span>
             </div>
-            <input type="range" min="0" max="100" value="42" aria-label="强度">
+            <input type="range" id="strength" min="0" max="100" value="42" aria-label="强度">
           </div>
 
           <!-- 开关需要 span 承载轨道；原生 input 仍然在 DOM 里，可被键盘操作 -->
@@ -105,10 +105,10 @@
 
         </div>
         <div class="esc-card__foot">
-          <button class="esc-btn esc-btn--ghost" type="button" id="reset"><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>重置</button>
-          <button class="esc-btn esc-btn--primary" type="button" id="run"><svg class="esc-i esc-i--sm"><use href="#i-play"></use></svg>运行</button>
+          <button class="esc-btn esc-btn--ghost" type="reset" id="reset"><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>重置</button>
+          <button class="esc-btn esc-btn--primary" type="submit" id="run"><svg class="esc-i esc-i--sm"><use href="#i-play"></use></svg>运行 <kbd>⌘↵</kbd></button>
         </div>
-      </section>
+      </form>
     </aside>
 
     <section class="esc-pane esc-pane--fill">
@@ -125,7 +125,7 @@
         <div class="esc-grid esc-grid--3">
           <div class="esc-stat"><span class="esc-stat__label">耗时</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="ms">—</span></div>
           <div class="esc-stat"><span class="esc-stat__label">条目</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="count">—</span></div>
-          <div class="esc-stat"><span class="esc-stat__label">状态</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="state">空闲</span></div>
+          <div class="esc-stat"><span class="esc-stat__label">强度</span><span class="esc-stat__value" style="font-size:var(--esc-fs-xl)" id="used-strength">—</span></div>
         </div>
         <div class="esc-divider"></div>
         <div class="esc-empty" id="empty">
@@ -141,9 +141,8 @@
 </main>
 
 <footer class="esc-statusbar">
-  <span class="esc-statusbar__item"><span class="esc-dot esc-dot--ok"></span>就绪</span>
-  <span class="esc-statusbar__item">UTF-8</span>
-  <span class="esc-statusbar__item esc-statusbar__item--push">Esc UI v1.0</span>
+  <span class="esc-statusbar__item" role="status"><span class="esc-dot" id="dot"></span><span id="state">就绪</span></span>
+  <span class="esc-statusbar__item esc-statusbar__item--push">UTF-8</span>
 </footer>
 
 <!-- 4. icons.js 注入 SVG sprite（必须在 body 内、能用 <use> 之前执行都可以） -->
@@ -151,38 +150,53 @@
 <!-- 5. 运行时：主题/hue/浮层/滑块/复制/toast 全在这里；不写 JS 也能用 -->
 <script type="module" src="../dist/esc.js"></script>
 
-<!-- 6. 你自己的 10 行逻辑 -->
+<!-- 6. 你的工具逻辑 -->
 <script type="module">
-import Esc from "../dist/esc.js";
-
 const $ = (s) => document.querySelector(s);
+const params = $("#params");
+const strength = $("#strength");
 const runBtn = $("#run");
 const out = $("#out");
 
-runBtn.addEventListener("click", async () => {
+params.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (runBtn.disabled) return;
   const t0 = performance.now();
-  const strength = Number($("input[type=range]").value);
+  const percent = strength.valueAsNumber;
+  runBtn.disabled = $("#reset").disabled = true;
   runBtn.classList.add("is-busy");
+  $("#dot").className = "esc-dot esc-dot--accent esc-dot--pulse";
+  $("#state").textContent = "正在计算";
   // ↓ 这里换成你的真实逻辑
   await new Promise((r) => setTimeout(r, 550));
   runBtn.classList.remove("is-busy");
+  runBtn.disabled = $("#reset").disabled = false;
 
-  const value = (strength / 100).toFixed(2);
-  out.textContent = value;
-  $("#ms").textContent = (performance.now() - t0).toFixed(0) + " ms";
+  out.textContent = (percent / 100).toFixed(2);
+  const ms = performance.now() - t0;
+  $("#ms").textContent = ms < 1000 ? Math.floor(ms) + " ms" : (ms / 1000).toFixed(2) + " s";
   $("#count").textContent = "1";
-  $("#state").textContent = "完成";
+  $("#used-strength").textContent = percent + "%";
+  $("#dot").className = "esc-dot esc-dot--ok";
+  $("#state").textContent = "已生成 1 条";
   $("#empty").hidden = true;
-  Esc.toast({ title: "完成", body: "输出 " + value, kind: "ok", timeout: 1800 });
 });
 
-$("#reset").addEventListener("click", () => {
-  $("#name").value = "未命名";
-  $("input[type=range]").value = "42";
-  $("input[type=range]").dispatchEvent(new Event("input", { bubbles: true }));
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    event.preventDefault();
+    runBtn.click();
+  }
+});
+
+params.addEventListener("reset", () => {
+  // 原生 reset 事件先于控件还原；下一帧再同步滑块填充和读数。
+  requestAnimationFrame(() => strength.dispatchEvent(new Event("input", { bubbles: true })));
   out.textContent = "—";
   $("#empty").hidden = false;
-  $("#state").textContent = "空闲";
+  $("#dot").className = "esc-dot";
+  $("#state").textContent = "就绪";
+  $("#used-strength").textContent = "—";
   $("#ms").textContent = "—";
   $("#count").textContent = "—";
 });
