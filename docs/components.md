@@ -156,7 +156,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 |---|---|
 | `.esc-navbar` | 顶栏（blur + hairline）；`__inner` `__actions`；`--solid` 去掉模糊 |
 | `.esc-nav` + `.esc-nav__link` | 顶栏导航；当前项 `aria-current="page"` |
-| `.esc-tabs[data-esc-tabs]` | 标签页，滑动指示器，键盘 ← → Home End；`--pill` 变体 |
+| `.esc-tabs[data-esc-tabs]` | 标签页：每个 `tab` 的 `aria-controls` 指向对应 `tabpanel` 的 `id`，面板用 `aria-labelledby` 指回标签。滑动指示器，键盘 ← → Home End；`--pill` 变体 |
 | `.esc-sidenav` | 侧栏导航：`__group` `__link` `__count` |
 | `.esc-crumbs` | 面包屑 |
 | `.esc-pagination` | 分页 |
@@ -193,7 +193,7 @@ JavaScript 只需要切换这些属性，不需要关心样式细节。
 | `.esc-code` | 代码块：`__head`（文件名 + 复制）+ `__pre` |
 | `.esc-copy` | 复制按钮（`.is-done` 切 √），配 `data-esc-copy` |
 | `.esc-swatches` / `.esc-swatch` | 色卡；`__chip`（`--c`）`__label` `__value` |
-| `.esc-drop` | 拖拽区（`data-esc-drop`），拖入触发 `esc:files` |
+| `.esc-drop` | 拖拽区（`data-esc-drop`），拖入或通过内部文件输入框选择时触发 `esc:files` |
 | `.esc-steps` / `--stack` | 步骤条；`.is-done` `.is-current` |
 | `.esc-timeline` | 时间线；`__time` `__title` `__body` |
 | `.esc-spark` | 迷你柱图（`<i style="--h:60%">`） |

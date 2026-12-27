@@ -82,12 +82,8 @@ function boot() {
   });
 
   document.querySelectorAll(".icon-cell").forEach((cell) => {
-    cell.addEventListener("click", async () => {
-      const id = cell.dataset.iconId;
-      if (!id) return;
-      await window.Esc?.copy(`<svg class="esc-i"><use href="#${id}"></use></svg>`);
-      window.Esc?.toast({ title: "已复制", body: id, kind: "ok", timeout: 1500 });
-    });
+    const id = cell.dataset.iconId;
+    if (id) cell.dataset.escCopyText = `<svg class="esc-i"><use href="#${id}"></use></svg>`;
   });
 }
 

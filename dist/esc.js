@@ -50,7 +50,7 @@ export function getHue() {
   return Number.isFinite(hue) ? hue : DEFAULT_HUE;
 }
 export function setHue(v, { persist = true } = {}) {
-  const h = ((Math.round(Number(v)) % 360) + 360) % 360;
+  const h = Math.min(360, Math.max(0, Math.round(Number(v))));
   root.style.setProperty("--esc-hue", String(h));
   if (persist) write(KEY.hue, String(h));
   syncHueUI();
@@ -136,7 +136,19 @@ function closePop(pop) {
   if (!panel) return;
   panel.classList.remove("is-open");
   panel.removeAttribute("data-open");
+  panel.style.removeProperty("translate");
   trigger?.setAttribute("aria-expanded", "false");
+}
+function placePop(pop) {
+  const panel = pop.querySelector(".esc-pop__panel");
+  if (!panel) return;
+  panel.style.removeProperty("translate");
+  const pagePad = Number.parseFloat(getComputedStyle(root).getPropertyValue("--esc-page-pad")) || 16;
+  const rect = panel.getBoundingClientRect();
+  let shift = 0;
+  if (rect.left < pagePad) shift = pagePad - rect.left;
+  if (rect.right + shift > innerWidth - pagePad) shift += innerWidth - pagePad - (rect.right + shift);
+  if (shift) panel.style.translate = String(shift) + "px 0";
 }
 function closeAllPops(except) {
   document.querySelectorAll("[data-esc-pop]").forEach((p) => { if (p !== except) closePop(p); });
@@ -150,6 +162,7 @@ function togglePop(pop) {
   panel.classList.toggle("is-open", open);
   if (open) panel.setAttribute("data-open", ""); else panel.removeAttribute("data-open");
   trigger?.setAttribute("aria-expanded", String(open));
+  if (open) placePop(pop);
 }
 
 /* -- dialogs ------------------------------------------------------------- */
@@ -162,7 +175,8 @@ export function openDialog(target) {
   focusable?.focus({ preventScroll: true });
   return dlg;
 }
-export function closeDialog(target) {
+export function closeDialog(target = document.activeElement?.closest("dialog[open]")
+  ?? Array.from(document.querySelectorAll("dialog[open]")).at(-1)) {
   const dlg = typeof target === "string" ? document.querySelector(target) : target;
   if (!dlg) return;
   if (typeof dlg.close === "function") dlg.close();
@@ -381,12 +395,16 @@ document.addEventListener("click", (event) => {
   const hueReset = t.closest("[data-esc-hue-reset]");
   if (hueReset) { resetHue(); return; }
 
-  const copyBtn = t.closest("[data-esc-copy]");
+  const copyBtn = t.closest("[data-esc-copy], [data-esc-copy-text]");
   if (copyBtn) {
     event.preventDefault();
     const sel = copyBtn.dataset.escCopy;
     const src = sel && sel !== "self" ? document.querySelector(sel) : null;
-    const text = src ? (src.value ?? src.textContent ?? "") : (copyBtn.dataset.escCopyText || "");
+    const text = src ? (src.value ?? src.textContent) : copyBtn.dataset.escCopyText;
+    if (text == null) {
+      toast({ title: "复制失败", body: "没有找到要复制的内容。", kind: "danger" });
+      return;
+    }
     copy(text).then((ok) => {
       if (!ok) { toast({ title: "复制失败", body: "浏览器拒绝了剪贴板访问。", kind: "danger" }); return; }
       copyBtn.classList.add("is-done");
@@ -467,12 +485,23 @@ document.addEventListener("change", (event) => {
   const el = event.target;
   if (!(el instanceof HTMLInputElement)) return;
   if (el.type === "range" && el.hasAttribute("data-esc-hue-input")) setHue(el.value);
+  if (el.type === "file") {
+    const zone = el.closest("[data-esc-drop]");
+    if (zone) emitFiles(zone, [...el.files]);
+  }
 });
 
 document.addEventListener("keydown", (event) => {
   const t = event.target;
   if (!(t instanceof Element)) return;
   if (event.key === "Escape") closeAllPops();
+  const notifyItem = t.closest(".esc-notify__item");
+  if (notifyItem && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    notifyItem.classList.remove("is-unread");
+    syncNotifyBadge();
+    return;
+  }
   const tab = t.closest("[role=tab]");
   if (!tab) return;
   const group = tabsGroup(tab);
@@ -511,12 +540,14 @@ document.addEventListener("drop", (event) => {
   if (!zone) return;
   event.preventDefault();
   zone.classList.remove("is-over");
-  const files = [...(event.dataTransfer?.files || [])];
+  emitFiles(zone, [...(event.dataTransfer?.files || [])]);
+});
+function emitFiles(zone, files) {
   if (!files.length) return;
   const name = zone.querySelector("[data-esc-drop-name]");
   if (name) name.textContent = files.map((f) => f.name).join("、");
   zone.dispatchEvent(new CustomEvent("esc:files", { detail: { files }, bubbles: true }));
-});
+}
 
 /* dialog: click outside closes ------------------------------------------ */
 document.addEventListener("click", (event) => {

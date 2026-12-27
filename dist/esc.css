@@ -248,12 +248,11 @@
 
     --esc-fg: light-dark(oklch(0.27 calc(0.02 * var(--esc-chroma)) var(--esc-hue)), oklch(0.95 calc(0.008 * var(--esc-chroma)) var(--esc-hue)));
     --esc-fg-2: light-dark(oklch(0.46 calc(0.02 * var(--esc-chroma)) var(--esc-hue)), oklch(0.76 calc(0.014 * var(--esc-chroma)) var(--esc-hue)));
-    --esc-fg-3: light-dark(oklch(0.6 calc(0.015 * var(--esc-chroma)) var(--esc-hue)), oklch(0.6 calc(0.016 * var(--esc-chroma)) var(--esc-hue)));
+    --esc-fg-3: light-dark(oklch(0.52 calc(0.015 * var(--esc-chroma)) var(--esc-hue)), oklch(0.65 calc(0.016 * var(--esc-chroma)) var(--esc-hue)));
 
     /* -- 6. accent ---------------------------------------------------------- */
-    /* Light-mode accent sits at L .54 so `on-accent` ink keeps >= 4.5:1 at every
-       hue (green is the worst case); hover / active darken instead of lighten. */
-    --esc-accent: light-dark(oklch(0.54 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue)));
+    /* Leave headroom for out-of-gamut hues when rendered on sRGB displays. */
+    --esc-accent: light-dark(oklch(0.52 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue)));
     --esc-accent-hover: light-dark(oklch(0.49 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.8 calc(0.12 * var(--esc-chroma)) var(--esc-hue)));
     --esc-accent-active: light-dark(oklch(0.45 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.71 calc(0.13 * var(--esc-chroma)) var(--esc-hue)));
     --esc-accent-fg: light-dark(oklch(0.47 calc(0.15 * var(--esc-chroma)) var(--esc-hue)), oklch(0.81 calc(0.12 * var(--esc-chroma)) var(--esc-hue)));
@@ -261,8 +260,8 @@
     --esc-accent-soft: light-dark(oklch(0.94 calc(0.045 * var(--esc-chroma)) var(--esc-hue)), oklch(0.3 calc(0.055 * var(--esc-chroma)) var(--esc-hue)));
     --esc-accent-soft-hover: light-dark(oklch(0.9 calc(0.06 * var(--esc-chroma)) var(--esc-hue)), oklch(0.35 calc(0.07 * var(--esc-chroma)) var(--esc-hue)));
     --esc-accent-soft-fg: light-dark(oklch(0.44 calc(0.13 * var(--esc-chroma)) var(--esc-hue)), oklch(0.88 calc(0.09 * var(--esc-chroma)) var(--esc-hue)));
-    --esc-accent-line: light-dark(oklch(0.54 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.34), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.34));
-    --esc-ring: light-dark(oklch(0.54 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.6), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.6));
+    --esc-accent-line: light-dark(oklch(0.52 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.34), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.34));
+    --esc-ring: light-dark(oklch(0.52 calc(0.15 * var(--esc-chroma)) var(--esc-hue) / 0.6), oklch(0.76 calc(0.13 * var(--esc-chroma)) var(--esc-hue) / 0.6));
     --esc-select: light-dark(oklch(0.9 calc(0.06 * var(--esc-chroma)) var(--esc-hue)), oklch(0.38 calc(0.08 * var(--esc-chroma)) var(--esc-hue)));
 
     /* inverted surface, for tooltips and other overlays that must pop */
@@ -1224,7 +1223,7 @@
     border: 2px solid currentColor;
     border-top-color: transparent;
     color: var(--_fg);
-    animation: esc-spin calc(700ms * max(var(--esc-speed), 0.4)) linear infinite;
+    animation: esc-spin calc(700ms * var(--esc-speed)) linear infinite;
   }
 
   /* button group: joined siblings -------------------------------------- */
@@ -2222,7 +2221,7 @@
   .esc-dot--danger { background: var(--esc-danger); color: var(--esc-danger); }
   .esc-dot--info { background: var(--esc-info); color: var(--esc-info); }
   .esc-dot--accent { background: var(--esc-accent); color: var(--esc-accent); }
-  .esc-dot--pulse { animation: esc-pulse calc(1.6s * max(var(--esc-speed), 0.15)) var(--esc-ease) infinite; }
+  .esc-dot--pulse { animation: esc-pulse calc(1.6s * var(--esc-speed)) var(--esc-ease) infinite; }
   .esc-dot--lg { width: 0.65rem; height: 0.65rem; }
   @keyframes esc-pulse {
     0%, 100% { box-shadow: 0 0 0 2px color-mix(in oklch, currentColor 22%, transparent); }
@@ -2314,7 +2313,7 @@
   .esc-progress--danger .esc-progress__fill { background: var(--esc-danger); }
   .esc-progress--indeterminate .esc-progress__fill {
     width: 35%;
-    animation: esc-indeterminate calc(1.4s * max(var(--esc-speed), 0.4)) var(--esc-ease) infinite;
+    animation: esc-indeterminate calc(1.4s * var(--esc-speed)) var(--esc-ease) infinite;
   }
   @keyframes esc-indeterminate {
     0% { transform: translateX(-110%); }
@@ -2357,7 +2356,7 @@
     border-radius: 50%;
     border: 2px solid var(--esc-line-strong);
     border-top-color: var(--esc-accent);
-    animation: esc-spin calc(720ms * max(var(--esc-speed), 0.35)) linear infinite;
+    animation: esc-spin calc(720ms * var(--esc-speed)) linear infinite;
     flex: none;
   }
   .esc-spinner--sm { width: 0.85rem; height: 0.85rem; border-width: 1.5px; }
@@ -2373,7 +2372,7 @@
     height: 0.35rem;
     border-radius: 50%;
     background: var(--esc-accent);
-    animation: esc-bounce calc(1.1s * max(var(--esc-speed), 0.4)) var(--esc-ease) infinite;
+    animation: esc-bounce calc(1.1s * var(--esc-speed)) var(--esc-ease) infinite;
   }
   .esc-dots > i:nth-child(2) { animation-delay: 0.12s; }
   .esc-dots > i:nth-child(3) { animation-delay: 0.24s; }
@@ -2397,7 +2396,7 @@
     position: absolute;
     inset: 0;
     background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--esc-fg) 7%, transparent), transparent);
-    animation: esc-shimmer calc(1.4s * max(var(--esc-speed), 0.4)) var(--esc-ease) infinite;
+    animation: esc-shimmer calc(1.4s * var(--esc-speed)) var(--esc-ease) infinite;
   }
   @keyframes esc-shimmer {
     0% { transform: translateX(-100%); }
@@ -3128,7 +3127,7 @@
     padding: 0;
     width: min(92vw, var(--esc-dialog-w, 30rem));
     max-height: min(86dvh, 46rem);
-    display: flex;
+    display: none;
     flex-direction: column;
     color: var(--esc-fg);
     background: var(--esc-float);
@@ -3143,7 +3142,7 @@
       overlay calc(var(--esc-t) * var(--esc-speed)) allow-discrete,
       display calc(var(--esc-t) * var(--esc-speed)) allow-discrete;
   }
-  dialog.esc-dialog[open] { opacity: 1; transform: none; }
+  dialog.esc-dialog[open] { display: flex; opacity: 1; transform: none; }
   @starting-style {
     dialog.esc-dialog[open] { opacity: 0; transform: translateY(0.75rem) scale(0.97); }
   }
@@ -3234,9 +3233,9 @@
     color: var(--esc-fg);
     position: relative;
     overflow: hidden;
-    animation: esc-toast-in calc(var(--esc-t-slow) * max(var(--esc-speed), 0.2)) var(--esc-ease-spring) both;
+    animation: esc-toast-in calc(var(--esc-t-slow) * var(--esc-speed)) var(--esc-ease-spring) both;
   }
-  .esc-toast.is-leaving { animation: esc-toast-out calc(var(--esc-t) * max(var(--esc-speed), 0.2)) var(--esc-ease) both; }
+  .esc-toast.is-leaving { animation: esc-toast-out calc(var(--esc-t) * var(--esc-speed)) var(--esc-ease) both; }
   .esc-toast__icon { color: var(--_accent); display: grid; place-items: center; margin-block-start: 0.1rem; }
   .esc-toast__text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
   .esc-toast__title { font-weight: var(--esc-fw-medium); line-height: var(--esc-lh-snug); }
@@ -3299,7 +3298,7 @@
   .esc-toast:hover .esc-toast__bar { animation-play-state: paused; }
   @keyframes esc-toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
   /* a merged repeat flashes once so the user notices it was counted */
-  .esc-toast.is-updated { animation: esc-toast-flash calc(520ms * max(var(--esc-speed), 0.2)) var(--esc-ease) 1; }
+  .esc-toast.is-updated { animation: esc-toast-flash calc(520ms * var(--esc-speed)) var(--esc-ease) 1; }
   @keyframes esc-toast-flash {
     0% { box-shadow: var(--esc-shadow-3), 0 0 0 0 var(--esc-ring); }
     40% { box-shadow: var(--esc-shadow-3), 0 0 0 4px var(--esc-ring); }
@@ -3351,7 +3350,12 @@
     box-shadow: 0 0 0 2px var(--esc-surface);
     pointer-events: none;
   }
-  .esc-notify__panel { --esc-pop-w: 22rem; padding: 0; }
+  .esc-notify__panel {
+    --esc-pop-w: 22rem;
+    min-width: min(var(--esc-pop-w), calc(100vw - var(--esc-page-pad) * 2));
+    max-width: calc(100vw - var(--esc-page-pad) * 2);
+    padding: 0;
+  }
   .esc-notify__head {
     display: flex;
     align-items: center;
@@ -3662,6 +3666,10 @@
       color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
   }
   .esc-drop:hover { border-color: var(--esc-accent-line); color: var(--esc-fg-2); background: var(--esc-accent-soft); }
+  .esc-drop:has(input:focus-visible) {
+    outline: var(--esc-ring-w, var(--esc-hair-strong)) solid var(--esc-ring);
+    outline-offset: var(--esc-sp-1);
+  }
   .esc-drop.is-over {
     border-color: var(--esc-accent);
     border-style: solid;
@@ -3682,7 +3690,7 @@
   }
   .esc-drop.is-over .esc-drop__icon { color: var(--esc-accent-fg); border-color: var(--esc-accent-line); }
   .esc-drop__title { font-size: var(--esc-fs-sm); font-weight: var(--esc-fw-medium); color: var(--esc-fg); }
-  .esc-drop__hint { font-size: var(--esc-fs-2xs); color: var(--esc-fg-3); }
+  .esc-drop__hint { font-size: var(--esc-fs-2xs); color: var(--esc-fg-3); overflow-wrap: anywhere; }
 
   /* steps --------------------------------------------------------------- */
   .esc-steps {
@@ -3922,7 +3930,10 @@
     font-size: var(--esc-fs-2xs);
     color: var(--esc-fg-3);
   }
-  .esc-pane--fill { min-height: var(--esc-pane-h, var(--esc-workspace-h, 26rem)); }
+  .esc-pane--fill {
+    height: var(--esc-pane-h, var(--esc-workspace-h, 26rem));
+    min-height: 0;
+  }
   .esc-pane--plain { background: transparent; border: 0; box-shadow: none; }
 
   /* status bar ----------------------------------------------------------- */
@@ -4238,11 +4249,11 @@
     to { opacity: 1; transform: none; }
   }
   .esc-rise {
-    animation: esc-rise calc(420ms * max(var(--esc-speed), 0.1)) var(--esc-ease-out) both;
+    animation: esc-rise calc(420ms * var(--esc-speed)) var(--esc-ease-out) both;
     animation-delay: calc(var(--esc-i, 0) * 55ms * var(--esc-speed));
   }
-  .esc-fade { animation: esc-fade calc(300ms * max(var(--esc-speed), 0.1)) var(--esc-ease) both; }
-  .esc-flash { animation: esc-flash calc(900ms * max(var(--esc-speed), 0.1)) var(--esc-ease) 1; }
+  .esc-fade { animation: esc-fade calc(300ms * var(--esc-speed)) var(--esc-ease) both; }
+  .esc-flash { animation: esc-flash calc(900ms * var(--esc-speed)) var(--esc-ease) 1; }
   @keyframes esc-flash {
     0% { background-color: var(--esc-accent-soft); }
     100% { background-color: transparent; }

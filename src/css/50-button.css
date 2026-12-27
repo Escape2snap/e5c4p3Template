@@ -167,7 +167,7 @@
     border: 2px solid currentColor;
     border-top-color: transparent;
     color: var(--_fg);
-    animation: esc-spin calc(700ms * max(var(--esc-speed), 0.4)) linear infinite;
+    animation: esc-spin calc(700ms * var(--esc-speed)) linear infinite;
   }
 
   /* button group: joined siblings -------------------------------------- */

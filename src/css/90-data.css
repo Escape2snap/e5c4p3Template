@@ -209,6 +209,10 @@
       color calc(var(--esc-t-fast) * var(--esc-speed)) var(--esc-ease);
   }
   .esc-drop:hover { border-color: var(--esc-accent-line); color: var(--esc-fg-2); background: var(--esc-accent-soft); }
+  .esc-drop:has(input:focus-visible) {
+    outline: var(--esc-ring-w, var(--esc-hair-strong)) solid var(--esc-ring);
+    outline-offset: var(--esc-sp-1);
+  }
   .esc-drop.is-over {
     border-color: var(--esc-accent);
     border-style: solid;
@@ -229,7 +233,7 @@
   }
   .esc-drop.is-over .esc-drop__icon { color: var(--esc-accent-fg); border-color: var(--esc-accent-line); }
   .esc-drop__title { font-size: var(--esc-fs-sm); font-weight: var(--esc-fw-medium); color: var(--esc-fg); }
-  .esc-drop__hint { font-size: var(--esc-fs-2xs); color: var(--esc-fg-3); }
+  .esc-drop__hint { font-size: var(--esc-fs-2xs); color: var(--esc-fg-3); overflow-wrap: anywhere; }
 
   /* steps --------------------------------------------------------------- */
   .esc-steps {
