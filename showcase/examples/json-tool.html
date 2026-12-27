@@ -125,10 +125,8 @@
   </div>
 </main>
 <footer class="esc-statusbar">
-  <span class="esc-statusbar__item"><span class="esc-dot esc-dot--ok esc-dot--pulse"></span>本地处理</span>
-  <span class="esc-statusbar__item">UTF-8</span>
-  <span class="esc-statusbar__item">JSON.parse</span>
-  <span class="esc-statusbar__item esc-statusbar__item--push">Esc UI v1.0</span>
+  <span class="esc-statusbar__item" role="status"><span class="esc-dot" id="status-dot"></span><span id="status-text">就绪</span></span>
+  <span class="esc-statusbar__item esc-statusbar__item--push">本地处理 · UTF-8</span>
 </footer>
 
 <script type="module">
@@ -137,24 +135,24 @@ import Esc from "../../dist/esc.js";
 const $ = (s, r = document) => r.querySelector(s);
 const input = $("#in"), out = $("#out"), errBox = $("#err"), errMsg = $("#err-msg");
 const logBox = $("#log"), stats = { inSize: $("#st-in"), outSize: $("#st-out"), keys: $("#st-keys"), depth: $("#st-depth"), time: $("#st-time") };
-let dirty = false;
 
-function countKeys(v, acc = { n: 0, d: 0 }) {
-  if (v && typeof v === "object") {
-    acc.d += 1;
-    const kids = Array.isArray(v) ? v : Object.keys(v);
-    acc.n += Array.isArray(v) ? 0 : kids.length;
-    for (const k of kids) countKeys(Array.isArray(v) ? v[k] : v[k], acc);
-  }
+// 根容器算第一层。数组增加深度，但索引不算键。
+function countKeys(v, depth = 1, acc = { keys: 0, depth: 0 }) {
+  if (v === null || typeof v !== "object") return acc;
+  acc.depth = Math.max(acc.depth, depth);
+  const array = Array.isArray(v);
+  const children = array ? v : Object.values(v);
+  if (!array) acc.keys += children.length;
+  for (const child of children) countKeys(child, depth + 1, acc);
   return acc;
 }
 
 function bytes(s) { return new Blob([s]).size; }
 
 function human(b) {
-  if (b < 1024) return b + " B";
-  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
-  return (b / 1048576).toFixed(2) + " MB";
+  if (b < 1000) return b + " B";
+  if (b < 1_000_000) return (b / 1000).toFixed(1) + " KB";
+  return (b / 1_000_000).toFixed(2) + " MB";
 }
 
 function log(level, msg) {
@@ -177,18 +175,28 @@ function sortDeep(v) {
   return v;
 }
 
+function clearResult() {
+  out.textContent = "";
+  for (const el of Object.values(stats)) el.textContent = "—";
+  errBox.hidden = true;
+  $("#status-dot").className = "esc-dot";
+  $("#status-text").textContent = "就绪";
+}
+
 function showError(msg) {
+  clearResult();
   errBox.hidden = false;
   errMsg.textContent = msg;
-  out.textContent = "";
+  $("#status-dot").className = "esc-dot esc-dot--danger";
+  $("#status-text").textContent = "JSON 解析失败";
   log("err", msg);
 }
 
-function run({ quiet = false } = {}) {
+function run() {
   const t0 = performance.now();
   errBox.hidden = true;
   const raw = input.value.trim();
-  if (!raw) { out.textContent = ""; log("warn", "输入为空"); return; }
+  if (!raw) { clearResult(); log("warn", "输入为空"); return; }
   let data;
   try {
     data = JSON.parse(raw);
@@ -203,29 +211,32 @@ function run({ quiet = false } = {}) {
   const text = mode === "compact" ? JSON.stringify(value) : JSON.stringify(value, null, indent);
   out.textContent = text;
   const ms = performance.now() - t0;
+  const duration = ms < 1000 ? Math.floor(ms) + " ms" : (ms / 1000).toFixed(2) + " s";
   const c = countKeys(value);
   stats.inSize.textContent = human(bytes(raw));
   stats.outSize.textContent = human(bytes(text));
-  stats.keys.textContent = String(c.n);
-  stats.depth.textContent = String(c.d);
-  stats.time.textContent = ms.toFixed(2) + " ms";
-  dirty = true;
-  log("ok", (mode === "compact" ? "压缩" : "格式化") + "完成 · " + text.length + " 字符 · " + ms.toFixed(2) + " ms");
-  if (!quiet) Esc.toast({ title: mode === "compact" ? "已压缩" : "已格式化", body: human(bytes(text)), kind: "ok", timeout: 1800 });
+  stats.keys.textContent = c.keys.toLocaleString("en-US");
+  stats.depth.textContent = c.depth.toLocaleString("en-US");
+  stats.time.textContent = duration;
+  const result = (mode === "compact" ? "已压缩" : "已格式化") + " " + text.length.toLocaleString("en-US") + " 字符";
+  $("#status-dot").className = "esc-dot esc-dot--ok";
+  $("#status-text").textContent = result;
+  log("ok", result + " · " + duration);
 }
 
 for (const el of document.querySelectorAll("[name=mode],[name=indent],#sort")) {
-  el.addEventListener("change", () => { if (input.value.trim()) run({ quiet: true }); });
+  el.addEventListener("change", run);
 }
 
-$("#run").addEventListener("click", () => run());
+$("#run").addEventListener("click", run);
 $("#clear").addEventListener("click", () => {
-  input.value = ""; out.textContent = ""; errBox.hidden = true;
+  input.value = "";
+  clearResult();
   log("info", "已清空");
 });
 $("#sample").addEventListener("click", () => {
   input.value = JSON.stringify({ project: "esc-ui", version: "1.0.0", hue: 325, tags: ["design", "tools", "oklch"], author: { name: "esc-ui", site: "https://example.com" }, features: { light: true, dark: true, hue: true } }, null, 2);
-  run({ quiet: true });
+  run();
   log("info", "已载入示例");
 });
 $("#download").addEventListener("click", () => {
@@ -245,7 +256,7 @@ document.addEventListener("keydown", (e) => {
 
 log("info", "就绪 · 支持 Ctrl/⌘ + Enter 运行");
 input.value = JSON.stringify({ project: "esc-ui", version: "1.0.0", hue: 325, tags: ["design", "tools", "oklch"] }, null, 2);
-run({ quiet: true });
+run();
 logBox.innerHTML = "";
 log("info", "就绪 · 支持 Ctrl/⌘ + Enter 运行");
 log("ok", "示例已载入");
