@@ -40,7 +40,8 @@ function minify(css) {
     .replace(/\s+/g, " ")
     .replace(/\s*([{};,])\s*/g, "$1")
     .replace(/;}/g, "}")
-    .replace(/\s*:\s*/g, ":")
+    // The space before a pseudo-class can be a descendant combinator.
+    .replace(/: +/g, ":")
     .trim();
 }
 

@@ -119,11 +119,11 @@
     to { opacity: 1; transform: none; }
   }
   .esc-rise {
-    animation: esc-rise calc(420ms * max(var(--esc-speed), 0.1)) var(--esc-ease-out) both;
+    animation: esc-rise calc(420ms * var(--esc-speed)) var(--esc-ease-out) both;
     animation-delay: calc(var(--esc-i, 0) * 55ms * var(--esc-speed));
   }
-  .esc-fade { animation: esc-fade calc(300ms * max(var(--esc-speed), 0.1)) var(--esc-ease) both; }
-  .esc-flash { animation: esc-flash calc(900ms * max(var(--esc-speed), 0.1)) var(--esc-ease) 1; }
+  .esc-fade { animation: esc-fade calc(300ms * var(--esc-speed)) var(--esc-ease) both; }
+  .esc-flash { animation: esc-flash calc(900ms * var(--esc-speed)) var(--esc-ease) 1; }
   @keyframes esc-flash {
     0% { background-color: var(--esc-accent-soft); }
     100% { background-color: transparent; }

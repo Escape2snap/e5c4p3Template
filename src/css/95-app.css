@@ -101,7 +101,10 @@
     font-size: var(--esc-fs-2xs);
     color: var(--esc-fg-3);
   }
-  .esc-pane--fill { min-height: var(--esc-pane-h, var(--esc-workspace-h, 26rem)); }
+  .esc-pane--fill {
+    height: var(--esc-pane-h, var(--esc-workspace-h, 26rem));
+    min-height: 0;
+  }
   .esc-pane--plain { background: transparent; border: 0; box-shadow: none; }
 
   /* status bar ----------------------------------------------------------- */

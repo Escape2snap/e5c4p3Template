@@ -12,7 +12,7 @@
 <body class="esc-app">
 <header class="esc-navbar">
   <div class="esc-navbar__inner">
-    <a class="esc-nav__brand" href="./index.html" aria-label="Esc UI 首页">
+    <a class="esc-nav__brand" href="../index.html" aria-label="Esc UI 首页">
       <span class="esc-nav__logo"><svg class="esc-i esc-i--sm"><use href="#i-logo"></use></svg></span>
       Esc UI
       <span class="esc-badge esc-badge--mono esc-badge--outline">v1.0</span>
@@ -25,7 +25,7 @@
     </nav>
     <div class="esc-navbar__actions">
       <div class="esc-pop" data-esc-pop>
-        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-label="主题色" aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
         <div class="esc-pop__panel" id="esc-hue-pop" style="--esc-pop-w: 17rem">
           <div class="esc-hue">
             <div class="esc-hue__head">
@@ -39,15 +39,15 @@
             <div class="esc-hue__foot">
               <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
               <div class="esc-theme" role="group" aria-label="亮暗模式">
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-label="浅色" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-label="深色" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-label="跟随系统" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle aria-label="主题：跟随系统" data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
         <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
         <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
         <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
@@ -87,7 +87,7 @@
               </div>
             </div>
           </div>
-          <div class="esc-card__foot"><button class="esc-btn esc-btn--primary esc-btn--wide" type="button" id="apply"><svg class="esc-i esc-i--sm"><use href="#i-copy"></use></svg>复制 CSS 变量</button></div>
+          <div class="esc-card__foot"><button class="esc-btn esc-btn--primary esc-btn--wide" type="button" id="apply" data-esc-copy="#export"><svg class="esc-i esc-i--sm"><use href="#i-copy"></use></svg>复制 CSS 变量</button></div>
         </section>
         <div class="esc-alert esc-alert--info">
           <span class="esc-alert__icon"><svg class="esc-i"><use href="#i-info"></use></svg></span>
@@ -183,10 +183,7 @@ function render() {
     btn.innerHTML = '<span class="esc-swatch__chip" style="--c:' + h + '"></span>'
       + '<span class="esc-swatch__label">c' + col.i + " · h" + Math.round(col.hue) + "</span>"
       + '<span class="esc-swatch__value">' + h + "</span>";
-    btn.addEventListener("click", async () => {
-      await Esc.copy(h);
-      Esc.toast({ title: "已复制 " + h, kind: "ok", timeout: 1200 });
-    });
+    btn.dataset.escCopyText = h;
     grid.append(btn);
 
     const row = document.createElement("div");
@@ -203,11 +200,6 @@ for (const id of ["#chroma", "#light"]) $(id).addEventListener("input", render);
 document.querySelectorAll("[name=harmony]").forEach((el) => el.addEventListener("change", render));
 document.addEventListener("esc:hue", render);
 document.addEventListener("esc:theme", render);
-
-$("#apply").addEventListener("click", async () => {
-  await Esc.copy($("#export").textContent);
-  Esc.toast({ title: "已复制 CSS 变量", kind: "ok" });
-});
 
 render();
 </script>

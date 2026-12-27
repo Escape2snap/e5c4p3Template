@@ -12,7 +12,7 @@
 <body class="esc-app">
 <header class="esc-navbar">
   <div class="esc-navbar__inner">
-    <a class="esc-nav__brand" href="./index.html" aria-label="Esc UI 首页">
+    <a class="esc-nav__brand" href="../index.html" aria-label="Esc UI 首页">
       <span class="esc-nav__logo"><svg class="esc-i esc-i--sm"><use href="#i-logo"></use></svg></span>
       Esc UI
       <span class="esc-badge esc-badge--mono esc-badge--outline">v1.0</span>
@@ -25,7 +25,7 @@
     </nav>
     <div class="esc-navbar__actions">
       <div class="esc-pop" data-esc-pop>
-        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-label="主题色" aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
         <div class="esc-pop__panel" id="esc-hue-pop" style="--esc-pop-w: 17rem">
           <div class="esc-hue">
             <div class="esc-hue__head">
@@ -39,15 +39,15 @@
             <div class="esc-hue__foot">
               <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
               <div class="esc-theme" role="group" aria-label="亮暗模式">
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-label="浅色" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-label="深色" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-label="跟随系统" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle aria-label="主题：跟随系统" data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
         <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
         <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
         <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
@@ -136,15 +136,41 @@ const $ = (s, r = document) => r.querySelector(s);
 const input = $("#in"), out = $("#out"), errBox = $("#err"), errMsg = $("#err-msg");
 const logBox = $("#log"), stats = { inSize: $("#st-in"), outSize: $("#st-out"), keys: $("#st-keys"), depth: $("#st-depth"), time: $("#st-time") };
 
-// 根容器算第一层。数组增加深度，但索引不算键。
-function countKeys(v, depth = 1, acc = { keys: 0, depth: 0 }) {
-  if (v === null || typeof v !== "object") return acc;
-  acc.depth = Math.max(acc.depth, depth);
-  const array = Array.isArray(v);
-  const children = array ? v : Object.values(v);
-  if (!array) acc.keys += children.length;
-  for (const child of children) countKeys(child, depth + 1, acc);
-  return acc;
+// 只让原生解析器校验语法。排版直接使用原文词元，避免 Number 舍入长整数、指数和小数。
+function formatJSON(raw, indent, sort) {
+  JSON.parse(raw);
+  const tokens = raw.match(/"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null|\S/g);
+  let cursor = 0, keys = 0, depth = 0;
+
+  function render(level) {
+    const start = tokens[cursor++];
+    if (start !== "{" && start !== "[") return start;
+    const object = start === "{";
+    const end = object ? "}" : "]";
+    depth = Math.max(depth, level + 1);
+    const items = [];
+    while (tokens[cursor] !== end) {
+      if (items.length) cursor++; // 逗号
+      let key = "";
+      if (object) {
+        key = tokens[cursor++];
+        cursor++; // 冒号
+        keys++;
+      }
+      const value = render(level + 1);
+      const text = object ? key + (indent ? ": " : ":") + value : value;
+      items.push({ name: object && sort ? JSON.parse(key) : "", text });
+    }
+    cursor++;
+    if (!items.length) return start + end;
+    if (object && sort) items.sort((a, b) => a.name.localeCompare(b.name));
+    const pad = indent ? "\n" + " ".repeat(level * indent) : "";
+    const line = pad + " ".repeat(indent);
+    return start + line + items.map(item => item.text).join("," + line) + pad + end;
+  }
+
+  const text = render(0);
+  return { text, keys, depth };
 }
 
 function bytes(s) { return new Blob([s]).size; }
@@ -162,17 +188,8 @@ function log(level, msg) {
   line.innerHTML = '<span class="esc-log__time">' + t + '</span><span class="esc-log__level esc-log__level--' + level + '">' + level + '</span><span class="esc-log__msg"></span>';
   line.querySelector(".esc-log__msg").textContent = msg;
   logBox.append(line);
+  if (logBox.children.length > 20) logBox.firstElementChild.remove();
   logBox.scrollTop = logBox.scrollHeight;
-}
-
-function sortDeep(v) {
-  if (Array.isArray(v)) return v.map(sortDeep);
-  if (v && typeof v === "object") {
-    const out = {};
-    for (const k of Object.keys(v).sort((a, b) => a.localeCompare(b))) out[k] = sortDeep(v[k]);
-    return out;
-  }
-  return v;
 }
 
 function clearResult() {
@@ -197,31 +214,28 @@ function run() {
   errBox.hidden = true;
   const raw = input.value.trim();
   if (!raw) { clearResult(); log("warn", "输入为空"); return; }
-  let data;
+  const mode = document.querySelector("[name=mode]:checked").value;
+  const indent = mode === "compact" ? 0 : Number(document.querySelector("[name=indent]:checked").value);
+  let result;
   try {
-    data = JSON.parse(raw);
+    result = formatJSON(raw, indent, $("#sort").checked);
   } catch (e) {
-    showError(String(e.message || e));
+    showError(e instanceof RangeError ? "嵌套过深，请减少层级后重试" : String(e.message || e));
     return;
   }
-  const mode = document.querySelector("[name=mode]:checked").value;
-  const indent = Number(document.querySelector("[name=indent]:checked").value);
-  const sort = $("#sort").checked;
-  const value = sort ? sortDeep(data) : data;
-  const text = mode === "compact" ? JSON.stringify(value) : JSON.stringify(value, null, indent);
+  const { text, keys, depth } = result;
   out.textContent = text;
   const ms = performance.now() - t0;
   const duration = ms < 1000 ? Math.floor(ms) + " ms" : (ms / 1000).toFixed(2) + " s";
-  const c = countKeys(value);
   stats.inSize.textContent = human(bytes(raw));
   stats.outSize.textContent = human(bytes(text));
-  stats.keys.textContent = c.keys.toLocaleString("en-US");
-  stats.depth.textContent = c.depth.toLocaleString("en-US");
+  stats.keys.textContent = keys.toLocaleString("en-US");
+  stats.depth.textContent = depth.toLocaleString("en-US");
   stats.time.textContent = duration;
-  const result = (mode === "compact" ? "已压缩" : "已格式化") + " " + text.length.toLocaleString("en-US") + " 字符";
+  const message = (mode === "compact" ? "已压缩" : "已格式化") + " " + text.length.toLocaleString("en-US") + " 字符";
   $("#status-dot").className = "esc-dot esc-dot--ok";
-  $("#status-text").textContent = result;
-  log("ok", result + " · " + duration);
+  $("#status-text").textContent = message;
+  log("ok", message + " · " + duration);
 }
 
 for (const el of document.querySelectorAll("[name=mode],[name=indent],#sort")) {

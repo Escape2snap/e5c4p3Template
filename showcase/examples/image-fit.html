@@ -12,7 +12,7 @@
 <body class="esc-app">
 <header class="esc-navbar">
   <div class="esc-navbar__inner">
-    <a class="esc-nav__brand" href="./index.html" aria-label="Esc UI 首页">
+    <a class="esc-nav__brand" href="../index.html" aria-label="Esc UI 首页">
       <span class="esc-nav__logo"><svg class="esc-i esc-i--sm"><use href="#i-logo"></use></svg></span>
       Esc UI
       <span class="esc-badge esc-badge--mono esc-badge--outline">v1.0</span>
@@ -25,7 +25,7 @@
     </nav>
     <div class="esc-navbar__actions">
       <div class="esc-pop" data-esc-pop>
-        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-label="主题色" aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
         <div class="esc-pop__panel" id="esc-hue-pop" style="--esc-pop-w: 17rem">
           <div class="esc-hue">
             <div class="esc-hue__head">
@@ -39,15 +39,15 @@
             <div class="esc-hue__foot">
               <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
               <div class="esc-theme" role="group" aria-label="亮暗模式">
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-label="浅色" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-label="深色" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-label="跟随系统" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle aria-label="主题：跟随系统" data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
         <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
         <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
         <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
@@ -72,7 +72,7 @@
           <div class="esc-card__head"><div class="esc-card__title"><svg class="esc-i esc-i--sm"><use href="#i-image"></use></svg>原始尺寸</div></div>
           <div class="esc-card__body">
             <label class="esc-drop" id="drop" data-esc-drop>
-              <input type="file" accept="image/*" hidden>
+              <input type="file" accept="image/*" class="esc-sr" aria-label="选择图片">
               <span class="esc-drop__icon"><svg class="esc-i"><use href="#i-upload"></use></svg></span>
               <span class="esc-drop__title">拖入一张图片</span>
               <span class="esc-drop__hint" data-esc-drop-name>或点击选择，自动读取宽高</span>
@@ -167,23 +167,22 @@ function compute() {
   const quality = Number($("#q").value);
   const fmt = $("#fmt").value;
   const r = state.ratio;
-  let ow, oh;
-  if (state.w / state.h > r) { oh = state.h; ow = Math.round(oh * r); }
-  else { ow = state.w; oh = Math.round(ow / r); }
-  if (allowUp) {
-    const scale = Math.max(1, 1600 / ow);
-    if (scale > 1) { ow = Math.round(ow * scale); oh = Math.round(oh * scale); }
-  }
+  // 裁切量以原图为准；放大只影响输出尺寸。
+  const cropW = Math.min(state.w, Math.round(state.h * r));
+  const cropH = Math.min(state.h, Math.round(state.w / r));
+  const ow = allowUp ? Math.max(1600, cropW) : cropW;
+  const oh = ow === cropW ? cropH : Math.round(ow / r);
   const px = ow * oh;
   $("#out-w").textContent = format(ow);
   $("#out-h").textContent = format(oh);
   $("#out-px").textContent = (px / 1e6).toFixed(2) + " MP";
   $("#out-size").textContent = estimate(px, quality, fmt);
   $("#out-ratio").textContent = (ow / oh).toFixed(2) + ":1";
-  $("#crop").textContent = ow < state.w || oh < state.h
-    ? "裁掉 " + format(state.w - ow) + "×" + format(state.h - oh) + " px"
+  $("#crop").textContent = cropW < state.w || cropH < state.h
+    ? "裁掉 " + format(state.w - cropW) + "×" + format(state.h - cropH) + " px"
     : "无需裁切";
   $("#fmt-val").textContent = fmt.toUpperCase();
+  $("#copy").dataset.escCopyText = format(ow) + "×" + format(oh) + " px · " + $("#out-size").textContent;
 }
 
 function pushHistory() {
@@ -201,17 +200,16 @@ function pushHistory() {
   });
 }
 
-function setSize(w, h, silent) {
+function setSize(w, h) {
   state.w = Math.max(1, Math.round(w));
   state.h = Math.max(1, Math.round(h));
   $("#w").value = String(state.w);
   $("#h").value = String(state.h);
   compute();
-  if (!silent) Esc.setHue(Esc.getHue());
 }
 
 for (const id of ["#w", "#h"]) {
-  $(id).addEventListener("input", () => setSize(Number($("#w").value), Number($("#h").value), true));
+  $(id).addEventListener("input", () => setSize(Number($("#w").value), Number($("#h").value)));
 }
 for (const el of document.querySelectorAll("[name=ratio]")) {
   el.addEventListener("change", () => {
@@ -225,23 +223,25 @@ for (const el of document.querySelectorAll("[name=ratio]")) {
 $("#up").addEventListener("change", () => { compute(); pushHistory(); });
 $("#q").addEventListener("input", compute);
 $("#fmt").addEventListener("change", compute);
-$("#copy").addEventListener("click", async () => {
-  await Esc.copy($("#out-w").textContent + "×" + $("#out-h").textContent + " px · " + $("#out-size").textContent);
-  Esc.toast({ title: "已复制输出尺寸", kind: "ok", timeout: 1500 });
-});
 
 const drop = $("#drop");
+let selection = 0;
 drop.addEventListener("esc:files", async (e) => {
   const file = e.detail.files[0];
   if (!file) return;
+  const current = ++selection;
   const name = drop.querySelector("[data-esc-drop-name]");
   name.textContent = file.name + " · " + format(Math.round(file.size / 1000)) + " KB";
   try {
     const bmp = await createImageBitmap(file);
-    setSize(bmp.width, bmp.height, true);
-    compute(); pushHistory();
-    Esc.toast({ title: "已读取尺寸", body: bmp.width + "×" + bmp.height, kind: "ok" });
+    const { width, height } = bmp;
+    bmp.close();
+    if (current !== selection) return;
+    setSize(width, height);
+    pushHistory();
+    Esc.toast({ title: "已读取尺寸", body: width + "×" + height, kind: "ok" });
   } catch {
+    if (current !== selection) return;
     Esc.toast({ title: "无法读取该图片", kind: "danger" });
   }
 });

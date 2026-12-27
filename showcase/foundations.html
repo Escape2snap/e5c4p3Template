@@ -25,7 +25,7 @@
     </nav>
     <div class="esc-navbar__actions">
       <div class="esc-pop" data-esc-pop>
-        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
+        <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-pop-trigger aria-label="主题色" aria-expanded="false" aria-controls="esc-hue-pop" data-tip="主题色" data-tip-pos="bottom"><svg class="esc-i"><use href="#i-wheel"></use></svg></button>
         <div class="esc-pop__panel" id="esc-hue-pop" style="--esc-pop-w: 17rem">
           <div class="esc-hue">
             <div class="esc-hue__head">
@@ -51,15 +51,15 @@
             <div class="esc-hue__foot">
               <button class="esc-btn esc-btn--ghost esc-btn--sm" type="button" data-esc-hue-reset><svg class="esc-i esc-i--sm"><use href="#i-reset"></use></svg>默认</button>
               <div class="esc-theme" role="group" aria-label="亮暗模式">
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
-                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="light" aria-label="浅色" aria-pressed="false" data-tip="浅色"><svg class="esc-i esc-i--sm"><use href="#i-sun"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="dark" aria-label="深色" aria-pressed="false" data-tip="深色"><svg class="esc-i esc-i--sm"><use href="#i-moon"></use></svg></button>
+                <button class="esc-theme__opt" type="button" data-esc-theme-opt="auto" aria-label="跟随系统" aria-pressed="false" data-tip="跟随系统"><svg class="esc-i esc-i--sm"><use href="#i-monitor"></use></svg></button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
+      <button class="esc-btn esc-btn--ghost esc-btn--icon" type="button" data-esc-theme-cycle aria-label="主题：跟随系统" data-tip="亮 / 暗 / 自动" data-tip-pos="bottom">
         <span data-icon-for="light"><svg class="esc-i"><use href="#i-sun"></use></svg></span>
         <span data-icon-for="dark"><svg class="esc-i"><use href="#i-moon"></use></svg></span>
         <span data-icon-for="auto"><svg class="esc-i"><use href="#i-monitor"></use></svg></span>
@@ -96,7 +96,7 @@
         <div class="esc-alert esc-alert--neutral">
           <span class="esc-alert__icon"><svg class="esc-i"><use href="#i-info"></use></svg></span>
           <div class="esc-alert__text"><span class="esc-alert__title">为什么强调色文字比强调色暗？</span>
-          <span class="esc-alert__body">色块可以更亮，同样的值当文字就会不达标 —— 绿色色相下白字压 L 0.58 只有 3.96:1。因此 <code>--esc-accent</code>（面，L 0.54）与 <code>--esc-accent-fg</code>（字，L 0.47 / 0.81）是两个 token，保证任意色相下对比度 ≥ 4.5:1。</span></div>
+          <span class="esc-alert__body"><code>--esc-accent</code>（浅色面，L 0.52）与 <code>--esc-accent-fg</code>（字，L 0.47 / 0.81）分别控制实心底色和强调文字，为不同色相在 sRGB 屏幕上的显色预留余量。</span></div>
         </div>
       </section>
 
@@ -649,7 +649,7 @@
           <div class="esc-stack esc-stack--tight"><span class="esc-eyebrow">Accessibility</span><h2 class="esc-title">无障碍承诺</h2></div>
         </div>
         <ul class="esc-prose">
-          <li>正文对比度 ≥ 4.5:1，弱文字 ≥ 3:1，任意色相下都成立（亮度是常数）。</li>
+          <li>正文与普通字号的辅助文字对比度均以 4.5:1 为下限。</li>
           <li>焦点永远可见：统一的 <code>2px</code> 色相环 + offset，不受鼠标点击影响。</li>
           <li>状态不靠颜色单独表达：图标、文字、图案同时出现。</li>
           <li>键盘：Tab 顺序即视觉顺序，标签页支持 ← → Home End，对话框用原生 <code>&lt;dialog&gt;</code> 支持 Esc。</li>
